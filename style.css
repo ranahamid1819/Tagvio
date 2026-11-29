@@ -1612,3 +1612,19 @@ details p{font-size:.9rem;padding:0 18px 16px}
 #home.wrap,#pricing.wrap,#faq.wrap,#contact.wrap,#privacy.wrap,#terms.wrap,#admin.wrap,.legal.wrap{max-width:1560px;margin:0 auto;padding-left:40px;padding-right:40px}
 #home .zblk{margin-left:0;margin-right:0}
 }
+
+/* ===== v20: platform icons: optional own icon files ===== */
+#tools .mpanel .mp .bdg .pimg{width:19px;height:19px;border-radius:5px;object-fit:cover;display:block;image-rendering:auto;box-shadow:0 0 0 1px rgba(128,128,128,.35),0 1px 2px rgba(0,0,0,.25)}
+/* ===== v21: gentle colour polish (same indigo-violet identity, a little richer and cleaner) ===== */
+:root{--bg:#f4f5fd;--surface2:#eef0fb;--bd:#dfe2f4;--mut:#576080;--ac:#5547f2;--ac-h:#4538dc;--ac-s:#ecebff;--ac2:#a05cf5;--btn:#5547f2;--btn-h:#4538dc;
+  --brand:linear-gradient(135deg,#5a6cff 0%,#8a5cf6 52%,#c45cf2 100%);
+  --sh:0 1px 2px rgba(40,40,120,.05),0 10px 28px -16px rgba(60,50,170,.22);
+  --glow:0 1px 2px rgba(18,19,28,.1),0 12px 24px -12px rgba(100,80,245,.65)}
+:root[data-theme="dark"]{--bg:#0a0b15;--surface:#131522;--surface2:#1b1d2e;--bd:#272a40;--ac:#a79fff;--ac-h:#bdb7ff;--ac-s:#211f4d;--ac2:#cf8cff;--btn:#6a5cf8;--btn-h:#7d71ff;
+  --glow:0 1px 2px rgba(0,0,0,.4),0 12px 24px -12px rgba(110,95,250,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0b15;--surface:#131522;--surface2:#1b1d2e;--bd:#272a40;--ac:#a79fff;--ac-h:#bdb7ff;--ac-s:#211f4d;--ac2:#cf8cff;--btn:#6a5cf8;--btn-h:#7d71ff}}
+/* ===== v22: compact Free plan list (bold lead + soft detail) ===== */
+.pl li{font-size:.95rem;line-height:1.35}
+.pl li b{font-weight:700;color:var(--tx)}
+.pl li span{color:var(--mut);font-weight:400}
+.pl{gap:12px}

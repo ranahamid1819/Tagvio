@@ -1644,6 +1644,21 @@ details p{font-size:.9rem;padding:0 18px 16px}
 #home .zblk{margin-left:0;margin-right:0}
 }
 
+/* ===== v20: platform icons: optional own icon files ===== */
+#tools .mpanel .mp .bdg .pimg{width:19px;height:19px;border-radius:5px;object-fit:cover;display:block;image-rendering:auto;box-shadow:0 0 0 1px rgba(128,128,128,.35),0 1px 2px rgba(0,0,0,.25)}
+/* ===== v21: gentle colour polish (same indigo-violet identity, a little richer and cleaner) ===== */
+:root{--bg:#f4f5fd;--surface2:#eef0fb;--bd:#dfe2f4;--mut:#576080;--ac:#5547f2;--ac-h:#4538dc;--ac-s:#ecebff;--ac2:#a05cf5;--btn:#5547f2;--btn-h:#4538dc;
+  --brand:linear-gradient(135deg,#5a6cff 0%,#8a5cf6 52%,#c45cf2 100%);
+  --sh:0 1px 2px rgba(40,40,120,.05),0 10px 28px -16px rgba(60,50,170,.22);
+  --glow:0 1px 2px rgba(18,19,28,.1),0 12px 24px -12px rgba(100,80,245,.65)}
+:root[data-theme="dark"]{--bg:#0a0b15;--surface:#131522;--surface2:#1b1d2e;--bd:#272a40;--ac:#a79fff;--ac-h:#bdb7ff;--ac-s:#211f4d;--ac2:#cf8cff;--btn:#6a5cf8;--btn-h:#7d71ff;
+  --glow:0 1px 2px rgba(0,0,0,.4),0 12px 24px -12px rgba(110,95,250,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0b15;--surface:#131522;--surface2:#1b1d2e;--bd:#272a40;--ac:#a79fff;--ac-h:#bdb7ff;--ac-s:#211f4d;--ac2:#cf8cff;--btn:#6a5cf8;--btn-h:#7d71ff}}
+/* ===== v22: compact Free plan list (bold lead + soft detail) ===== */
+.pl li{font-size:.95rem;line-height:1.35}
+.pl li b{font-weight:700;color:var(--tx)}
+.pl li span{color:var(--mut);font-weight:400}
+.pl{gap:12px}
 </style>
 <link rel="stylesheet" href="auth.css?v=20261129-1">
 </head>
@@ -1664,7 +1679,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
   <div class="zhero">
     <span class="zbadge"><i></i>Made for stock photographers, designers and video creators</span>
     <h2 class="ztitle">Name and tag every stock file the way buyers search.</h2>
-    <p class="zsub zlines"><span>Rename hundreds of JPG, PNG, MP4, EPS and AI files in one go, with clean keyword-first names.</span><span>Get titles, keywords and categories for Adobe Stock, Shutterstock and Freepik.</span><span>Edit anything, then download every file with its new name or export a ready-to-upload CSV.</span></p>
+    <p class="zsub zlines"><span>Rename hundreds of JPG, PNG, SVG, MP4, MOV, EPS and AI files in one go, with clean keyword-first names.</span><span>Get titles, keywords and categories for Adobe Stock, Shutterstock and Freepik.</span><span>Edit anything, then download every file with its new name or export a ready-to-upload CSV.</span></p>
     <div class="zcta"><a class="btn p in-only" href="#tools">Start for free</a><a class="btn" href="#faq">Read the FAQ</a></div>
     <div class="znote ztrust"><ul aria-label="Why you can trust Tagvio"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.5a2 2 0 0 0 .2.9l1.1 2.1a1 1 0 0 1-.9 1.5H3.6a1 1 0 0 1-.9-1.5l1.1-2.1a2 2 0 0 0 .2-.9V7a2 2 0 0 1 2-2z"/><path d="M20 16H4"/></svg><span>Files stay on your device</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Free, no card needed</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><span>CSV in each platform's format</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".6" fill="currentColor"/></svg><span>Your own AI key, kept in your browser</span></li></ul></div>
 
@@ -1681,7 +1696,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
     <h3 class="zh">How it works</h3>
     <ol class="zsteps">
       <li><div class="zn">1</div><b>Add your API key</b><p>Open Tools, press API Keys and paste a free key from Google Gemini, Groq or OpenRouter. Two or more keys work best.</p></li>
-      <li><div class="zn">2</div><b>Upload your files</b><p>Open File Metadata, choose Adobe Stock, Shutterstock or Freepik, then add your JPG, PNG, MP4, EPS or AI files.</p></li>
+      <li><div class="zn">2</div><b>Upload your files</b><p>Open File Metadata, choose Adobe Stock, Shutterstock or Freepik, then add your JPG, PNG, SVG, MP4, MOV, EPS or AI files.</p></li>
       <li><div class="zn">3</div><b>Generate</b><p>The AI studies each image, or three frames of a video, and writes the result.</p></li>
       <li><div class="zn">4</div><b>Download</b><p>Save each renamed file with its metadata inside, or a CSV ready for your platform.</p></li>
     </ol>
@@ -1800,9 +1815,9 @@ details p{font-size:.9rem;padding:0 18px 16px}
   <button class="drop" id="mDrop" type="button">
     <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
     <b>Choose a file or drag &amp; drop it here.</b>
-    <span class="dfmt"><span class="fmc img"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>Images (JPG &amp; PNG)</span><span class="fmc vec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 19 12l3 3-7 7z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>Vectors (EPS &amp; AI)</span><span class="fmc vid"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg>Videos (MP4)</span></span>
+    <span class="dfmt"><span class="fmc img"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>Images (JPG &amp; PNG)</span><span class="fmc vec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 19 12l3 3-7 7z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>Vectors (EPS, AI &amp; SVG)</span><span class="fmc vid"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg>Videos (MP4 &amp; MOV)</span></span>
   </button>
-  <input type="file" id="mFile" multiple accept=".jpg,.jpeg,.png,.mp4,.eps,.ai" hidden>
+  <input type="file" id="mFile" multiple accept=".jpg,.jpeg,.png,.mp4,.mov,.eps,.ai,.svg" hidden>
 </section>
 
 <section class="card mrun" id="dockMeta" aria-label="Progress and actions">
@@ -1913,12 +1928,15 @@ details p{font-size:.9rem;padding:0 18px 16px}
     <div class="pv">$0<small>/ forever</small></div>
     <p class="pd">Everything you need for your stock files.</p>
     <ul class="pl">
-      <li>File names, titles and keywords by AI</li>
-      <li>Adobe Stock, Shutterstock and Freepik</li>
-      <li>JPG, PNG, MP4, EPS and AI files</li>
-      <li>CSV export, or files with metadata inside</li>
-      <li>Upload many files at once</li>
-      <li>Save up to 5 API keys, switched automatically</li>
+      <li><b>AI Titles &amp; Keywords</b> <span>for every file</span></li>
+      <li><b>Keyword-First</b> <span>File Renamer</span></li>
+      <li><b>Adobe Stock, Shutterstock &amp; Freepik</b> <span>Ready</span></li>
+      <li><b>JPG, PNG, SVG, EPS, AI, MP4 &amp; MOV</b> <span>Support</span></li>
+      <li><b>Metadata Embedding</b> <span>— JPG, PNG, MP4 &amp; MOV</span></li>
+      <li><b>Platform-Format CSV</b> <span>Export</span></li>
+      <li><b>Adobe Stock Finder</b> <span>&amp; Keyword Insights</span></li>
+      <li><b>Batch Upload</b> <span>Many Files at Once</span></li>
+      <li><b>5 API Keys</b> <span>Auto-Switching</span></li>
     </ul>
     <a class="btn p in-only" href="#tools">Open Tools</a>
     <p class="hint">The free limits of your AI service still apply.</p>
@@ -1932,7 +1950,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
   <details><summary>How does it work?</summary><p>Pick a platform, upload your files and press Generate Metadata. Check the result, edit anything you want, then download your files or a CSV.</p></details>
   <details><summary>Do I need to pay?</summary><p>No, Tagvio is free. You only need an API key. Gemini, Groq and OpenRouter give free keys. OpenAI is paid.</p></details>
   <details><summary>Where do I get a free API key?</summary><p>Get one from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> (the easiest), <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> or <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a>. Then open Tools, press API Keys and paste it. You only do this once.</p></details>
-  <details><summary>Which files can I upload?</summary><p>JPG, PNG, MP4, EPS and AI, many at once. For EPS and AI, save the file with a preview in Illustrator.</p></details>
+  <details><summary>Which files can I upload?</summary><p>JPG, PNG, SVG, MP4, MOV, EPS and AI, many at once. For EPS and AI, save the file with a preview in Illustrator. SVG files are read directly. Each marketplace accepts its own formats (for example Adobe Stock takes AI, EPS and SVG vectors, while Shutterstock takes EPS vectors), and Tagvio tells you when a file type is not accepted by the platform you selected.</p></details>
   <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your keys are saved only in your browser.</p></details>
   <details><summary>Why add more than one key?</summary><p>More keys mean faster work and fewer stops from free limits. You can save up to 5, and Tagvio switches between them by itself.</p></details>
   <details><summary>What do the names look like?</summary><p>4 to 8 simple words joined by hyphens, like <b>rough-grey-concrete-grain-texture-background</b>.</p></details>
@@ -2017,12 +2035,12 @@ var items=[],running=false,stopFlag=false,ctrl=null,think0=true,seq=0;
 var model='gemini-3.5-flash-lite',upQ=[],upActive=0;
 var FALLBACK=['gemini-3.5-flash-lite','gemini-3.5-flash','gemini-flash-latest'],triedModels={};
 var keys=[],MAXKEYS=5;   // {k, state:'ok'|'dead'|'invalid', until:ms, last:ms}
-var OK=/\.(jpe?g|png|mp4)$/i,MAXLEN=80;
+var OK=/\.(jpe?g|png|mp4|mov)$/i,MAXLEN=80;
 var LABEL={uploading:'Uploading',ready:'Uploaded',processing:'Processing',success:'Done',failed:'Failed'};
 
 var SMALL={},BAD={};
 'a an the of on with in over across through and'.split(' ').forEach(function(w){SMALL[w]=1});
-'beautiful amazing stunning best premium perfect nice cool aesthetic copy new version final set pack one two three four five six seven eight nine ten png jpg jpeg eps vector hd mp4 polaroid instagram tiktok zoom quality inspired influenced'.split(' ').forEach(function(w){BAD[w]=1});
+'beautiful amazing stunning best premium perfect nice cool aesthetic copy new version final set pack one two three four five six seven eight nine ten png jpg jpeg eps svg vector hd mp4 mov polaroid instagram tiktok zoom quality inspired influenced'.split(' ').forEach(function(w){BAD[w]=1});
 var EX=['palm-leaf-shadow-overlay-on-white-wall','monstera-leaf-shadows-across-beige-plaster-wall','dappled-sunlight-window-projection-wooden-floor','soft-morning-light-blinds-shadow-cream-wall','eucalyptus-branch-shadow-overlay-transparent-background','rough-grey-concrete-grain-texture-background','white-marble-veined-surface-texture-backdrop','crumpled-kraft-paper-texture-warm-brown-backdrop','bold-neon-script-lettering-glowing-pink-backdrop','slow-swaying-fern-shadows-looping-wall-background','flowing-pastel-gradient-liquid-motion-loop-background','golden-sunlight-rays-through-leaves-drifting-slowly'];
 
 var SYS=`ROLE
@@ -2044,7 +2062,7 @@ BACKGROUND (measured by code, always correct, trust it over your own eyes)
 - fake checkerboard: the checkerboard is painted into the pixels and there is NO transparency. Never use the word transparent. Describe the visible subject only.
 - opaque surface: the whole frame is filled with a surface or scene and the file has NO transparency. Never use the word transparent.
 - video: videos are never transparent.
-- vector artwork: an Adobe Illustrator EPS or AI file shown through its built-in preview. The white or checkerboard area is empty canvas, not a real backdrop. Never use the word transparent, and do not name a background unless it is clearly part of the design. It is an illustration or graphic, so name what the artwork shows.
+- vector artwork: an EPS, AI or SVG vector file shown through its preview. The white or checkerboard area is empty canvas, not a real backdrop. Never use the word transparent, and do not name a background unless it is clearly part of the design. It is an illustration or graphic, so name what the artwork shows.
 
 HOW TO WORK (silently, never show this)
 1. Identify: asset type, main subject, plant or leaf type, light type and direction, surface or backdrop, texture, colors, mood, motion style (video), typography style (graphics).
@@ -2069,7 +2087,7 @@ HARD FORMAT RULES
 - If a draft has more than 8 words, remove the least important words (usually color, mood, or small words) until it has 8 or fewer.
 - No digits and no number words (one, two, three).
 - No underscores, commas, dots, slashes, or any other symbol.
-- No file extension or format (png, jpg, eps, vector, hd, 4k, mp4).
+- No file extension or format (png, jpg, eps, svg, vector, hd, 4k, mp4, mov).
 - Never repeat the same word twice in one name.
 
 SEARCH-FRIENDLY RULES
@@ -2096,6 +2114,14 @@ UNIQUENESS (very important)
 
 VIDEO
 If the request contains video frames, infer the speed and style of motion from what is visible. If the image is unreadable or blank, output only: send-image-again
+
+QUALITY BOOST (applies on top of every rule above)
+- Think like a buyer typing into a stock search box: the first 2 to 3 words must be a phrase a real customer would search, built from concrete nouns (what the asset IS), not from mood words.
+- Make every word earn its place: subject, type or use, one distinctive visual detail. Drop vague words (design, graphic, element, background used alone) unless they name the actual use.
+- Vector, SVG, AI or EPS artwork: name the subject and the real style when visible (flat, line-art, hand-drawn, isometric, cartoon, watercolor, gradient, geometric, minimal) and the real use only when it fits (pattern, icon-set, banner, frame, sticker, backdrop). Never write vector, svg, ai, eps or illustration-file words.
+- Video: lead with the subject and its motion (slow-motion, timelapse, aerial, panning, looping), then the setting. Never write video, footage, clip, mp4, mov or 4k.
+- Prefer the most specific word you are sure of (golden-retriever over animal), but fall back to a safe general word when unsure. Never guess species, materials or colors.
+- Two names for similar assets must differ in meaning too, not only in word order.
 
 FINAL CHECKLIST (silent, before every answer)
 - 4 to 8 words? 3 to 7 hyphens?
@@ -2276,7 +2302,7 @@ function clean(t){
 }
 function repair(n){
   if(n==='send-image-again')return n;
-  n=n.replace(/\.(png|jpe?g|mp4|eps|ai)$/i,'').replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  n=n.replace(/\.(png|jpe?g|mp4|mov|eps|ai|svg)$/i,'').replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
   var seen={},w=[];n.split('-').filter(Boolean).forEach(function(x){if(!seen[x]){seen[x]=1;w.push(x)}});
   while(w.length>4&&SMALL[w[0]])w.shift();
   while(w.length>4&&SMALL[w[w.length-1]])w.pop();
@@ -2344,6 +2370,7 @@ function jpeg(src,w,h,max,chk){
   x.drawImage(src,0,0,c.width,c.height);
   return c.toDataURL('image/jpeg',.9).split(',')[1];
 }
+function VIDERR(item){return /\.mov$/i.test(item&&item.ext||'')?'This MOV video could not be read by the browser. Its codec (for example ProRes or HEVC) may not be supported here. Your original file is fine; for analysis, export a short H.264 copy and use that.':'This video could not be read.'}
 async function frames(item){
   if(isVector(item.name||item.ext)){
     var vp=item.vec||await vectorPreview(item.file),vb;
@@ -2351,7 +2378,7 @@ async function frames(item){
     try{vb=await createImageBitmap(vp.blob)}catch(e){throw new Error('The preview inside this file could not be decoded.')}
     try{item.bg='vector artwork';return[jpeg(vb,vb.width,vb.height,1536,false)]}finally{if(vb.close)vb.close()}
   }
-  if(item.ext.toLowerCase()!=='.mp4'){
+  if(!isVideoName(item.ext)){
     var bm;
     try{bm=await createImageBitmap(item.file)}catch(e){throw new Error('This image could not be decoded. Try re-saving it as JPG or PNG.')}
     try{
@@ -2386,17 +2413,18 @@ async function frames(item){
     var u=URL.createObjectURL(item.file),v=document.createElement('video');
     try{
       v.muted=true;v.playsInline=true;v.preload='metadata';v.src=u;
-      await new Promise(function(ok,no){v.onloadedmetadata=ok;v.onerror=function(){no(new Error('This video could not be read.'))};setTimeout(function(){no(new Error('The video took too long to load.'))},45000)});
-      if(!v.videoWidth)throw new Error('This video could not be read.');
+      await new Promise(function(ok,no){v.onloadedmetadata=ok;v.onerror=function(){no(new Error(VIDERR(item)))};setTimeout(function(){no(new Error('The video took too long to load.'))},45000)});
+      if(!v.videoWidth)throw new Error(VIDERR(item));
       return await grab(v);
     }catch(e){
-      if(attempt===1||e.message==='This video could not be read.')throw e;
+      if(attempt===1||e.message===VIDERR(item))throw e;
     }finally{URL.revokeObjectURL(u);v.removeAttribute('src');v.load()}
   }
   throw new Error('The video took too long to load.');
 }
 
-/* ---------- EPS and AI (Adobe Illustrator) files ----------
+/* ---------- EPS, AI and SVG vector files ----------
+   SVG files are drawn directly in the browser (see svgPreview below).
    The artwork is never changed. To analyse a vector file we read the preview picture
    that Illustrator stores inside it, trying in order:
    1) the XMP thumbnail (xmpGImg:image) - written by Illustrator into AI and EPS files
@@ -2404,8 +2432,9 @@ async function frames(item){
    3) the TIFF preview of a DOS-binary EPS
    4) the EPSI preview (%%BeginPreview) of an ASCII EPS
    If none can be read, the file is rejected with a clear error instead of guessed metadata. */
-var VEC=/\.(eps|ai)$/i;
+var VEC=/\.(eps|ai|svg)$/i;
 function isVector(n){return VEC.test(String(n||''))}
+function isVideoName(n){return /\.(mp4|mov)$/i.test(String(n||''))}
 function latin(u){var s='',CH=0x8000;for(var i=0;i<u.length;i+=CH)s+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return s}
 function u32le(u,o){return(u[o]|u[o+1]<<8|u[o+2]<<16|u[o+3]<<24)>>>0}
 function startsWith(u,str,o){o=o||0;for(var i=0;i<str.length;i++)if(u[o+i]!==str.charCodeAt(i))return false;return true}
@@ -2514,7 +2543,48 @@ function vecInfo(txt,kind){
   else if((m=/\/MediaBox\s*\[\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)/.exec(txt)))info.push('artboard '+Math.round(m[3]-m[1])+' x '+Math.round(m[4]-m[2])+' pt');
   return info.join(', ');
 }
+/* SVG: parsed and drawn in the browser. Scripts, external files and event handlers are never run or loaded. */
+async function svgPreview(file){
+  if(file.size>50*1048576)throw new Error('This SVG file is larger than 50 MB, which the browser cannot read safely.');
+  var txt=await file.text();
+  txt=txt.replace(/^\uFEFF/,'');
+  var doc=new DOMParser().parseFromString(txt,'image/svg+xml'),root=doc.documentElement;
+  if(!root||root.nodeName==='parsererror'||doc.getElementsByTagName('parsererror').length||String(root.localName).toLowerCase()!=='svg')throw new Error('This is not a valid SVG file (it could not be parsed as SVG).');
+  var info=[],ttl=doc.getElementsByTagName('title')[0];
+  if(ttl&&ttl.parentNode===root){var tt=(ttl.textContent||'').trim();if(tt.length>1&&tt.length<121&&!/^(untitled|document|\s*$)/i.test(tt)&&!/\.svg$/i.test(tt))info.push('document title "'+tt+'"')}
+  var gen=/(?:Generator|generator)[:\s=]*["']?\s*([^"'<>\r\n]{3,60})/.exec(txt.slice(0,4000));if(gen&&/illustrator|inkscape|sketch|figma|affinity|coreldraw/i.test(gen[1]))info.push('made with '+gen[1].trim());
+  // size: width and height, or the viewBox
+  function num(v){var m=/^\s*([\d.]+)\s*(px|pt|mm|cm|in|pc)?\s*$/i.exec(v||'');if(!m)return 0;var f={pt:1.3333,mm:3.7795,cm:37.795,in:96,pc:16}[(m[2]||'').toLowerCase()]||1;return parseFloat(m[1])*f}
+  var vb=(root.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(parseFloat),w=num(root.getAttribute('width')),h=num(root.getAttribute('height'));
+  var vw=vb.length===4&&vb[2]>0?vb[2]:0,vh=vb.length===4&&vb[3]>0?vb[3]:0;
+  if(!w&&!h){w=vw;h=vh}else if(!w&&h&&vw&&vh){w=h*vw/vh}else if(w&&!h&&vw&&vh){h=w*vh/vw}
+  if(!(w>0&&h>0)){w=1024;h=1024}
+  if(vw&&vh)info.push('artboard '+Math.round(vw)+' x '+Math.round(vh)+' units');
+  // safe copy: remove scripts, foreign objects, external references and on* handlers
+  Array.prototype.slice.call(doc.querySelectorAll('script,foreignObject,iframe,object,embed')).forEach(function(n){n.parentNode&&n.parentNode.removeChild(n)});
+  Array.prototype.slice.call(doc.getElementsByTagName('*')).forEach(function(n){
+    Array.prototype.slice.call(n.attributes).forEach(function(a){
+      var nm=a.name.toLowerCase(),v=String(a.value||'');
+      if(/^on/.test(nm))n.removeAttribute(a.name);
+      else if((nm==='href'||nm==='xlink:href')&&!/^(#|data:image\/)/i.test(v.trim()))n.removeAttribute(a.name);
+      else if(/url\(\s*['"]?\s*(https?:|\/\/)/i.test(v))n.removeAttribute(a.name);
+    });
+  });
+  var sc=Math.min(1536/Math.max(w,h),4096/Math.max(w,h));if(sc>8)sc=8;
+  var cw=Math.max(16,Math.round(w*sc)),ch=Math.max(16,Math.round(h*sc));
+  root.setAttribute('width',cw);root.setAttribute('height',ch);
+  if(!root.getAttribute('xmlns'))root.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  var clean=new XMLSerializer().serializeToString(doc),url=URL.createObjectURL(new Blob([clean],{type:'image/svg+xml;charset=utf-8'})),img=new Image();
+  try{
+    await new Promise(function(ok,no){img.onload=ok;img.onerror=function(){no(new Error('This SVG could not be drawn by the browser.'))};img.src=url});
+    var c=document.createElement('canvas');c.width=cw;c.height=ch;
+    var x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,cw,ch);x.drawImage(img,0,0,cw,ch);
+    var blob=await canvasBlob(c);
+    return{blob:blob,source:'drawn from the SVG',info:info.join(', '),kind:'SVG'};
+  }finally{URL.revokeObjectURL(url)}
+}
 async function vectorPreview(file){
+  if(/\.svg$/i.test(file.name))return svgPreview(file);
   var kind=/\.ai$/i.test(file.name)?'AI':'EPS';
   if(file.size>400*1048576)throw new Error('This '+kind+' file is larger than 400 MB, which the browser cannot read safely.');
   var u=new Uint8Array(await file.arrayBuffer());
@@ -2654,7 +2724,7 @@ async function nameLoop(item,used,ask,seen){
   var fb='',prev='',soft=null,lastHard='';
   for(var i=0;i<5;i++){
     var u=used().slice(-40),mode=((item.hist&&item.hist.length)||i>0)?'another':'new';
-    var t='MODE: '+mode+'\nPREVIOUS_NAMES:\n'+(u.join('\n')||'(empty)')+'\nBACKGROUND: '+item.bg+'\n(Asset: '+(item.ext.toLowerCase()==='.mp4'?'video, 3 frames in time order':(isVector(item.name||item.ext)?'vector illustration from an Adobe Illustrator file, seen through its preview':'single image'))+')'+'\nLook closely at every detail first (subject, material, light, colours, mood, motion), then name only what is clearly visible.'+(fb?'\nYour answer "'+prev+'" was rejected because '+fb+'. Reply with a corrected filename only.':'');
+    var t='MODE: '+mode+'\nPREVIOUS_NAMES:\n'+(u.join('\n')||'(empty)')+'\nBACKGROUND: '+item.bg+'\n(Asset: '+(isVideoName(item.ext)?'video, 3 frames in time order':(isVector(item.name||item.ext)?'vector illustration from an EPS, AI or SVG file, seen through its preview':'single image'))+')'+'\nLook closely at every detail first (subject, material, light, colours, mood, motion), then name only what is clearly visible.'+(fb?'\nYour answer "'+prev+'" was rejected because '+fb+'. Reply with a corrected filename only.':'');
     var n=repair(clean(await ask(t,item.frames)));
     if(n==='send-image-again')throw new Error('The file looks unreadable or blank. Try another file.');
     var r=checkName(n,item.bg,used(),seen);
@@ -2679,7 +2749,7 @@ $('model').addEventListener('change',function(){model=this.value;try{localStorag
 
 /* keys belong to the logged-in session: no session = no keys */
 function wipeKeys(){try{localStorage.removeItem('rz-keys');localStorage.removeItem('rz-key')}catch(e){}}
-window.RZCore={vectorPreview:vectorPreview,isVector:isVector,tfetch:tfetch,callAI:callAI,nameLoop:nameLoop,checkName:checkName,clean:clean,repair:repair,resetRun:resetRun,SYS:SYS,keys:function(){return keys},paintKeys:function(){kSig='';paintKeys()},frames:frames,gapMs:gapMs,fmt:fmt};
+window.RZCore={vectorPreview:vectorPreview,isVector:isVector,isVideoName:isVideoName,tfetch:tfetch,callAI:callAI,nameLoop:nameLoop,checkName:checkName,clean:clean,repair:repair,resetRun:resetRun,SYS:SYS,keys:function(){return keys},paintKeys:function(){kSig='';paintKeys()},frames:frames,gapMs:gapMs,fmt:fmt};
 window.RZClearKeys=function(){
   wipeKeys();keys=[];kSig='';
   try{$('key').value='';var d=$('keyDlg');if(d&&d.open)d.close()}catch(e){}
@@ -2795,12 +2865,23 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   var PIC={
     general:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.5 4.5 2.5 6.5 7 7-4.5.5-6.5 2.5-7 7-.5-4.5-2.5-6.5-7-7 4.5-.5 6.5-2.5 7-7z" fill="currentColor" stroke="none"/><path d="M19 15v4M17 17h4" stroke-width="1.8"/></svg>',
     adobe:'<span class="pbx"><i>St</i></span>',
-    shutter:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 7v4M15 17v-4M7 15h4M17 9h-4" /></svg>',
-    freepik:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V8a4 4 0 0 1 4-4h6"/><path d="M7 12h8"/><circle cx="17.5" cy="18.5" r="1.6" fill="currentColor" stroke="none"/></svg>'
+    shutter:'<span class="pbx"><i>Ss</i></span>',
+    freepik:'<span class="pbx"><i>Fp</i></span>'
   };
 
   var plat='adobe',kwN={general:50,adobe:30,shutter:32,freepik:28},ctype='photo',items=[],seq=0,running=false,stopM=false,ctrlM=null,thinkOn=true;
-  var OKF=/\.(jpe?g|png|mp4|eps|ai)$/i;
+  var OKF=/\.(jpe?g|png|mp4|mov|eps|ai|svg)$/i;
+  function vecLabel(n){return /\.ai$/i.test(n)?'AI':(/\.svg$/i.test(n)?'SVG':'EPS')}
+  // which file types each marketplace accepts (from their contributor help pages)
+  var FMT={adobe:{img:'jpg png',vec:'ai eps svg',vid:'mp4 mov'},shutter:{img:'jpg',vec:'eps',vid:'mp4 mov'},freepik:{img:'jpg png',vec:'eps',vid:'mp4 mov'},general:{img:'jpg png',vec:'ai eps svg',vid:'mp4 mov'}};
+  var FMTN={adobe:'Adobe Stock',shutter:'Shutterstock',freepik:'Freepik',general:'General'};
+  function fmtWarn(it,pk){
+    var f=FMT[pk],e=String(it.ext||'').replace('.','').toLowerCase().replace('jpeg','jpg'),grp=it.video?'vid':(it.vector?'vec':'img');
+    if(!f||(' '+f[grp]+' ').indexOf(' '+e+' ')>-1)return '';
+    var good=f[grp].toUpperCase().split(' ').join(', ');
+    if(grp==='vec'&&pk==='freepik'&&e!=='eps')return FMTN[pk]+' takes vectors as EPS with a JPG preview of the same name, so this '+e.toUpperCase()+' file cannot be uploaded there. The metadata still works for the CSV.';
+    return FMTN[pk]+' does not accept '+e.toUpperCase()+' files here (accepted: '+good+'). The metadata is still made, but this file cannot be uploaded to '+FMTN[pk]+' as it is.';
+  }
 
   /* ---- lifetime history: the same file never gets the same name or metadata twice (kept in this browser) ---- */
   var HK='tg-history',HS=null;
@@ -2873,11 +2954,16 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     list.forEach(function(w){t=t.replace(new RegExp('(^|[^a-z0-9])'+esc(w)+'(?![a-z0-9])','gi'),'$1')});
     return t.replace(/\s+/g,' ').replace(/\s+([,;:])/g,'$1').replace(/^[\s,;:\-–]+|[\s,;:\-–]+$/g,'');
   }
+  // Adobe Stock: titles are plain text without commas or special characters, and never use type words
+  var ADOBE_NOWORD=/\b(vectors?|illustrations?|videos?|footage|4k|uhd|hd)\b/gi;
+  function adobeText(t){return String(t||'').replace(/['’`]/g,'').replace(/[^A-Za-z0-9\s\-]/g,' ').replace(/\s+-+\s+|\s+-+|-+\s+/g,' ').replace(/\s+/g,' ').trim()}
+  function adobeTitle(t){return adobeText(String(t||'').replace(ADOBE_NOWORD,' ')).replace(/^((of|a|an|the|with|in|on|at|and|or|for|to|by|from)\s+)+/i,'').replace(/(\s+(of|a|an|the|with|in|on|at|and|or|for|to|by|from))+$/i,'').trim()}
   function mainTxt(t,pk,hard){
-    var O=getOpt();t=stripW(t,O.nt);
+    var O=getOpt();if(pk==='adobe')t=adobeTitle(t);t=stripW(t,O.nt);
     var room=TL(pk)-(O.pre?O.pre.length+1:0)-(O.suf?O.suf.length+1:0);
     t=cutWords(t,Math.max(10,room));
-    return cutWords(((O.pre?O.pre+' ':'')+t+(O.suf?' '+O.suf:'')).trim(),hard).replace(/(\s+(and|or|with|of|the|a|an|in|on|at|to|for|by|from|against|over|under|near|into|as|while|its|their))+$/i,'');
+    var _r=cutWords(((O.pre?O.pre+' ':'')+t+(O.suf?' '+O.suf:'')).trim(),hard);if(pk==='adobe')_r=adobeText(_r);
+    return _r.replace(/(\s+(and|or|with|of|the|a|an|in|on|at|to|for|by|from|against|over|under|near|into|as|while|its|their))+$/i,'');
   }
   function applyKw(arr,n){
     var O=getOpt(),seen={},out=[];
@@ -2929,7 +3015,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var box=$('mPlats');box.textContent='';
     ORDER.forEach(function(k){
       var p=PL[k],b=mk('button','mp');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',k===plat?'true':'false');
-      var bd=mk('span','bdg');bd.innerHTML=PIC[k];b.style.setProperty('--pc',p.color);b.title=p.tag;
+      var bd=mk('span','bdg');bd.innerHTML=PIC[k];
       var tx=mk('span','mpt');tx.appendChild(mk('b','',p.name));
       
       var ck=mk('span','ck');ck.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -3007,7 +3093,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       if(!OKF.test(f.name)){skipped++;return}
       var ext=(f.name.match(/\.[^.]+$/)||[''])[0];
       var vec=C.isVector(f.name);
-      var it={id:++seq,file:f,name:f.name,ext:ext,url:vec?'':URL.createObjectURL(f),video:ext.toLowerCase()==='.mp4',vector:vec,data:{},err:{},busy:false,note:'',frames:null};
+      var it={id:++seq,file:f,name:f.name,ext:ext,url:vec?'':URL.createObjectURL(f),video:/^\.(mp4|mov)$/i.test(ext),vector:vec,data:{},err:{},busy:false,note:'',frames:null};
       items.push(it);build(it);$('mList').appendChild(it.el);n++;
       if(vec)readVector(it);
     });
@@ -3022,14 +3108,14 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       it.vec=v;if(it.removed)return;
       it.url=URL.createObjectURL(v.blob);it.q.th.src=it.url;
       it.q.sub.textContent=fmt(it.file.size)+' · '+v.kind+' vector · preview: '+v.source;
-    },function(e){it.vecErr=e.message||'This file could not be read.';if(!it.removed)it.q.sub.textContent=fmt(it.file.size)+' · '+(/\.ai$/i.test(it.name)?'AI':'EPS')+' vector · could not be read'}).then(function(){if(!it.removed){body(it);head(it);counters()}});
+    },function(e){it.vecErr=e.message||'This file could not be read.';if(!it.removed)it.q.sub.textContent=fmt(it.file.size)+' · '+vecLabel(it.name)+' vector · could not be read'}).then(function(){if(!it.removed){body(it);head(it);counters()}});
   }
   function build(it){
     var d=mk('div','mt-it');
     var h=mk('div','mt-head'),th=it.video?document.createElement('video'):document.createElement('img');th.className='th';
     if(it.video){th.muted=true;th.playsInline=true;th.preload='metadata';th.src=it.url+'#t=0.1'}else{th.alt='';th.src=it.vector?VPH:it.url}
     var inf=mk('div','mt-info'),fn=mk('div','mt-fn',it.name);fn.title=it.name;
-    var sub=mk('div','mt-sub',fmt(it.file.size)+' · '+(it.video?'Video':(it.vector?(/\.ai$/i.test(it.name)?'AI':'EPS')+' vector · reading preview…':'Image'))),note=mk('div','mt-note'),nn=mk('div','mt-nn');
+    var sub=mk('div','mt-sub',fmt(it.file.size)+' · '+(it.video?'Video':(it.vector?vecLabel(it.name)+' vector · reading preview…':'Image'))),note=mk('div','mt-note'),nn=mk('div','mt-nn');
     inf.appendChild(fn);inf.appendChild(nn);inf.appendChild(sub);inf.appendChild(note);
     var side=mk('div','mt-side'),bd=mk('span','bd','Ready'),acts=mk('div','mt-acts');
     var dl=btn('Download file','p',function(){dlOne(it,dl)});
@@ -3048,7 +3134,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   function head(it){
     var s=stateOf(it);it.el.setAttribute('data-s',s);
     it.q.bd.textContent={ready:'Ready',processing:'Processing',success:'Done',failed:'Failed'}[s];
-    it.q.note.textContent=it.note||it.nameErr||'';
+    it.q.note.textContent=it.note||it.nameErr||fmtWarn(it,plat)||'';
     it.q.nn.textContent=it.newName?'New name: '+outName(it):'';
     it.q.rg.textContent=it.data[plat]?'Regenerate':'Generate';it.q.rg.disabled=running||!!it.vecErr;it.q.rm.disabled=it.busy;
     it.q.dl.hidden=it.q.cs.hidden=!it.data[plat];it.q.dl.disabled=it.q.cs.disabled=it.busy;
@@ -3159,7 +3245,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       json='{"title":"...",'+json.slice(1);
       if(p.free)f.push('title: one clear, natural, professional English title that describes the main subject and its important visual details. Choose the best length yourself: usually 6 to 15 words and never more than '+L+' characters. Start with the main subject. Describe only what is clearly visible. No keyword stuffing, brand names, trademarks, real people names, file extensions, camera words or promotional words, and no words like "stock", "photo of" or "image of". No full stop at the end.');
       else if(pk==='adobe')f.push('title: '+p.words[0]+' to '+p.words[1]+' words, at most '+L+' characters including spaces. Adobe Stock rules: a short, factual, natural phrase that sounds right when spoken (not a formal sentence and never a list of keywords). It is searchable and becomes part of the page URL, so start with the main subject and the main buyer search phrase, then the most important visual detail, setting or concept. Be specific (species, breed, cuisine, material, plant or object type) when you are sure. No camera or gear terms, no file information, no brand, product, company, artist, real person or fictional character names. No full stop at the end.');
-      else if(pk==='freepik')f.push('title: '+p.words[0]+' to '+p.words[1]+' words, between '+p.minc+' and '+L+' characters. Freepik rules: one clear English sentence or phrase that says exactly what the resource is. For vectors and illustrations name the real style when visible (flat, hand drawn, watercolor, line art, isometric, cartoon, 3d, gradient) and the resource type only when it really is one (pattern, icon set, background, frame, banner, poster, card, sticker). Never mention the file type (vector file, eps, ai, jpg, png). No unnecessary or undescriptive words, no brand names. No full stop at the end.');
+      else if(pk==='freepik')f.push('title: '+p.words[0]+' to '+p.words[1]+' words, between '+p.minc+' and '+L+' characters. Freepik rules: one clear English sentence or phrase that says exactly what the resource is. For vectors and illustrations name the real style when visible (flat, hand drawn, watercolor, line art, isometric, cartoon, 3d, gradient) and the resource type only when it really is one (pattern, icon set, background, frame, banner, poster, card, sticker). Never mention the file type (vector file, eps, ai, svg, jpg, png, mp4, mov). No unnecessary or undescriptive words, no brand names. No full stop at the end.');
       else f.push('title: '+p.words[0]+' to '+p.words[1]+' words, '+(p.minc?'between '+p.minc+' and '+L+' characters':'at most '+L+' characters')+' including spaces. Clear, natural, professional English that describes the main subject and its important visual characteristics. Start with the main subject. Describe only what is clearly visible. No keyword stuffing, no unnecessary words, no brand names, trademarks, logos, real people names, file extensions, technical or camera words, no promotional words, and no words like "stock", "photo of" or "image of". No full stop at the end.');
     }
     if(p.fields.indexOf('description')>-1){
@@ -3167,7 +3253,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       f.push('Shutterstock rules for the description: a detailed sentence that covers who or what, doing what, where and when (season or time of day only if clearly visible) plus the mood, and that uniquely identifies this file. Never repeat the same word in the description, never list keywords, no camera information, links or trademarks.');
       f.push('description: one natural, meaningful, descriptive sentence of '+p.words[0]+' to '+p.words[1]+' words and never more than '+L+' characters including spaces and punctuation. Aim for '+Math.max(p.words[0],p.words[1]-2)+' to '+p.words[1]+' words and about '+Math.round(L*.88)+' to '+L+' characters. If the word target and the character limit conflict, the character limit and factual accuracy always win, so use short words. Describe the real visible content. No keyword lists, no repeated phrases, no promotional language, no brand names, trademarks or real people names.');
     }
-    f.push('Keyword quality rules for every platform: think like a buyer and include (1) the main subject with its specific and general names, for example golden retriever, dog, pet, animal; (2) visible objects, actions and the setting or background; (3) visual qualities: colors, light, texture, composition (close-up, top view, copy space, isolated) and style; (4) concepts, feelings and uses (teamwork, freshness, celebration, background, banner design) that the asset truly supports; (5) number of people, age group and gender only when clearly visible. The main words of the title or description must also appear among the keywords. Never include both the singular and plural or near-variant of one word (dog, dogs, doggy). No stop words, articles or prepositions as keywords, no symbols, no numbers, no camera or file words.'+(pk==='adobe'?' The first 10 keywords decide Adobe Stock search ranking: put the most important and specific subject, type and concept words there.':'')+(pk==='freepik'?' Freepik: order by relevance, include theme, style and concept tags, and never add resource words (banner, poster, mockup, flyer) unless the asset really is one.':'')+(pk==='shutter'?' Shutterstock: tailor the list to this one file, use specific single or compound words, include broader topics, feelings and associations, and never spam or repeat word forms.':''));
+    f.push('Keyword quality rules for every platform: think like a buyer and include (1) the main subject with its specific and general names, for example golden retriever, dog, pet, animal; (2) visible objects, actions and the setting or background; (3) visual qualities: colors, light, texture, composition (close-up, top view, copy space, isolated) and style; (4) concepts, feelings and uses (teamwork, freshness, celebration, background, banner design) that the asset truly supports; (5) number of people, age group and gender only when clearly visible. The main words of the title or description must also appear among the keywords. Never include both the singular and plural or near-variant of one word (dog, dogs, doggy). No stop words, articles or prepositions as keywords, no symbols, no numbers, no camera or file words. Build the list in this order: (a) the exact subject and its general category, (b) the type of asset and how a buyer would use it (background, banner, pattern, icon, wallpaper, template), (c) style, technique and composition, (d) colors, light and materials, (e) mood, emotions and concepts the picture truly expresses, (f) setting, season or time of day only when clearly visible. Prefer search phrases buyers really type, in the most common spelling, over rare or clever words. Never add a keyword that is not clearly supported by the picture.'+(pk==='adobe'?' The first 10 keywords decide Adobe Stock search ranking: put the most important and specific subject, type and concept words there.':'')+(pk==='freepik'?' Freepik: order by relevance, include theme, style and concept tags, and never add resource words (banner, poster, mockup, flyer) unless the asset really is one.':'')+(pk==='shutter'?' Shutterstock: tailor the list to this one file, use specific single or compound words, include broader topics, feelings and associations, and never spam or repeat word forms.':''));
     if(p.free)f.push('keywords: as many accurate keywords as this asset truly supports, between '+p.kw[0]+' and '+p.kw[1]+' (most assets: 25 to 45). Quality first: never add a keyword only to make the list longer. Lowercase English, single words or meaningful two-word compounds, ordered by descending relevance with the strongest subjects first. No duplicates, brand names, trademarks or people names. Never invent anything.');
     else f.push('keywords: between '+p.kw[0]+' and '+n+' items (aim for '+n+' when they are all accurate; never add a keyword only to fill the count). Lowercase English. Single words or meaningful two-word compounds. Order them by descending relevance: the first 10 must be the strongest and most accurate subjects, objects and concepts'+(pk==='adobe'?' because Adobe Stock gives the first 10 keywords the most search weight':'')+'. Then add accurate actions, visual characteristics, colors, styles, moods and relevant broader concepts. No duplicates, no irrelevant, trending, misleading or exaggerated terms, no brand names, trademarks, copyrighted names or people names. Never invent objects, colors, locations, actions or concepts.');
     if(p.cats){
@@ -3176,9 +3262,11 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     }else json+='}';
     if(withName){
       json='{"filename":"...",'+json.slice(1);
-      f.push('filename: a search-friendly file name WITHOUT extension. 4 to 8 lowercase English words (letters a to z only) joined by single hyphens, the main buyer search term in the first 2 to 3 words. No digits, no repeated word, no brand, place or people names, no filler words (beautiful, amazing, stunning, best, premium, perfect, nice, aesthetic), no format words (png, jpg, eps, vector, hd), no sequence words (copy, new, version, final, set, pack). Never start or end with a, an, the, of, on, with, in, over, across, through or and. Use the word transparent only if BACKGROUND says transparent. It must be clearly different from every name already used.');
+      f.push('filename: a search-friendly file name WITHOUT extension. 4 to 8 lowercase English words (letters a to z only) joined by single hyphens, the main buyer search term in the first 2 to 3 words. No digits, no repeated word, no brand, place or people names, no filler words (beautiful, amazing, stunning, best, premium, perfect, nice, aesthetic), no format words (png, jpg, eps, svg, mov, mp4, vector, hd), no sequence words (copy, new, version, final, set, pack). Never start or end with a, an, the, of, on, with, in, over, across, through or and. Use the word transparent only if BACKGROUND says transparent. It must be clearly different from every name already used.');
     }
     f.push(p.free?'This is general-purpose metadata for any website or marketplace: make it the best possible description of the asset.':'Write for '+p.name+' only and follow its own rules. Do not copy wording from other marketplaces.');
+    f.push('Quality check before answering: the '+(p.fields.indexOf('title')>-1?'title':'description')+' must be unique to this exact file, factual, specific and free of filler such as beautiful, amazing, stunning, perfect or high quality; it must not be a keyword list; the strongest buyer search phrase belongs near the start; every important word of it must also appear in the keywords; and nothing may describe something that is not visible.');
+    f.push('For a video describe the main subject, its movement and the setting, using frames in time order; do not use the words video, footage or clip. For a vector or illustration name the real style and subject. For an icon or pattern name what it shows and its style.');
     f.push('Before answering, silently check the word count, character count, keyword count, duplicates, keyword order, spelling and grammar, and correct any problem.');
     return 'You are an expert microstock metadata generator for contributors who upload to '+(p.free?'stock sites and their own websites':p.name)+'. Accuracy comes first, then marketplace compliance, relevance and keyword order.\nReturn ONLY valid JSON in this shape: '+json+'\nRules:\n- '+f.join('\n- ');
   }
@@ -3209,6 +3297,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     chk(f,d[f],TL(pk),p.minc);
     var arr=Array.isArray(o.keywords)?o.keywords:String(o.keywords||'').split(','),seen={};
     d.keywords=arr.map(function(k){return str(k).toLowerCase().replace(/^[#\-\s]+|[,.;]+$/g,'')}).filter(function(k){if(k.length<2||k.length>40||seen[k])return false;seen[k]=1;return true});
+    if(pk==='adobe')d.keywords=d.keywords.filter(function(k){return !/^(vectors?|illustrations?|videos?|footage|4k|uhd|hd)$/.test(k)});
     d.keywords=applyKw(d.keywords,n);
     if(d.keywords.length<p.kw[0])hard.push({k:'kw',m:'Only '+d.keywords.length+' keywords came back. At least '+p.kw[0]+' are needed'+(p.free?'.':'; give exactly '+n+'.')});
     else if(!p.free&&d.keywords.length<n)soft.push('Only '+d.keywords.length+' keywords came back; give exactly '+n+'.');
@@ -3248,7 +3337,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   try{var ar=localStorage.getItem('rz-autorn');if(ar==='0')$('oRn').checked=false}catch(e){}
   $('oRn').addEventListener('change',function(){try{localStorage.setItem('rz-autorn',this.checked?'1':'0')}catch(e){}});
   function baseOf(n){return n.replace(/\.[^.]+$/,'')}
-  function slug(v){return String(v||'').toLowerCase().replace(/\.(png|jpe?g|mp4|eps|ai)$/i,'').replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,120)}
+  function slug(v){return String(v||'').toLowerCase().replace(/\.(png|jpe?g|mp4|mov|eps|ai|svg)$/i,'').replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,120)}
   function outName(it){return(slug(it.newName)||baseOf(it.name))+it.ext}
   function prevMeta(it){var a=items.filter(function(x){return x!==it&&x.newName}).map(function(x){return x.newName}).concat(it.hist||[]),g=hLoad().n.slice(-30);g.forEach(function(x){if(a.indexOf(x)<0)a.unshift(x)});return a}
   async function ensureName(it,force){
@@ -3286,7 +3375,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var twin=items.some(function(x){return x!==it&&!x.removed&&x.file.size===it.file.size&&(x.name===it.name||x.file.lastModified===it.file.lastModified)});
     var fld=p.title?'Titles':'Descriptions',TRIES=5;
     for(var i=0;i<TRIES;i++){
-      var t='Asset: '+(it.video?'video, 3 frames in time order':(it.vector?'vector illustration from an Adobe Illustrator '+it.vec.kind+' file, seen through the preview saved inside it ('+it.vec.source+'). Describe the artwork itself; vector and illustration are fitting keywords when they match':'single image'))+'.';
+      var t='Asset: '+(it.video?'video, 3 frames in time order':(it.vector?'vector illustration from an '+it.vec.kind+' file, seen through the preview ('+it.vec.source+'). Describe the artwork itself'+(pk==='adobe'?'. Do not use the words vector, illustration or video in the title or the keywords (Adobe Stock sets the content type from the file)':'; vector and illustration are fitting keywords when they match'):'single image'))+'.';
       if(it.vector&&it.vec.info)t+='\nFacts read from the file (use only if they match the artwork): '+it.vec.info+'.';
       if(wantName&&!it.newName)t+='\nBACKGROUND (measured from the real pixels, always correct): '+it.bg+'\nFile names already used by other files (never repeat or closely copy them):\n'+(prevMeta(it).slice(-40).join('\n')||'(none)');
       if(others.length){
@@ -3423,12 +3512,34 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     }
     return out;
   }
+  // Walks the top-level boxes (atoms) of an MP4 / MOV file. True only if they end exactly at the end of the file.
+  async function bmffSafe(file){
+    try{
+      var size=file.size,pos=0,seenFtyp=false,seenMoov=false,n=0;
+      if(size<16||size>=4294967295*2)return false;
+      while(pos<size){
+        if(size-pos<8||++n>100000)return false;
+        var h=new Uint8Array(await file.slice(pos,pos+16).arrayBuffer()),len=((h[0]<<24)|(h[1]<<16)|(h[2]<<8)|h[3])>>>0,t=String.fromCharCode(h[4],h[5],h[6],h[7]);
+        if(len===1){if(h.length<16)return false;var hi=((h[8]<<24)|(h[9]<<16)|(h[10]<<8)|h[11])>>>0,lo=((h[12]<<24)|(h[13]<<16)|(h[14]<<8)|h[15])>>>0;len=hi*4294967296+lo}
+        else if(len===0)return false;
+        if(len<8||pos+len>size)return false;
+        if(t==='ftyp'||t==='moov'||t==='mdat'||t==='free'||t==='skip'||t==='wide'||t==='pnot'||t==='uuid'||t==='moof'||t==='mfra'||t==='sidx'||t==='meta'||t==='styp'||t==='prft'||t==='pdin'||t==='junk'||t==='PICT'||t==='XMP_'){if(t==='ftyp')seenFtyp=true;if(t==='moov')seenMoov=true}
+        else if(!/^[\x20-\x7e\xa9]{4}$/.test(t))return false;
+        pos+=len;
+      }
+      return pos===size&&seenMoov&&(seenFtyp||/\.mov$/i.test(file.name));
+    }catch(e){return false}
+  }
   async function embed(it,pk){
     var v=dOf(it,pk),ext=it.ext.toLowerCase();
-    if(it.vector)return it.file;   // EPS / AI: the original bytes, untouched (metadata goes in the CSV)
-    if(ext==='.mp4'){
+    if(it.vector)return it.file;   // EPS / AI / SVG: the original bytes, untouched (metadata goes in the CSV)
+    if(ext==='.mp4'||ext==='.mov'){
+      var mime=ext==='.mov'?'video/quicktime':'video/mp4';
+      // The XMP box is appended after the last top-level box. That is only safe when the file really ends with a complete box
+      // (not a "box to the end of file" size of 0, and no cut-off data). Otherwise the original is returned untouched.
+      if(!(await bmffSafe(it.file)))return it.file;
       var x=xmp(v),box=cat([be(x.length+24,4),u8('uuid'),new Uint8Array([0xbe,0x7a,0xcf,0xcb,0x97,0xa9,0x42,0xe8,0x9c,0x71,0x99,0x94,0x91,0xe3,0xaf,0xac]),x]);
-      return new Blob([it.file,box],{type:'video/mp4'});
+      return new Blob([it.file,box],{type:mime});
     }
     var buf=await it.file.arrayBuffer(),out=ext==='.png'?pngEmbed(buf,v):jpegEmbed(buf,v);
     return out?new Blob(out,{type:ext==='.png'?'image/png':'image/jpeg'}):it.file;
@@ -3439,7 +3550,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   async function dlOne(it,b){
     var t=b.textContent;b.disabled=true;b.textContent='Preparing…';
-    try{var on=outName(it);saveBlob(await embed(it,plat),on);banner(it.vector?'Saved '+on+'. The '+it.vec.kind+' file is exactly your original, only renamed; its metadata is in the CSV.':'Saved '+on+' with title, description and keywords written inside.','ok')}
+    try{var on=outName(it);saveBlob(await embed(it,plat),on);banner(it.vector?'Saved '+on+'. The '+it.vec.kind+' file is exactly your original, only renamed; its metadata is in the CSV.':(it.video?'Saved '+on+'. If the video could not take the metadata safely it is your original, only renamed. The CSV always has the full metadata.':'Saved '+on+' with title, description and keywords written inside.'),'ok')}
     catch(e){banner('Could not prepare this file. Try again.','error')}
     b.textContent=t;b.disabled=false;
   }
@@ -3448,7 +3559,11 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var base=list.length===1?slug(baseOf(list[0].name))+'-':'';
     saveBlob(new Blob([csv(pk,list)],{type:'text/csv;charset=utf-8'}),base+PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');
     var cnt={},same=0;list.forEach(function(x){var k=x.name.toLowerCase();cnt[k]=(cnt[k]||0)+1});Object.keys(cnt).forEach(function(k){if(cnt[k]>1)same+=cnt[k]});
-    banner('CSV saved for '+list.length+' file'+(list.length>1?'s':'')+' with your original file names. Upload the same original files to '+PL[pk].name+' and then the CSV.'+(same?' Note: '+same+' files share the same original name, so '+PL[pk].name+' can match only one of them. For those, use Download instead (each gets its own new name and metadata inside).':''),same?'info':'ok');
+    var warn='';
+    if(pk==='adobe'){var lg=list.filter(function(x){return x.name.length>30}).length;if(lg)warn+=' Adobe Stock reads file names of up to 30 characters in a CSV: '+lg+' file'+(lg>1?'s have':' has')+' a longer name. Shorten those names before you upload.'}
+    if(pk==='shutter'){var nc=list.filter(function(x){return !(x.data.shutter.categories||[]).length}).length;if(nc)warn+=' Shutterstock needs 1 or 2 categories for every file: '+nc+' file'+(nc>1?'s have':' has')+' none yet. Choose them before you upload.'}
+    var bad=list.filter(function(x){return fmtWarn(x,pk)}).length;if(bad)warn+=' '+bad+' file'+(bad>1?'s are':' is')+' not in a format '+PL[pk].name+' accepts.';
+    banner('CSV saved for '+list.length+' file'+(list.length>1?'s':'')+' with your original file names. Upload the same original files to '+PL[pk].name+' and then the CSV.'+warn+(same?' Note: '+same+' files share the same original name, so '+PL[pk].name+' can match only one of them. For those, use Download instead (each gets its own new name and metadata inside).':''),(same||warn)?'info':'ok');
   }
   // Download All: every file is downloaded on its own (no ZIP), in its own format and with its new name
   $('mDlAll').addEventListener('click',async function(){
@@ -3473,10 +3588,10 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var sep=pk==='freepik'?';':',',rows=[];
     if(pk==='adobe'){
       rows.push(['Filename','Title','Keywords','Category','Releases']);
-      list.forEach(function(it){var d=it.data.adobe,c=d.categories&&d.categories[0];rows.push([it.name,d.title,d.keywords.join(', '),c?ADOBE_CATS.indexOf(c)+1:'',''])});
+      list.forEach(function(it){var d=it.data.adobe,c=d.categories&&d.categories[0];rows.push([it.name,adobeText(d.title),d.keywords.join(', '),c?ADOBE_CATS.indexOf(c)+1:'',''])});
     }else if(pk==='shutter'){
-      rows.push(['Filename','Description','Keywords','Categories','Editorial','Mature content','illustration']);
-      list.forEach(function(it){var d=it.data.shutter;rows.push([it.name,d.description,d.keywords.join(', '),(d.categories||[]).join(', '),'no','no',(it.vector||ctype==='illustration')?'yes':'no'])});
+      rows.push(['Filename','Description','Keywords','Categories','Illustration','Mature Content','Editorial']);
+      list.forEach(function(it){var d=it.data.shutter;rows.push([it.name,d.description,d.keywords.join(', '),(d.categories||[]).join(', '),(it.vector||ctype==='illustration')?'yes':'no','no','no'])});
     }else if(pk==='general'){
       rows.push(['Filename','Title','Keywords']);
       list.forEach(function(it){var d=it.data.general;rows.push([it.name,d.title,d.keywords.join(', ')])});
