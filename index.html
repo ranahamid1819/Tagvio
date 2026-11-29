@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://tagvio.online/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Rana Hamid">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.ftcdn.net https://*.adobe.com; media-src 'self' blob:; connect-src https://stock.adobe.io https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.x.ai https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com/gsi/client https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.ftcdn.net https://*.adobe.com https://*.supabase.co https://*.googleusercontent.com; media-src 'self' blob:; frame-src https://accounts.google.com https://challenges.cloudflare.com; connect-src https://stock.adobe.io https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.x.ai https://api.openai.com https://*.supabase.co wss://*.supabase.co https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tagvio">
@@ -23,21 +23,23 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<script>document.documentElement.className+=" spa rz-in"</script>
+<script>document.documentElement.className+=" spa";try{if(localStorage.getItem("tg-auth"))document.documentElement.className+=" rz-in"}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tagvio","url":"https://tagvio.online/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","description":"Free AI tool that writes file names, titles, keywords and categories for Adobe Stock, Shutterstock and Freepik contributors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rana Hamid"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261128-5">
+<link rel="stylesheet" href="auth.css?v=20261129-1">
 </head>
 <body>
 <header class="top"><div class="wrap hbar">
   <div class="brand">
     <h1 class="brand-logo" aria-label="Tagvio"><svg class="rzlogo" viewBox="0 0 128 52" role="img" aria-hidden="true" focusable="false"><text class="lg-w lg-t" x="0" y="42" font-size="42" font-weight="800" textLength="125.5" lengthAdjust="spacingAndGlyphs" style="font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:-1px">tagvıo</text><path class="lg-tag" d="M90.5 7h8.5l5 5-5 5h-8.5z"/></svg></h1>
   </div>
-  <nav class="nav" id="znav" aria-label="Main"><a href="#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a><a href="#tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/></svg>Tools</a><a href="#pricing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Pricing</a><a href="#faq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>FAQ</a><a href="#contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact</a>
+  <nav class="nav" id="znav" aria-label="Main"><a href="#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a><a href="#tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/></svg>Tools</a><a href="#pricing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Pricing</a><a href="#faq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>FAQ</a><a href="#contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact</a><a href="#admin" id="tgAdminNav" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>Admin</a>
   </nav>
   <button class="icon" id="theme" type="button" aria-label="Switch light or dark theme" title="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+  <div id="tgAcct"></div>
 <button class="icon zburger" id="zmenu" type="button" aria-label="Open menu" aria-controls="znav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="zov" id="zov"></div>
 </div></header>
@@ -348,7 +350,7 @@
 
 <section id="privacy" class="wrap sec pg legal">
   <h2>Privacy</h2>
-  <p class="sub">Short and clear: what happens to your files and data on Tagvio. Last updated: 27 November 2026.</p>
+  <p class="sub">Short and clear: what happens to your files and data on Tagvio. Last updated: 29 November 2026.</p>
   <div class="card lg">
     <h3>Your files</h3>
     <p>Tagvio runs in your browser. Your original files are never uploaded to a Tagvio server, because Tagvio has no server. Renaming, CSV export and writing metadata into JPG and PNG files all happen on your own device.</p>
@@ -356,8 +358,10 @@
     <p>To write metadata, a resized copy of each image (or three frames of a video) is sent directly from your browser to the AI service you choose: Google Gemini, Groq, OpenRouter, xAI or OpenAI. That service handles it under its own privacy policy. Tagvio never sees these requests.</p>
     <h3>Your API keys and settings</h3>
     <p>Your API keys, limits and preferences are saved only in your browser's local storage on this device. You can delete them any time from API Keys, or by clearing your browser data.</p>
-    <h3>Cookies and tracking</h3>
-    <p>Tagvio uses no cookies, no ads and no analytics. Fonts load from Google Fonts, and the site is hosted on GitHub Pages; both may see your IP address as part of delivering the page.</p>
+    <h3>Your account</h3>
+    <p>To use the tools you create an account with your email and password or with Google. We store your name, email, profile photo (if you add one), when you joined and when you last logged in and visited. Accounts are stored with Supabase. You can change your name and photo any time in your account menu, and ask us to delete your account from the <a href="#contact">Contact</a> page.</p>
+    <h3>Cookies and visit statistics</h3>
+    <p>Tagvio uses no ads and no third-party analytics. Your browser keeps your login and a random visitor number in local storage. Each page you open is counted (page, time, the site you came from and your account if you are logged in) so we can see how many people use Tagvio. Signup and login are protected by Cloudflare Turnstile, and Google login is provided by Google. Fonts load from Google Fonts, and the site is hosted on GitHub Pages. These services may see your IP address as part of delivering the page.</p>
     <h3>Questions</h3>
     <p>Write to us from the <a href="#contact">Contact</a> page.</p>
   </div>
@@ -376,6 +380,10 @@
     <h3>Not affiliated</h3>
     <p>Tagvio is an independent tool. It is not affiliated with, endorsed by or sponsored by Adobe, Shutterstock or Freepik. Adobe Stock, Shutterstock and Freepik are trademarks of their owners.</p>
   </div>
+</section>
+
+<section id="admin" class="wrap sec pg">
+  <div id="tgAdminBody"><div class="card ad-deny"><h2>Admins only</h2><p class="sub">Log in with an admin account to see the dashboard.</p></div></div>
 </section>
 
 <footer class="ft ft2">
@@ -1094,7 +1102,7 @@ $('theme').addEventListener('click',function(){
 </script>
 <script>
 (function(){
-  var ids=['home','tools','pricing','faq','contact','privacy','terms'],body=document.body;
+  var ids=['home','tools','pricing','faq','contact','privacy','terms','admin'],body=document.body;
   function show(){
     var h=(location.hash||'').slice(1);if(ids.indexOf(h)<0)h='home';
     ids.forEach(function(id){var e=document.getElementById(id);if(e)e.classList.toggle('on',id===h);});
@@ -2068,6 +2076,8 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   new MutationObserver(function(m){for(var i=0;i<m.length;i++)if(m[i].addedNodes.length){setTimeout(arm,30);break}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="auth.js?v=20261129-1"></script>
 <a class="fab fab-wa" href="https://wa.me/8801824704006" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span class="fabdot" aria-hidden="true"></span><span class="fabi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.3 8.4c0 3.3 3 6.3 6.3 6.3l.9-1.3-1.9-1-.9.7c-1-.4-2-1.4-2.4-2.4l.7-.9-1-1.9z" fill="currentColor" stroke-width="1"/></svg></span></a>
 </body>
 </html>
