@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://tagvio.online/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Rana Hamid">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com/gsi/client https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.ftcdn.net https://*.adobe.com https://*.supabase.co https://*.googleusercontent.com; media-src 'self' blob:; frame-src https://accounts.google.com https://challenges.cloudflare.com; connect-src https://stock.adobe.io https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.x.ai https://api.openai.com https://*.supabase.co wss://*.supabase.co https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com/gsi/client https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.ftcdn.net https://*.adobe.com https://*.supabase.co https://*.googleusercontent.com; media-src 'self' blob:; frame-src https://accounts.google.com https://challenges.cloudflare.com; connect-src https://api.apify.com https://stock.adobe.io https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.x.ai https://api.openai.com https://*.supabase.co wss://*.supabase.co https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tagvio">
@@ -23,6 +23,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="1.8";</script>
 <script>document.documentElement.className+=" spa";try{if(localStorage.getItem("tg-auth"))document.documentElement.className+=" rz-in"}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tagvio","url":"https://tagvio.online/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","description":"Free AI tool that writes file names, titles, keywords and categories for Adobe Stock, Shutterstock and Freepik contributors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rana Hamid"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1659,6 +1660,59 @@ details p{font-size:.9rem;padding:0 18px 16px}
 .pl li b{font-weight:700;color:var(--tx)}
 .pl li span{color:var(--mut);font-weight:400}
 .pl{gap:12px}
+/* ===== v23: Adobe Stock Finder (Apify) ===== */
+.fz-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#fzKeyBtn{flex:none;height:40px;min-height:0;padding:0 8px 0 14px;gap:8px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--ac);background:var(--surface)!important;background-image:none!important;border:1px solid color-mix(in srgb,var(--ac) 38%,var(--bd))!important;box-shadow:none}
+#fzKeyBtn::after{display:none}
+#fzKeyBtn:hover{background:var(--ac-s)!important;border-color:var(--ac)!important}
+#fzKeyBtn svg{width:16px;height:16px}
+#fzKeyBtn .pill{font-size:.72rem;padding:3px 10px}
+.fz-mode{flex-wrap:wrap}
+.fz-filters label{flex-wrap:nowrap;white-space:nowrap}
+.fz-tags i.non{background:#16a34a;color:#fff}
+.fz-tags i.ai{background:#8b5cf6;color:#fff}
+.fz-nums{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fz-nums div,.fz-up{padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--surface2);min-width:0}
+.fz-nums small,.fz-up small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.fz-nums b{display:block;font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx)}
+.fz-nums div:first-child b{color:var(--ac)}
+.fz-up b{font-size:.92rem;font-weight:700;color:var(--tx)}
+.fz-up span{font-size:.78rem;color:var(--mut);margin-left:6px}
+.fz-meta .fz-id{font-family:var(--fm);font-size:.74rem}
+.fz-saved{display:grid;gap:8px;margin-top:16px}
+.fz-sv{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surface)}
+.fz-sv div{flex:1;min-width:0}
+.fz-sv b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fz-sv small{color:var(--mut);font-size:.8rem}
+#fzKlist .kr .pill{flex:none}
+@media (max-width:640px){#fzKeyBtn{width:100%;justify-content:space-between}.fz-sv{flex-wrap:wrap}}
+
+/* ===== v24: Tools picker popup + current tool name ===== */
+#tools .tsw{display:none}
+.tl-cur{display:inline-flex;align-items:center;gap:6px;margin:2px 0 18px;padding:4px 12px 4px 0;border:0;background:none;color:var(--ac);font:600 1rem var(--fb);cursor:pointer;border-radius:8px}
+.tl-cur:hover{text-decoration:underline;text-underline-offset:4px}
+.tl-cur svg{transition:transform .2s}
+.tl-cur:hover svg{transform:translateY(2px)}
+.tp-dlg{width:min(440px,calc(100vw - 24px))}
+.tp-card{position:relative;padding:24px!important;margin:0!important}
+.tp-card h2{margin:0;font-size:1.3rem}
+.tp-sub{margin:4px 0 0;color:var(--mut);font-size:.9rem}
+.tp-x{position:absolute;top:14px;right:14px;width:34px;height:34px}
+.tp-list{display:grid;gap:10px;margin-top:18px}
+.tp-opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--surface);color:var(--tx);cursor:pointer;text-align:left;font:inherit;transition:border-color .2s,background .2s,transform .2s}
+.tp-opt:hover,.tp-opt:focus-visible{border-color:var(--ac);background:var(--ac-s);transform:translateY(-1px)}
+.tp-opt.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.tp-ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--brand);color:#fff;box-shadow:0 8px 18px -10px rgba(124,92,245,.9)}
+.tp-tx{display:flex;flex-direction:column;min-width:0}
+.tp-tx b{font-size:1rem}
+.tp-tx small{font-size:.84rem;color:var(--mut)}
+.tp-go{margin-left:auto;flex:none;color:var(--mut)}
+.tp-opt:hover .tp-go{color:var(--ac)}
+
+/* ===== v25: site version label ===== */
+.brand{position:relative}
+.tg-ver{flex:none;align-self:center;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd));background:var(--ac-s);color:var(--ac);font:700 .72rem/1 var(--fb);letter-spacing:.02em;white-space:nowrap}
+@media (min-width:1024px){.top .brand{flex-direction:row;align-items:center;gap:10px}}
 </style>
 <link rel="stylesheet" href="auth.css?v=20261129-1">
 </head>
@@ -1666,7 +1720,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
 <header class="top"><div class="wrap hbar">
   <div class="brand">
     <h1 class="brand-logo" aria-label="Tagvio"><svg class="rzlogo" viewBox="0 0 128 52" role="img" aria-hidden="true" focusable="false"><text class="lg-w lg-t" x="0" y="42" font-size="42" font-weight="800" textLength="125.5" lengthAdjust="spacingAndGlyphs" style="font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:-1px">tagvıo</text><path class="lg-tag" d="M90.5 7h8.5l5 5-5 5h-8.5z"/></svg></h1>
-  </div>
+  <span class="tg-ver" title="Site version">v1.8</span></div>
   <nav class="nav" id="znav" aria-label="Main"><a href="#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a><a href="#tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/></svg>Tools</a><a href="#pricing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Pricing</a><a href="#faq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>FAQ</a><a href="#contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact</a><a href="#admin" id="tgAdminNav" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>Admin</a>
   </nav>
   <button class="icon" id="theme" type="button" aria-label="Switch light or dark theme" title="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
@@ -1680,7 +1734,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
     <span class="zbadge"><i></i>Made for stock photographers, designers and video creators</span>
     <h2 class="ztitle">Name and tag every stock file the way buyers search.</h2>
     <p class="zsub zlines"><span>Rename hundreds of JPG, PNG, SVG, MP4, MOV, EPS and AI files in one go, with clean keyword-first names.</span><span>Get titles, keywords and categories for Adobe Stock, Shutterstock and Freepik.</span><span>Edit anything, then download every file with its new name or export a ready-to-upload CSV.</span></p>
-    <div class="zcta"><a class="btn p in-only" href="#tools">Start for free</a><a class="btn" href="#faq">Read the FAQ</a></div>
+    <div class="zcta"><a class="btn p" href="#tools" id="startFree" data-tool="meta">Start for free</a><a class="btn" href="#tools" data-tool="stock">Adobe Stock Finder</a></div>
     <div class="znote ztrust"><ul aria-label="Why you can trust Tagvio"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.5a2 2 0 0 0 .2.9l1.1 2.1a1 1 0 0 1-.9 1.5H3.6a1 1 0 0 1-.9-1.5l1.1-2.1a2 2 0 0 0 .2-.9V7a2 2 0 0 1 2-2z"/><path d="M20 16H4"/></svg><span>Files stay on your device</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Free, no card needed</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><span>CSV in each platform's format</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".6" fill="currentColor"/></svg><span>Your own AI key, kept in your browser</span></li></ul></div>
 
     <div class="rn" aria-label="Example of a renamed and tagged file">
@@ -1718,7 +1772,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
 <div id="tools" class="tw pg">
 <div class="wrap sh">
   <h2>Tools</h2>
-  <p class="sub">Upload your files. AI writes the name, title and keywords for you.</p>
+  <button type="button" class="tl-cur" id="toolName" aria-haspopup="dialog" title="Choose another tool"><span id="toolNameT">File Metadata</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 </div>
 <main class="wrap">
 <noscript><div class="bn error">JavaScript is required to use Tagvio.</div></noscript>
@@ -1846,36 +1900,31 @@ details p{font-size:.9rem;padding:0 18px 16px}
 </div>
 </div>
 <div id="paneStock">
-<section class="card fz-soon" id="fzSoon" hidden>
-  <div class="lk" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-  <h2>Adobe Stock Finder</h2>
-  <span class="pill">Coming soon</span>
-  <p>Soon you will be able to search Adobe Stock, see the best-selling files for any topic and track any contributor's portfolio, all for free.</p>
-</section>
 <section class="card fz" aria-labelledby="h-fz">
-  <div class="fz-head">
+  <div class="fz-head fz-top">
     <div>
       <h2 id="h-fz">Adobe Stock Finder</h2>
-      <p class="fz-sub">See what sells on Adobe Stock. Search any topic or track a contributor's portfolio.</p>
+      <p class="fz-sub">See downloads, upload date and owner of any Adobe Stock file. Search a topic or track a contributor's portfolio.</p>
     </div>
+    <button class="btn apib" id="fzKeyBtn" type="button" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></svg>API Keys <span class="pill wa" id="fzKeyPill">No key</span></button>
   </div>
   <div class="fz-mode" role="tablist" aria-label="Finder mode">
     <button type="button" role="tab" class="on" data-mode="search" aria-selected="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search files</button>
     <button type="button" role="tab" data-mode="portfolio" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Track portfolio</button>
+    <button type="button" role="tab" data-mode="saved" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved</button>
   </div>
   <form class="fz-form" id="fzForm" autocomplete="off">
     <div class="fz-in">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
       <input id="fzQ" type="search" maxlength="120" placeholder="Try: business meeting, watercolor flowers, cyberpunk city" aria-label="Search Adobe Stock">
-      <button class="btn p" id="fzGo" type="submit">Search</button>
+      <button class="btn p" id="fzGo" type="submit">Scan</button>
     </div>
     <div class="fz-filters">
       <label>Sort<select id="fzOrder">
-        <option value="nb_downloads">Most downloaded</option>
-        <option value="creation">Newest</option>
-        <option value="relevance">Most relevant</option>
-        <option value="featured">Featured</option>
-        <option value="undiscovered">Undiscovered</option>
+        <option value="dl">Most downloaded</option>
+        <option value="new">Newest files</option>
+        <option value="old">Oldest files</option>
+        <option value="rate">Best per month</option>
       </select></label>
       <label>Type<select id="fzType">
         <option value="all">All types</option>
@@ -1883,13 +1932,26 @@ details p{font-size:.9rem;padding:0 18px 16px}
         <option value="illustration">Illustrations</option>
         <option value="vector">Vectors</option>
         <option value="video">Videos</option>
-        <option value="template">Templates</option>
-        <option value="3d">3D</option>
       </select></label>
       <label>AI<select id="fzAi">
         <option value="all">AI and non-AI</option>
-        <option value="true">AI only</option>
-        <option value="false">Non-AI only</option>
+        <option value="ai">AI only</option>
+        <option value="non">Non-AI only</option>
+      </select></label>
+      <label>Uploaded<select id="fzAge">
+        <option value="any">Any time</option>
+        <option value="30">Last 30 days</option>
+        <option value="180">Last 6 months</option>
+        <option value="365">Last 1 year</option>
+        <option value="old1">Older than 1 year</option>
+        <option value="old3">Older than 3 years</option>
+      </select></label>
+      <label>Files per scan<select id="fzNum">
+        <option value="24">24</option>
+        <option value="48">48</option>
+        <option value="100" selected>100</option>
+        <option value="200">200</option>
+        <option value="300">300</option>
       </select></label>
     </div>
   </form>
@@ -1901,12 +1963,33 @@ details p{font-size:.9rem;padding:0 18px 16px}
 <section class="card fz-kw" id="fzKw" hidden></section>
 
 <div class="fz-grid" id="fzGrid"></div>
+<div class="fz-saved" id="fzSaved" hidden></div>
 <div class="fz-empty" id="fzEmpty">
   <div class="lk" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-  <b>Search to see what buyers download</b>
-  <p>Results are ranked by Adobe Stock. "Most downloaded" puts the best sellers first.</p>
+  <b id="fzEmptyT">Search to see what buyers download</b>
+  <p id="fzEmptyP">Every file shows its downloads, upload date, owner and AI label.</p>
+  <p id="fzEmptyK" hidden style="margin-top:14px"><button class="btn p" id="fzAddKey" type="button">Add API key</button></p>
 </div>
-<div class="fz-more"><button class="btn" id="fzMore" type="button" hidden>Load more</button><button class="btn" id="fzCsv" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export CSV</button></div>
+<div class="fz-more"><button class="btn" id="fzMore" type="button" hidden>Show more</button></div>
+
+<dialog id="fzKeyDlg" class="zdlg" aria-label="Apify API keys">
+<div class="zdx"><button class="icon" id="fzKeyClose" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<section class="card" aria-labelledby="h-fzk">
+  <div class="card-h">
+    <div class="l"><h2 id="h-fzk">Apify API keys</h2><span class="pill wa" id="fzKPill">No key</span></div>
+    <a class="link" href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener noreferrer">Get API key <span aria-hidden="true">↗</span></a>
+  </div>
+  <label for="fzKey">Add a key</label>
+  <div class="row">
+    <input type="password" id="fzKey" placeholder="Paste your Apify API key" autocomplete="off" spellcheck="false">
+    <button class="btn" id="fzEye" type="button" aria-label="Show or hide key">Show</button>
+    <button class="btn p" id="fzSaveKey" type="button">Save</button>
+  </div>
+  <div class="msg" id="fzKeyMsg" role="status" hidden></div>
+  <div class="klist" id="fzKlist"></div>
+</section>
+<div class="zdf"><button class="btn p" id="fzKeyDone" type="button">Done</button></div>
+</dialog>
 </div>
 </main>
 
@@ -1938,7 +2021,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
       <li><b>Batch Upload</b> <span>Many Files at Once</span></li>
       <li><b>5 API Keys</b> <span>Auto-Switching</span></li>
     </ul>
-    <a class="btn p in-only" href="#tools">Open Tools</a>
+    <a class="btn p" href="#tools">Open Tools</a>
     <p class="hint">The free limits of your AI service still apply.</p>
   </div>
 </section>
@@ -1977,12 +2060,14 @@ details p{font-size:.9rem;padding:0 18px 16px}
 
 <section id="privacy" class="wrap sec pg legal">
   <h2>Privacy</h2>
-  <p class="sub">Short and clear: what happens to your files and data on Tagvio. Last updated: 29 November 2026.</p>
+  <p class="sub">Short and clear: what happens to your files and data on Tagvio. Last updated: 30 November 2026.</p>
   <div class="card lg">
     <h3>Your files</h3>
     <p>Tagvio runs in your browser. Your original files are never uploaded to a Tagvio server, because Tagvio has no server. Renaming, CSV export and writing metadata into JPG and PNG files all happen on your own device.</p>
     <h3>What goes to the AI service</h3>
     <p>To write metadata, a resized copy of each image (or three frames of a video) is sent directly from your browser to the AI service you choose: Google Gemini, Groq, OpenRouter, xAI or OpenAI. That service handles it under its own privacy policy. Tagvio never sees these requests.</p>
+    <h3>Adobe Stock Finder</h3>
+    <p>When you use Adobe Stock Finder, the keyword or contributor ID you type is sent directly from your browser to Apify, using your own Apify API key. Apify handles it under its own privacy policy. Tagvio never sees these requests. Your recent results are kept only in your browser for 7 days.</p>
     <h3>Your API keys and settings</h3>
     <p>Your API keys, limits and preferences are saved only in your browser's local storage on this device. You can delete them any time from API Keys, or by clearing your browser data.</p>
     <h3>Your account</h3>
@@ -2024,7 +2109,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
     </nav>
   </div>
   <p class="ftd">Tagvio is an independent tool and is not affiliated with Adobe, Shutterstock or Freepik.</p>
-  <p class="ftc">© 2026 Tagvio. All rights reserved.</p>
+  <p class="ftc">© 2026 Tagvio. All rights reserved. · <span class="tg-ver-t">Version 1.8</span></p>
 </footer>
 
 <script>
@@ -2818,6 +2903,17 @@ $('theme').addEventListener('click',function(){
   document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#gen');if(g&&noKey())openDlg();},true);
 })();
 </script>
+<dialog id="toolPick" class="zdlg tp-dlg" aria-labelledby="tpT">
+<div class="card tp-card">
+  <button type="button" class="icon tp-x" id="tpX" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="tpT">Tools</h2>
+  <p class="tp-sub">Choose a tool to open.</p>
+  <div class="tp-list">
+    <button type="button" class="tp-opt" data-tool="meta"><span class="tp-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span class="tp-tx"><b>File Metadata</b><small>AI file names, titles and keywords</small></span><svg class="tp-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button type="button" class="tp-opt" data-tool="stock"><span class="tp-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="tp-tx"><b>Adobe Stock Finder</b><small>Downloads, upload dates and owners</small></span><svg class="tp-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+</div>
+</dialog>
 <div class="ztoast" id="zToast" role="status" aria-live="polite"></div>
 <dialog id="zView" class="zview" aria-label="Preview"><button type="button" id="zViewX" aria-label="Close preview">×</button><div id="zViewBody"></div></dialog>
 <script>
@@ -2988,6 +3084,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   /* ---- tab switch ---- */
   function setTool(t){
     tools.setAttribute('data-tool',t);
+    var tn=$('toolNameT');if(tn)tn.textContent=t==='stock'?'Adobe Stock Finder':'File Metadata';
     [['tabMeta','meta'],['tabStock','stock']].forEach(function(p){
       var b=$(p[0]);if(!b)return;
       b.classList.toggle('on',t===p[1]);b.setAttribute('aria-selected',t===p[1]?'true':'false');
@@ -2996,6 +3093,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   $('tabMeta').addEventListener('click',function(){setTool('meta')});
   if($('tabStock'))$('tabStock').addEventListener('click',function(){setTool('stock')});
   setTool('meta');
+  window.TGSetTool=setTool;
 
   /* ---- helpers ---- */
   function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
@@ -3079,7 +3177,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
 
   /* ---- files ---- */
   var drop=$('mDrop'),fi=$('mFile');
-  drop.addEventListener('click',function(){fi.click()});
+  drop.addEventListener('click',function(){if(!H.classList.contains('rz-in')){if(window.RZAuth)RZAuth.open('up','Create an account or log in to use the tools.');return}fi.click()});
   fi.addEventListener('change',function(){add(fi.files);fi.value=''});
   ['dragenter','dragover'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add('o')})});
   drop.addEventListener('dragleave',function(){drop.classList.remove('o')});
@@ -3622,161 +3720,256 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 (function(){
   var $=function(id){return document.getElementById(id)};
   if(!$('fzForm'))return;
-  /* ===== Put your Adobe Stock API key between the quotes ===== */
-  var ADOBE_API_KEY='';
-  /* ============================================================ */
-  var ENDPOINT='https://stock.adobe.io/Rest/Media/1/Search/Files', PAGE=40, MAXOFF=2000;
-  var TYPES={1:'Photo',2:'Illustration',3:'Vector',4:'Video',6:'3D',7:'Template',8:'Premium',9:'Audio'};
-  var COLS=['nb_results','id','title','creator_id','creator_name','creation_date','keywords','media_type_id','is_gentech','thumbnail_500_url','thumbnail_url','details_url','category','premium_level_id'];
-  function adobe(o){
-    if(!ADOBE_API_KEY||/^YOUR/i.test(ADOBE_API_KEY))return Promise.reject(new Error('Adobe Stock Finder is not set up yet. The site owner needs to add an Adobe Stock API key.'));
-    var p=new URLSearchParams();
-    p.append('locale','en_US');
-    p.append('search_parameters[limit]',String(PAGE));
-    p.append('search_parameters[offset]',String(Math.max(0,Math.min(MAXOFF,o.offset|0))));
-    p.append('search_parameters[order]',o.order);
-    p.append('search_parameters[thumbnail_size]','500');
-    p.append('search_parameters[filters][gentech]',o.ai);
-    if(o.mode==='portfolio'){
-      var m=String(o.q).match(/(?:contributor\/)?(\d{3,15})/);
-      if(!m)return Promise.reject(new Error('Enter a contributor ID or profile link.'));
-      p.append('search_parameters[creator_id]',m[1]);
-      if(o.order==='relevance')p.set('search_parameters[order]','nb_downloads');
-    }else p.append('search_parameters[words]',String(o.q).slice(0,120));
-    if(o.type!=='all')p.append('search_parameters[filters][content_type:'+o.type+']','1');
-    COLS.forEach(function(c){p.append('result_columns[]',c)});
-    var url=ENDPOINT+'?'+p.toString(), ck='fz:'+url;
-    try{var c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<1800000)return Promise.resolve(c.d)}catch(_){}
-    return fetch(url,{headers:{'x-api-key':ADOBE_API_KEY,'x-product':'Tagvio/1.0','Accept':'application/json'}})
-    .catch(function(){throw new Error('Could not reach Adobe Stock. Check your internet and try again.')})
-    .then(function(r){
-      if(r.status===429)throw new Error('Adobe Stock is busy right now. Try again in a minute.');
-      if(r.status===401||r.status===403)throw new Error('The Adobe Stock API key was refused.');
-      if(!r.ok)throw new Error('Adobe Stock returned an error ('+r.status+').');
-      return r.json();
-    })
-    .then(function(j){
-      var d={total:j.nb_results|0,offset:+p.get('search_parameters[offset]'),limit:PAGE,order:p.get('search_parameters[order]'),files:(j.files||[]).map(function(f){
-        var kw=(f.keywords||[]).map(function(k){return typeof k==='object'&&k?(k.name||''):String(k)}).filter(Boolean);
-        return {id:f.id,title:f.title||'',creator:f.creator_name||'',cid:f.creator_id,date:f.creation_date||'',kw:kw,type:TYPES[f.media_type_id]||'Other',ai:!!f.is_gentech,thumb:f.thumbnail_500_url||f.thumbnail_url||'',url:f.details_url||('https://stock.adobe.com/images/id/'+f.id),cat:(f.category&&f.category.name)||'',premium:(f.premium_level_id|0)>=2};
-      })};
-      try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d:d}))}catch(_){}
-      return d;
-    });
-  }
-  if(!ADOBE_API_KEY||/^YOUR/i.test(ADOBE_API_KEY)){$('paneStock').classList.add('nokey');$('fzSoon').hidden=false;return}
-  var mode='search', st={q:'',offset:0,total:0,files:[],busy:false,order:'nb_downloads'};
+  var ACTOR='kawsar~adobe-stock-scraper',KEYS_LS='tg-apify-keys',CACHE='tg-fz:',KEEP_H=12,MAX_SAVED=25,MAX_KEYS=5,PAGE=60,MONTH=2629800000;
+  var TL={photo:'Photo',illustration:'Illustration',vector:'Vector',video:'Video',other:'Other'};
+  var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
   var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var fmt=function(n){return Number(n||0).toLocaleString('en-US')};
-  function msg(t,kind){var m=$('fzMsg');if(!t){m.hidden=true;return}m.hidden=false;m.className='bn'+(kind?' '+kind:'');m.textContent=t}
-  function setMode(m){
-    mode=m;
-    document.querySelectorAll('.fz-mode button').forEach(function(b){var on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
-    var q=$('fzQ');
-    q.placeholder=m==='portfolio'?'Contributor ID or profile link, e.g. stock.adobe.com/contributor/123456':'Try: business meeting, watercolor flowers, cyberpunk city';
-    q.setAttribute('aria-label',m==='portfolio'?'Contributor ID or profile link':'Search Adobe Stock');
-    $('fzGo').textContent=m==='portfolio'?'Track':'Search';
-    q.value='';q.focus();clearAll();
-  }
-  document.querySelectorAll('.fz-mode button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode)})});
-  function clearAll(){st.files=[];st.offset=0;st.total=0;$('fzGrid').innerHTML='';$('fzStats').hidden=true;$('fzKw').hidden=true;$('fzProf').hidden=true;$('fzMore').hidden=true;$('fzCsv').hidden=true;$('fzEmpty').hidden=false;msg('')}
-  function skeleton(n){var h='';for(var i=0;i<n;i++)h+='<div class="fz-sk"><div></div><p></p><p style="width:60%"></p></div>';return h}
-  function errText(e){
-    if(e&&e.message)return e.message;
-    return 'Something went wrong. Please try again.';
-  }
-  function load(append){
-    if(st.busy)return;
-    var q=$('fzQ').value.trim();
-    if(!append){
-      if(q.length<2){msg(mode==='portfolio'?'Enter a contributor ID or profile link.':'Type a keyword to search.','er');return}
-      st.q=q;st.offset=0;st.files=[];
-    }
-    st.order=$('fzOrder').value;
-    st.busy=true;msg('');$('fzGo').disabled=true;$('fzMore').disabled=true;
-    if(!append){$('fzEmpty').hidden=true;$('fzGrid').innerHTML=skeleton(8);$('fzStats').hidden=true;$('fzKw').hidden=true;$('fzProf').hidden=true}
-    adobe({mode:mode,q:st.q,order:st.order,type:$('fzType').value,ai:$('fzAi').value,offset:st.offset})
-    .then(function(j){
-      st.total=j.total||0;
-      var start=st.files.length;
-      st.files=st.files.concat(j.files||[]);
-      st.offset=(j.offset||0)+(j.limit||40);
-      render(start,append);
-    })
-    .catch(function(e){
-      if(!append){$('fzGrid').innerHTML='';$('fzEmpty').hidden=false}
-      msg(errText(e),'er');
-    })
-    .finally(function(){st.busy=false;$('fzGo').disabled=false;$('fzMore').disabled=false});
-  }
-  function card(f,i){
-    var rank=st.order==='nb_downloads'?'#'+(i+1)+' by downloads':'#'+(i+1);
-    var d=f.date?String(f.date).slice(0,10):'';
-    var kw=(f.kw||[]).slice(0,6).map(function(k){return '<span>'+esc(k)+'</span>'}).join('');
-    return '<article class="fz-card">'+
-      '<div class="fz-th">'+(f.thumb?'<img loading="lazy" src="'+esc(f.thumb)+'" alt="'+esc(f.title)+'">':'')+
-        '<span class="fz-rk">'+rank+'</span><span class="fz-tags">'+(f.ai?'<i class="ai">AI</i>':'')+'<i>'+esc(f.type)+'</i></span></div>'+
-      '<div class="fz-bd"><p class="fz-tt" title="'+esc(f.title)+'">'+esc(f.title||'Untitled')+'</p>'+
-        '<div class="fz-meta">'+(f.cid&&mode==='search'?'<button type="button" data-cid="'+esc(f.cid)+'">'+esc(f.creator||'Contributor')+'</button>':'<span>'+esc(f.creator)+'</span>')+(d?'<span>'+esc(d)+'</span>':'')+(f.cat?'<span>'+esc(f.cat)+'</span>':'')+'</div>'+
-        (kw?'<div class="fz-k">'+kw+'</div>':'')+
-        '<div class="fz-act"><button type="button" data-copy="kw" data-i="'+i+'">Copy tags</button><button type="button" data-copy="title" data-i="'+i+'">Copy title</button>'+(f.url?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">Open</a>':'')+'</div>'+
-      '</div></article>';
-  }
-  function render(start,append){
-    var g=$('fzGrid');
-    if(!append)g.innerHTML='';
-    if(!st.files.length){$('fzEmpty').hidden=false;msg('No files found. Try another keyword or filter.');return}
-    $('fzEmpty').hidden=true;
-    var h='';for(var i=start;i<st.files.length;i++)h+=card(st.files[i],i);
-    g.insertAdjacentHTML('beforeend',h);
-    $('fzMore').hidden=!(st.files.length<st.total&&st.offset<=2000);
-    $('fzCsv').hidden=false;
-    stats();
-  }
-  function stats(){
-    var F=st.files,n=F.length,ai=F.filter(function(f){return f.ai}).length,types={},cats={},kws={},dates=[];
-    F.forEach(function(f){types[f.type]=(types[f.type]||0)+1;if(f.cat)cats[f.cat]=(cats[f.cat]||0)+1;(f.kw||[]).forEach(function(k){k=String(k).toLowerCase();kws[k]=(kws[k]||0)+1});if(f.date)dates.push(String(f.date).slice(0,10))});
-    var top=function(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a]})};
-    var aiPct=n?Math.round(ai/n*100):0, tt=top(types)[0]||'-', tc=top(cats)[0]||'-';
-    var S=$('fzStats');S.hidden=false;
-    S.innerHTML='<div class="fz-st"><small>'+(mode==='portfolio'?'Files in portfolio':'Files found')+'</small><b>'+fmt(st.total)+'</b></div>'+
-      '<div class="fz-st"><small>AI share (loaded)</small><b>'+aiPct+'%</b><div class="bar"><i style="width:'+aiPct+'%"></i></div></div>'+
-      '<div class="fz-st"><small>Top type</small><b>'+esc(tt)+'</b></div>'+
-      '<div class="fz-st"><small>Top category</small><b style="font-size:1.05rem">'+esc(tc)+'</b></div>';
-    var tk=top(kws).slice(0,24);
-    var K=$('fzKw');
-    if(tk.length){K.hidden=false;K.innerHTML='<div class="hd"><div><h3>'+(mode==='portfolio'?'Most used keywords':'Popular keywords in these results')+'</h3><p>From the '+n+' files loaded. Use them as ideas for your own files.</p></div><button class="btn" type="button" id="fzKwCopy">Copy all</button></div><div class="fz-chips">'+tk.map(function(k){return '<span>'+esc(k)+'<em>'+kws[k]+'</em></span>'}).join('')+'</div>';
-      $('fzKwCopy').onclick=function(){copy(tk.join(', '),this)}}
-    if(mode==='portfolio'&&n){
-      var f0=F[0],P=$('fzProf');P.hidden=false;dates.sort();
-      P.innerHTML='<div class="fz-av">'+esc((f0.creator||'?').charAt(0).toUpperCase())+'</div><div><h3>'+esc(f0.creator||'Contributor')+'</h3><p>ID '+esc(f0.cid)+' · '+fmt(st.total)+' files'+(dates.length?' · loaded uploads from '+dates[0]+' to '+dates[dates.length-1]:'')+'</p></div>'+
-        '<a class="btn" href="https://stock.adobe.com/contributor/'+encodeURIComponent(f0.cid)+'" target="_blank" rel="noopener noreferrer">View on Adobe Stock</a>';
-    }
+  var okDate=function(s){return !!s&&!isNaN(new Date(s))};
+  var day=function(s){return okDate(s)?new Date(s).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'}):'–'};
+  var ageDays=function(s){return okDate(s)?(Date.now()-new Date(s))/864e5:null};
+  function ago(s){var d=ageDays(s);if(d==null)return '';if(d<1)return 'today';var n=Math.floor(d);if(d<31)return n+(n===1?' day':' days')+' ago';var m=Math.floor(d/30.44);if(m<12)return m+(m===1?' month':' months')+' ago';var y=Math.floor(d/365.25);return y+(y===1?' year':' years')+' ago'}
+  function parseId(q){var m=String(q).match(/contributor\/(\d+)|creator_id=(\d+)|^\s*(\d{4,})\s*$/);return m&&(m[1]||m[2]||m[3])}
+  function normType(v){var s=String(v||'').toLowerCase();return s.indexOf('photo')>-1||s.indexOf('image')>-1?'photo':s.indexOf('illustr')>-1?'illustration':s.indexOf('vector')>-1?'vector':s.indexOf('video')>-1?'video':s?'other':''}
+  var truthy=function(v){return v===true||v===1||/^(true|yes|1)$/i.test(String(v))};
+  var AI_KEYS=['isGenerativeAI','isGenerativeAi','isGenAI','isGenAi','isGentech','is_gentech','isAiGenerated','isAIGenerated','aiGenerated','generativeAi','generativeAI','genAI','isAI','isAi'];
+  function kwOf(x){var k=x.keywords||x.tags||[];if(typeof k==='string')k=k.split(',');return (Array.isArray(k)?k:[]).map(function(t){return typeof t==='object'&&t?(t.name||t.keyword||''):String(t)}).map(function(t){return t.trim()}).filter(Boolean)}
+  function aiOf(x,kw){
+    for(var i=0;i<AI_KEYS.length;i++){var v=x[AI_KEYS[i]];if(v!=null&&v!=='')return truthy(v)}
+    var t=[x.assetTitle,x.title,x.contentType,kw.join(' ')].join(' ').toLowerCase();
+    return /generative ai|ai[- ]generated|generated (with|by|using) ai|\bgenai\b|created with ai|made with ai/.test(t)}
+
+  /* ---------- API keys ---------- */
+  var KEYS=(function(){var k=LS.get(KEYS_LS);return Array.isArray(k)?k.filter(Boolean):[]})();
+  var mask=function(k){return k.length>10?k.slice(0,4)+' •••• '+k.slice(-4):'••••'};
+  var shown={};
+  function pill(el){var n=KEYS.length;el.textContent=n?n+(n===1?' key active':' keys active'):'No key';el.className='pill '+(n?'ok':'wa')}
+  function keyUI(){pill($('fzKeyPill'));pill($('fzKPill'))}
+  function kmsg(t,kind){var m=$('fzKeyMsg');if(!t){m.hidden=true;return}m.hidden=false;m.className='msg'+(kind?' '+kind:'');m.textContent=t}
+  function klist(){
+    $('fzKlist').innerHTML=KEYS.map(function(k,i){return '<div class="kr"><span class="kn">Apify '+(i+1)+'</span><span class="kv'+(shown[i]?' open':'')+'">'+esc(shown[i]?k:mask(k))+'</span><span class="pill ok">Active</span><button class="btn sm" type="button" data-ks="'+i+'">'+(shown[i]?'Hide':'Show')+'</button><button class="btn sm" type="button" data-kc="'+i+'">Copy</button><button class="btn sm dg" type="button" data-kr="'+i+'">Remove</button></div>'}).join('');
   }
   function copy(t,btn){
     var done=function(){if(!btn)return;var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1300)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});
     else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(_){}a.remove()}
   }
+  $('fzKlist').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.ks!=null){var i=+b.dataset.ks;shown[i]=!shown[i];klist();return}
+    if(b.dataset.kc!=null){copy(KEYS[+b.dataset.kc],b);return}
+    if(b.dataset.kr!=null){KEYS.splice(+b.dataset.kr,1);shown={};LS.set(KEYS_LS,KEYS);keyUI();klist();kmsg('API key removed.','error');idle()}
+  });
+  var H=document.documentElement;
+  function loggedIn(){return H.classList.contains('rz-in')}
+  function needLogin(){if(window.RZAuth&&RZAuth.open)RZAuth.open('up','Create an account or log in to use the tools and API keys.')}
+  function openKeys(){if(!loggedIn()){needLogin();return}shown={};klist();kmsg('');$('fzKey').value='';$('fzKey').type='password';$('fzEye').textContent='Show';var d=$('fzKeyDlg');if(d.showModal)d.showModal();else d.setAttribute('open','');if(!KEYS.length)$('fzKey').focus()}
+  function closeKeys(){var d=$('fzKeyDlg');if(d.close)d.close();else d.removeAttribute('open')}
+  $('fzKeyBtn').addEventListener('click',openKeys);
+  $('fzAddKey').addEventListener('click',openKeys);
+  $('fzKeyClose').addEventListener('click',closeKeys);
+  $('fzKeyDone').addEventListener('click',closeKeys);
+  $('fzKeyDlg').addEventListener('click',function(e){if(e.target===this)closeKeys()});
+  $('fzEye').addEventListener('click',function(){var k=$('fzKey'),s=k.type==='password';k.type=s?'text':'password';this.textContent=s?'Hide':'Show'});
+  $('fzKey').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('fzSaveKey').click()}});
+  $('fzSaveKey').addEventListener('click',function(){
+    var v=$('fzKey').value.trim();
+    if(!v)return kmsg('Paste your API key first.','error');
+    if(KEYS.indexOf(v)>-1)return kmsg('This key is already saved.','error');
+    if(KEYS.length>=MAX_KEYS)return kmsg('You can save up to '+MAX_KEYS+' keys.','error');
+    KEYS.push(v);var ok=LS.set(KEYS_LS,KEYS);$('fzKey').value='';keyUI();klist();
+    kmsg(ok?'API key saved.':'This browser cannot keep the key, so it works only until you reload.',ok?'ok':'er');msg('');idle();
+  });
+
+  /* ---------- saved scans ---------- */
+  (function(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf(CACHE)===0){var v=LS.get(k);if(!v||Date.now()-v.t>7*864e5)localStorage.removeItem(k)}}}catch(e){}})();
+  function savedList(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(CACHE)===0){var v=LS.get(k);if(v&&v.items){v.k=k;a.push(v)}}}}catch(e){}return a.sort(function(x,y){return y.t-x.t})}
+  function store(key,obj){var l=savedList();l.slice(MAX_SAVED-1).forEach(function(s){LS.del(s.k)});if(!LS.set(key,obj)){l.slice(-5).forEach(function(s){LS.del(s.k)});LS.set(key,obj)}}
+
+  /* ---------- state ---------- */
+  var mode='search',st={items:[],label:'',id:'',shown:PAGE,busy:false};
+  function msg(t,kind){var m=$('fzMsg');if(!t){m.hidden=true;return}m.hidden=false;m.className='bn'+(kind?' '+kind:'');m.textContent=t}
+  function idle(){
+    var noKey=!KEYS.length,has=st.items.length;
+    $('fzEmptyK').hidden=!noKey;
+    $('fzEmptyT').textContent=noKey?'Add your Apify API key to start scanning':mode==='portfolio'?'Paste a contributor ID or portfolio link':'Search to see what buyers download';
+    $('fzEmptyP').textContent=noKey?'Scans run on your own free Apify account.':'Every file shows its downloads, upload date, owner and AI label.';
+    if(mode!=='saved')$('fzEmpty').hidden=!!has;
+  }
+  function setMode(m){
+    mode=m;
+    document.querySelectorAll('.fz-mode button').forEach(function(b){var on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    var q=$('fzQ');
+    q.placeholder=m==='portfolio'?'Contributor ID or profile link, e.g. stock.adobe.com/contributor/123456':'Try: business meeting, watercolor flowers, cyberpunk city';
+    q.setAttribute('aria-label',m==='portfolio'?'Contributor ID or profile link':'Search Adobe Stock');
+    $('fzGo').textContent=m==='portfolio'?'Track':'Scan';
+    $('fzForm').hidden=m==='saved';msg('');
+    if(m==='saved'){clearView();savedView();return}
+    $('fzSaved').hidden=true;
+    if(st.items.length&&(m==='portfolio')===!!st.id)return draw();
+    st.items=[];clearView();idle();q.focus();
+  }
+  document.querySelectorAll('.fz-mode button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode)})});
+  function clearView(){$('fzGrid').innerHTML='';$('fzStats').hidden=true;$('fzKw').hidden=true;$('fzProf').hidden=true;$('fzMore').hidden=true;$('fzEmpty').hidden=mode==='saved'}
+  function skeleton(n){var h='';for(var i=0;i<n;i++)h+='<div class="fz-sk"><div></div><p></p><p style="width:60%"></p></div>';return h}
+
+  /* ---------- scan ---------- */
+  function scan(){
+    if(st.busy)return;
+    if(!loggedIn()){needLogin();return}
+    var q=$('fzQ').value.trim();
+    if(!KEYS.length){msg('Add your Apify API key first.','error');openKeys();return}
+    var id=parseId(q);
+    if(mode==='portfolio'&&!id){msg('Enter a contributor ID or profile link.','error');return}
+    if(!id&&q.length<2){msg('Type a keyword to search.','error');return}
+    if(id&&mode==='search')setModeQuiet('portfolio');
+    var n=+$('fzNum').value,key=CACHE+(id?'p'+id:'k'+q.toLowerCase())+'_'+n,hit=LS.get(key);
+    st.shown=PAGE;
+    if(hit&&Date.now()-hit.t<KEEP_H*3600e3){st.items=hit.items;st.label=hit.label;st.id=hit.id||'';msg('Saved result from '+day(hit.t)+'. No Apify credit used.','ok');return draw()}
+    var body=id?{creatorId:+id,query:'',assetType:'all',order:'downloads',maxItems:n,timeoutSecs:280}:{query:q,assetType:'all',order:'downloads',maxItems:n,timeoutSecs:280};
+    st.busy=true;$('fzGo').disabled=true;msg(id?'Scanning portfolio… a big portfolio can take a few minutes.':'Scanning…','info');
+    $('fzEmpty').hidden=true;$('fzGrid').innerHTML=skeleton(8);$('fzStats').hidden=true;$('fzKw').hidden=true;$('fzProf').hidden=true;$('fzMore').hidden=true;
+    run(body,0).then(function(j){
+      var items=(Array.isArray(j)?j:[]).filter(function(x){return x&&(x.assetId||x.id)}).map(function(x){
+        var kw=kwOf(x);
+        return {id:String(x.assetId||x.id),ti:x.assetTitle||x.title||'',da:String(x.createdAt||x.creationDate||x.uploadDate||'').slice(0,10),
+          dl:+(x.downloadCount||x.downloads||x.nbDownloads||0),th:x.thumb500Url||x.thumbUrl||x.thumbnailUrl||'',
+          nm:x.creatorName||x.author||'',cid:String(x.creatorId||x.creator_id||id||''),ty:normType(x.assetType||x.contentType||x.mediaType||x.type),ai:aiOf(x,kw),kw:kw.slice(0,30)}});
+      if(!items.length)throw new Error('No files found. Check the ID or keyword.');
+      st.items=items;st.id=id||'';st.label=id?(items[0].nm?items[0].nm+' · ':'')+'ID '+id:'"'+q+'"';
+      store(key,{t:Date.now(),label:st.label,q:q,id:id||'',n:n,items:items});
+      msg('');draw();
+    }).catch(function(e){$('fzGrid').innerHTML='';st.items=[];idle();msg(e&&e.message||'Something went wrong. Please try again.','error')})
+    .then(function(){st.busy=false;$('fzGo').disabled=false});
+  }
+  function setModeQuiet(m){mode=m;document.querySelectorAll('.fz-mode button').forEach(function(b){var on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});$('fzGo').textContent=m==='portfolio'?'Track':'Scan'}
+  function run(body,ki){
+    return fetch('https://api.apify.com/v2/acts/'+ACTOR+'/run-sync-get-dataset-items?timeout=300&clean=true',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEYS[ki]},body:JSON.stringify(body)})
+    .catch(function(){throw new Error('Could not reach Apify. Check your internet and try again.')})
+    .then(function(r){return r.json().catch(function(){return null}).then(function(j){
+      if((r.status===401||r.status===402||r.status===403)&&ki<KEYS.length-1){msg('Key '+(ki+1)+' did not work. Trying key '+(ki+2)+'…','info');return run(body,ki+1)}
+      if(r.status===401)throw new Error(KEYS.length>1?'Apify did not accept your API keys. Check them in API Keys.':'Apify did not accept the API key. Check it in API Keys.');
+      if(r.status===402)throw new Error(KEYS.length>1?'The free Apify credit is used up on all your keys.':'Your free Apify credit for this month is used up. Add another key in API Keys.');
+      if(r.status===408||r.status===504)throw new Error('This took too long. Choose fewer files per scan and try again.');
+      if(!r.ok)throw new Error((j&&j.error&&j.error.message)||('Apify returned an error ('+r.status+').'));
+      return j})});
+  }
+
+  /* ---------- view ---------- */
+  var rate=function(i){return okDate(i.da)?i.dl/Math.max(1,(Date.now()-new Date(i.da))/MONTH):0};
+  function rows(){
+    var t=$('fzType').value,a=$('fzAi').value,g=$('fzAge').value,o=$('fzOrder').value;
+    var r=st.items.map(function(i){var c={};for(var k in i)c[k]=i[k];c.r=rate(i);return c}).filter(function(i){
+      if(t!=='all'&&i.ty!==t)return false;
+      if(a==='ai'&&!i.ai)return false;if(a==='non'&&i.ai)return false;
+      if(g!=='any'){var d=ageDays(i.da);if(d==null)return false;if(g==='old1')return d>365;if(g==='old3')return d>1095;return d<=+g}
+      return true});
+    var f={dl:function(x,y){return y.dl-x.dl},new:function(x,y){return String(y.da).localeCompare(String(x.da))},old:function(x,y){return (x.da||'9999').localeCompare(y.da||'9999')},rate:function(x,y){return y.r-x.r}}[o];
+    return r.sort(f);
+  }
+  function card(f,i){
+    var link='https://stock.adobe.com/images/id/'+encodeURIComponent(f.id),pm=f.r>=1?fmt(Math.round(f.r)):f.r>0?'<1':'0';
+    return '<article class="fz-card">'+
+      '<div class="fz-th">'+(f.th?'<img loading="lazy" src="'+esc(f.th)+'" alt="'+esc(f.ti)+'" onerror="this.remove()">':'')+
+        '<span class="fz-rk">#'+(i+1)+'</span><span class="fz-tags">'+(f.ai?'<i class="ai">Generative AI</i>':'<i class="non">Non-AI</i>')+(TL[f.ty]?'<i>'+TL[f.ty]+'</i>':'')+'</span></div>'+
+      '<div class="fz-bd"><p class="fz-tt" title="'+esc(f.ti)+'">'+esc(f.ti||'Untitled')+'</p>'+
+        '<div class="fz-nums"><div><small>Downloads</small><b>'+fmt(f.dl)+'</b></div><div><small>Per month</small><b>'+pm+'</b></div></div>'+
+        '<div class="fz-up"><small>Uploaded</small><b>'+esc(day(f.da))+'</b><span>'+esc(ago(f.da))+'</span></div>'+
+        '<div class="fz-meta">'+(f.cid?'<button type="button" data-cid="'+esc(f.cid)+'" title="Track this portfolio">'+esc(f.nm||'Contributor')+' · '+esc(f.cid)+'</button>':'<span>'+esc(f.nm)+'</span>')+'<span class="fz-id">#'+esc(f.id)+'</span></div>'+
+        '<div class="fz-act"><button type="button" data-copy="title" data-id="'+esc(f.id)+'">Copy title</button>'+(f.kw&&f.kw.length?'<button type="button" data-copy="kw" data-id="'+esc(f.id)+'">Copy tags</button>':'')+'<a href="'+link+'" target="_blank" rel="noopener noreferrer">Open</a></div>'+
+      '</div></article>';
+  }
+  function draw(){
+    $('fzSaved').hidden=true;
+    var R=rows(),vis=R.slice(0,st.shown),tot=R.reduce(function(s,i){return s+i.dl},0),ai=R.filter(function(i){return i.ai}).length;
+    $('fzEmpty').hidden=true;
+    $('fzGrid').innerHTML=R.length?vis.map(card).join(''):'';
+    if(!R.length)msg('No files match these filters. Try another type, upload time or AI setting.');
+    $('fzMore').hidden=R.length<=st.shown;$('fzMore').textContent='Show more ('+fmt(R.length-st.shown)+' left)';
+    var S=$('fzStats');S.hidden=false;
+    var aiPct=R.length?Math.round(ai/R.length*100):0;
+    S.innerHTML='<div class="fz-st"><small>Files</small><b>'+fmt(R.length)+'</b></div>'+
+      '<div class="fz-st"><small>Total downloads</small><b>'+fmt(tot)+'</b></div>'+
+      '<div class="fz-st"><small>Average per file</small><b>'+fmt(Math.round(tot/Math.max(1,R.length)))+'</b></div>'+
+      '<div class="fz-st"><small>AI / Non-AI</small><b>'+fmt(ai)+' / '+fmt(R.length-ai)+'</b><div class="bar"><i style="width:'+aiPct+'%"></i></div></div>';
+    var kws={};R.forEach(function(f){(f.kw||[]).forEach(function(k){k=k.toLowerCase();kws[k]=(kws[k]||0)+1})});
+    var tk=Object.keys(kws).sort(function(a,b){return kws[b]-kws[a]}).slice(0,24),K=$('fzKw');
+    if(tk.length){K.hidden=false;K.innerHTML='<div class="hd"><div><h3>'+(st.id?'Most used keywords':'Popular keywords in these results')+'</h3><p>From the '+fmt(R.length)+' files shown.</p></div><button class="btn" type="button" id="fzKwCopy">Copy all</button></div><div class="fz-chips">'+tk.map(function(k){return '<span>'+esc(k)+'<em>'+kws[k]+'</em></span>'}).join('')+'</div>';$('fzKwCopy').onclick=function(){copy(tk.join(', '),this)}}else K.hidden=true;
+    var P=$('fzProf');
+    if(st.id&&st.items.length){var f0=st.items[0],ds=st.items.map(function(i){return i.da}).filter(okDate).sort();P.hidden=false;
+      P.innerHTML='<div class="fz-av">'+esc((f0.nm||'?').charAt(0).toUpperCase())+'</div><div><h3>'+esc(f0.nm||'Contributor')+'</h3><p>ID '+esc(st.id)+' · '+fmt(st.items.length)+' files scanned'+(ds.length?' · uploads from '+day(ds[0])+' to '+day(ds[ds.length-1]):'')+'</p></div>'+
+        '<a class="btn" href="https://stock.adobe.com/contributor/'+encodeURIComponent(st.id)+'" target="_blank" rel="noopener noreferrer">View on Adobe Stock</a>'}else P.hidden=true;
+  }
+  function savedView(){
+    var l=savedList(),S=$('fzSaved');S.hidden=false;
+    if(!l.length){S.innerHTML='';$('fzEmpty').hidden=false;$('fzEmptyK').hidden=true;$('fzEmptyT').textContent='No saved scans yet';$('fzEmptyP').textContent='Every scan you run is saved here for 7 days. Opening one uses no Apify credit.';return}
+    $('fzEmpty').hidden=true;
+    S.innerHTML=l.map(function(s){return '<div class="fz-sv"><div><b>'+esc(s.label||s.q)+'</b><small>'+fmt(s.items.length)+' files · '+esc(day(s.t))+' · '+esc(ago(new Date(s.t).toISOString()))+'</small></div><button class="btn p sm" type="button" data-open="'+esc(s.k)+'">Open</button><button class="btn sm dg" type="button" data-del="'+esc(s.k)+'">Delete</button></div>'}).join('');
+  }
+  $('fzSaved').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.del){LS.del(b.dataset.del);savedView();return}
+    var v=LS.get(b.dataset.open);if(!v)return;
+    st.items=v.items;st.label=v.label;st.id=v.id||'';st.shown=PAGE;
+    setModeQuiet(st.id?'portfolio':'search');$('fzForm').hidden=false;$('fzQ').value=v.id||v.q||'';
+    msg('Saved scan from '+day(v.t)+'. No Apify credit used.','ok');draw();
+  });
   $('fzGrid').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
-    if(b.dataset.cid){setMode('portfolio');$('fzQ').value=b.dataset.cid;load(false);window.scrollTo({top:$('paneStock').getBoundingClientRect().top+scrollY-80,behavior:'smooth'});return}
-    var f=st.files[+b.dataset.i];if(!f)return;
-    copy(b.dataset.copy==='kw'?(f.kw||[]).join(', '):f.title,b);
+    if(b.dataset.cid){setModeQuiet('portfolio');$('fzQ').value=b.dataset.cid;scan();window.scrollTo({top:$('paneStock').getBoundingClientRect().top+scrollY-80,behavior:'smooth'});return}
+    var f=null;for(var i=0;i<st.items.length;i++)if(st.items[i].id===b.dataset.id){f=st.items[i];break}
+    if(f)copy(b.dataset.copy==='kw'?(f.kw||[]).join(', '):f.ti,b);
   });
-  $('fzForm').addEventListener('submit',function(e){e.preventDefault();load(false)});
-  ['fzOrder','fzType','fzAi'].forEach(function(id){$(id).addEventListener('change',function(){if(st.q)load(false)})});
-  $('fzMore').addEventListener('click',function(){load(true)});
-  $('fzCsv').addEventListener('click',function(){
-    var q=function(v){v=String(v==null?'':v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-    var rows=[['Rank','Title','Contributor','Contributor ID','Upload date','Type','AI generated','Category','Keywords','Asset ID','URL']];
-    st.files.forEach(function(f,i){rows.push([i+1,f.title,f.creator,f.cid,String(f.date||'').slice(0,10),f.type,f.ai?'Yes':'No',f.cat,(f.kw||[]).join(', '),f.id,f.url])});
-    var csv='﻿'+rows.map(function(r){return r.map(q).join(',')}).join('\r\n');
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    a.download='tagvio-adobe-'+(mode==='portfolio'?'portfolio-':'')+st.q.replace(/[^a-z0-9]+/gi,'-').toLowerCase().slice(0,40)+'.csv';
-    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
-  });
+  $('fzForm').addEventListener('submit',function(e){e.preventDefault();scan()});
+  ['fzOrder','fzType','fzAi','fzAge'].forEach(function(id){$(id).addEventListener('change',function(){if(st.items.length){st.shown=PAGE;msg('');draw()}})});
+  $('fzMore').addEventListener('click',function(){st.shown+=PAGE;draw()});
+  /* keys belong to the logged-in session: logging out removes the Apify keys and saved scans too */
+  var prevClear=window.RZClearKeys;
+  window.RZClearKeys=function(){
+    try{if(prevClear)prevClear()}catch(e){}
+    KEYS=[];shown={};LS.del(KEYS_LS);savedList().forEach(function(s){LS.del(s.k)});
+    try{closeKeys()}catch(e){}
+    st.items=[];clearView();keyUI();idle();msg('');
+  };
+  if(window.MutationObserver)new MutationObserver(function(){
+    if(!loggedIn()&&st.items.length){st.items=[];clearView();idle();msg('')}
+  }).observe(H,{attributes:true,attributeFilter:['class']});
+  keyUI();idle();
 })();
+</script>
+<script>
+/* ===== Tools picker: every link to Tools opens a small popup with the two tools ===== */
+(function(){
+  var H=document.documentElement,d=document.getElementById('toolPick');if(!d)return;
+  function isIn(){return H.classList.contains('rz-in')}
+  function go(t){
+    if(d.open)d.close();
+    if(window.TGSetTool)TGSetTool(t);
+    if(location.hash!=='#tools')location.hash='#tools';else window.scrollTo(0,0);
+  }
+  function openPick(){
+    document.body.classList.remove('zopen');
+    var cur=document.getElementById('tools');cur=cur&&location.hash==='#tools'?cur.getAttribute('data-tool'):'';
+    d.querySelectorAll('.tp-opt').forEach(function(b){b.classList.toggle('on',b.dataset.tool===cur)});
+    if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','');
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#tools"]');if(!a)return;
+    e.preventDefault();
+    if(a.id==='startFree'&&!isIn()){if(window.RZAuth&&RZAuth.open)RZAuth.open('up','Create a free account or log in to start using the tools.');return}
+    if(a.dataset.tool){go(a.dataset.tool);return}
+    openPick();
+  },true);
+  document.getElementById('toolName').addEventListener('click',openPick);
+  d.querySelectorAll('.tp-opt').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tool)})});
+  document.getElementById('tpX').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+})();
+</script>
+<script>
+(function(){var v=window.TG_VERSION;if(!v)return;
+document.querySelectorAll('.tg-ver').forEach(function(e){e.textContent='v'+v});
+document.querySelectorAll('.tg-ver-t').forEach(function(e){e.textContent='Version '+v})})();
 </script>
 <script>
 (function(){

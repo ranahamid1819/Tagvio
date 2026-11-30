@@ -1628,3 +1628,57 @@ details p{font-size:.9rem;padding:0 18px 16px}
 .pl li b{font-weight:700;color:var(--tx)}
 .pl li span{color:var(--mut);font-weight:400}
 .pl{gap:12px}
+
+/* ===== v23: Adobe Stock Finder (Apify) ===== */
+.fz-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#fzKeyBtn{flex:none;height:40px;min-height:0;padding:0 8px 0 14px;gap:8px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--ac);background:var(--surface)!important;background-image:none!important;border:1px solid color-mix(in srgb,var(--ac) 38%,var(--bd))!important;box-shadow:none}
+#fzKeyBtn::after{display:none}
+#fzKeyBtn:hover{background:var(--ac-s)!important;border-color:var(--ac)!important}
+#fzKeyBtn svg{width:16px;height:16px}
+#fzKeyBtn .pill{font-size:.72rem;padding:3px 10px}
+.fz-mode{flex-wrap:wrap}
+.fz-filters label{flex-wrap:nowrap;white-space:nowrap}
+.fz-tags i.non{background:#16a34a;color:#fff}
+.fz-tags i.ai{background:#8b5cf6;color:#fff}
+.fz-nums{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fz-nums div,.fz-up{padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--surface2);min-width:0}
+.fz-nums small,.fz-up small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.fz-nums b{display:block;font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx)}
+.fz-nums div:first-child b{color:var(--ac)}
+.fz-up b{font-size:.92rem;font-weight:700;color:var(--tx)}
+.fz-up span{font-size:.78rem;color:var(--mut);margin-left:6px}
+.fz-meta .fz-id{font-family:var(--fm);font-size:.74rem}
+.fz-saved{display:grid;gap:8px;margin-top:16px}
+.fz-sv{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surface)}
+.fz-sv div{flex:1;min-width:0}
+.fz-sv b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fz-sv small{color:var(--mut);font-size:.8rem}
+#fzKlist .kr .pill{flex:none}
+@media (max-width:640px){#fzKeyBtn{width:100%;justify-content:space-between}.fz-sv{flex-wrap:wrap}}
+
+/* ===== v24: Tools picker popup + current tool name ===== */
+#tools .tsw{display:none}
+.tl-cur{display:inline-flex;align-items:center;gap:6px;margin:2px 0 18px;padding:4px 12px 4px 0;border:0;background:none;color:var(--ac);font:600 1rem var(--fb);cursor:pointer;border-radius:8px}
+.tl-cur:hover{text-decoration:underline;text-underline-offset:4px}
+.tl-cur svg{transition:transform .2s}
+.tl-cur:hover svg{transform:translateY(2px)}
+.tp-dlg{width:min(440px,calc(100vw - 24px))}
+.tp-card{position:relative;padding:24px!important;margin:0!important}
+.tp-card h2{margin:0;font-size:1.3rem}
+.tp-sub{margin:4px 0 0;color:var(--mut);font-size:.9rem}
+.tp-x{position:absolute;top:14px;right:14px;width:34px;height:34px}
+.tp-list{display:grid;gap:10px;margin-top:18px}
+.tp-opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--surface);color:var(--tx);cursor:pointer;text-align:left;font:inherit;transition:border-color .2s,background .2s,transform .2s}
+.tp-opt:hover,.tp-opt:focus-visible{border-color:var(--ac);background:var(--ac-s);transform:translateY(-1px)}
+.tp-opt.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.tp-ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--brand);color:#fff;box-shadow:0 8px 18px -10px rgba(124,92,245,.9)}
+.tp-tx{display:flex;flex-direction:column;min-width:0}
+.tp-tx b{font-size:1rem}
+.tp-tx small{font-size:.84rem;color:var(--mut)}
+.tp-go{margin-left:auto;flex:none;color:var(--mut)}
+.tp-opt:hover .tp-go{color:var(--ac)}
+
+/* ===== v25: site version label ===== */
+.brand{position:relative}
+.tg-ver{flex:none;align-self:center;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd));background:var(--ac-s);color:var(--ac);font:700 .72rem/1 var(--fb);letter-spacing:.02em;white-space:nowrap}
+@media (min-width:1024px){.top .brand{flex-direction:row;align-items:center;gap:10px}}
