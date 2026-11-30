@@ -29,6 +29,7 @@ function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function
 function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
 async function sha256(t) { var d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
 function fmtDate(d) { if (!d) return '–'; var x = new Date(d); return isNaN(x) ? '–' : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function fmtDateTime(d) { if (!d) return '–'; var x = new Date(d); return isNaN(x) ? '–' : fmtDate(x) + ', ' + x.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
 function ago(d) {
   if (!d) return 'Never'; var s = (Date.now() - new Date(d).getTime()) / 1000;
   if (s < 60) return 'Just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago';
@@ -349,7 +350,7 @@ function renderAcct() {
     '<div class="tg-menu" id="tgMenu" hidden>' +
       '<div class="tg-mh">' +
         '<div class="tg-avwrap">' + avatar(p.avatar_url, nm, 'lg') + '<button type="button" class="tg-pen" data-a="photo" aria-label="Change profile photo" title="Change photo">' + ICON.pen + '</button></div>' +
-        '<div class="tg-mid"><b>' + esc(nm) + '</b><span>' + esc(user.email) + '</span><em class="tg-prov ' + (pv === 'Google' ? 'g' : 'e') + '">' + pv + '</em></div>' +
+        '<div class="tg-mid"><b>' + esc(nm) + '</b><span>' + esc(user.email) + '</span><span class="tg-joined">Joined ' + esc(fmtDateTime(user.created_at || p.created_at)) + '</span><em class="tg-prov ' + (pv === 'Google' ? 'g' : 'e') + '">' + pv + '</em></div>' +
       '</div>' +
       '<dl class="tg-facts"><div><dt>Plan</dt><dd>' + esc((p.plan || 'free').replace(/^./, function (c) { return c.toUpperCase(); })) + '</dd></div><div><dt>Member since</dt><dd>' + fmtDate(p.created_at || user.created_at) + '</dd></div><div><dt>Last login</dt><dd title="' + esc(p.prev_login ? new Date(p.prev_login).toLocaleString() : '') + '">' + (p.prev_login ? ago(p.prev_login) : 'This is your first') + '</dd></div></dl>' +
       '<div class="tg-mlist">' +
@@ -414,6 +415,7 @@ async function logout() {
   try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
   if (id) forgetAccount(id);
   try { if (window.RZClearKeys) window.RZClearKeys(); } catch (e) {}
+  cloudUid = null; ls(OWN_KEY, null);
   toast('You are logged out.');
 }
 
@@ -516,8 +518,10 @@ async function onAuth(ev, s) {
   if (user) {
     H.classList.add('rz-in');
     if (user.id !== lastUid || ev === 'USER_UPDATED') {
+      var isNew = user.id !== lastUid;
       lastUid = user.id;
       try { await Promise.all([loadProfile(), checkAdmin()]); } catch (e) { admin = false; }
+      if (isNew) { pullCloud(); signupCountry(); }
       if (justSignedIn && (ev === 'SIGNED_IN' || ev === 'TOKEN_REFRESHED' || ev === 'INITIAL_SESSION')) {
         justSignedIn = false;
         toast(profile && profile.prev_login ? 'Welcome back, ' + nameOf(profile, user).split(' ')[0] + '!' : 'Welcome to ' + C.SITE_NAME + '!');
@@ -527,13 +531,71 @@ async function onAuth(ev, s) {
     }
     saveAccount(s);
   } else {
-    lastUid = null; profile = null; admin = false; H.classList.remove('rz-in');
+    lastUid = null; profile = null; admin = false; cloudUid = null; H.classList.remove('rz-in');
   }
   renderAcct();
   joinPresence();
   if (!ready) { ready = true; track(); }
   window.dispatchEvent(new CustomEvent('tg:auth', { detail: { user: user, admin: admin } }));
   if (admin && location.hash === '#admin') loadAdmin();
+}
+
+/* ---------- saved data in the account: API keys + Finder scans (any device) ---------- */
+var OWN_KEY = 'tg-data-owner', cloudUid = null;
+function cloudOn() { return !!(sb && user && cloudUid === user.id); }
+async function pullCloud() {
+  var uid = user && user.id; if (!uid || !sb) return;
+  try {
+    var a = await sb.from('user_data').select('ai_keys,apify_keys').eq('user_id', uid).maybeSingle();
+    if (a.error) throw a.error;
+    var b = await sb.from('finder_scans').select('scan_key,saved_at').eq('user_id', uid);
+    if (b.error) throw b.error;
+    if (!user || user.id !== uid) return;
+    var owner = ls(OWN_KEY);
+    cloudUid = uid;
+    window.dispatchEvent(new CustomEvent('tg:cloud', { detail: {
+      uid: uid, fresh: !a.data, replace: !!owner && owner !== uid,
+      aiKeys: a.data ? a.data.ai_keys : null, apifyKeys: a.data ? a.data.apify_keys : null, scans: b.data || []
+    } }));
+    ls(OWN_KEY, uid);
+  } catch (e) { console.warn('[Tagvio] saved account data could not load:', (e && e.message) || e); }
+}
+function saveData(patch) {
+  if (!cloudOn()) return Promise.resolve(false);
+  var row = Object.assign({ user_id: user.id, updated_at: new Date().toISOString() }, patch);
+  return sb.from('user_data').upsert(row, { onConflict: 'user_id' }).then(function (r) { return !r.error; }, function () { return false; });
+}
+function scanSave(key, obj) {
+  if (!sb || !user || !obj) return Promise.resolve(false);
+  return sb.from('finder_scans').upsert({ user_id: user.id, scan_key: key, data: obj, saved_at: new Date(obj.t || Date.now()).toISOString() }, { onConflict: 'user_id,scan_key' })
+    .then(function (r) { return !r.error; }, function () { return false; });
+}
+// rows by scan key; keys with quotes or backslashes are asked for one by one
+function byKeys(keys, run) {
+  var safe = keys.filter(function (k) { return !/["\\]/.test(k); }), odd = keys.filter(function (k) { return /["\\]/.test(k); });
+  var jobs = odd.map(function (k) { return run(function (q) { return q.eq('scan_key', k); }); });
+  if (safe.length) jobs.push(run(function (q) { return q.in('scan_key', safe); }));
+  return Promise.all(jobs);
+}
+function scanDel(keys) {
+  if (!sb || !user || !keys || !keys.length) return Promise.resolve(false);
+  var uid = user.id;
+  return byKeys(keys, function (f) { return f(sb.from('finder_scans').delete().eq('user_id', uid)).then(function (r) { return !r.error; }, function () { return false; }); })
+    .then(function (a) { return a.every(Boolean); });
+}
+function scanGet(keys) {
+  if (!sb || !user || !keys || !keys.length) return Promise.resolve([]);
+  var uid = user.id;
+  return byKeys(keys, function (f) { return f(sb.from('finder_scans').select('scan_key,data').eq('user_id', uid)).then(function (r) { return r.error ? [] : (r.data || []); }, function () { return []; }); })
+    .then(function (a) { return [].concat.apply([], a); });
+}
+
+/* ---------- signup country (saved once for a new account; only admins can see it) ---------- */
+function signupCountry() {
+  if (!sb || !user || !user.created_at) return;
+  var k = 'tg-ctry-' + user.id;
+  if (ls(k) || Date.now() - new Date(user.created_at).getTime() > 864e5) return;
+  sb.functions.invoke('signup-country', { body: {} }).then(function (r) { if (r && !r.error) ls(k, '1'); }, function () {});
 }
 
 /* ---------- last seen ---------- */
@@ -584,7 +646,7 @@ function joinPresence() {
 var adminLoading = null;
 function loadAdmin() {
   if (window.TGAdmin) { window.TGAdmin.show(); return; }
-  if (!adminLoading) adminLoading = loadScript('admin.js?v=20261129-1').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
+  if (!adminLoading) adminLoading = loadScript('admin.js?v=20261130-1').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
 }
 
 /* ---------- tools are for logged-in users ---------- */
@@ -610,8 +672,9 @@ window.RZAuth = {
   user: function () { return user; }, isAdmin: function () { return admin; }
 };
 window.TG = {
-  get sb() { return sb; }, config: C, vid: vid, esc: esc, fmtDate: fmtDate, ago: ago, avatar: avatar, initials: initials, toast: toast, errMsg: errMsg, loadScript: loadScript,
-  user: function () { return user; }, profile: function () { return profile; }, isAdmin: function () { return admin; }, presence: function () { return presence; }
+  get sb() { return sb; }, config: C, vid: vid, esc: esc, fmtDate: fmtDate, fmtDateTime: fmtDateTime, ago: ago, avatar: avatar, initials: initials, toast: toast, errMsg: errMsg, loadScript: loadScript,
+  user: function () { return user; }, profile: function () { return profile; }, isAdmin: function () { return admin; }, presence: function () { return presence; },
+  cloudOn: cloudOn, saveData: saveData, scanSave: scanSave, scanDel: scanDel, scanGet: scanGet
 };
 
 function start() {

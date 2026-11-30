@@ -32,7 +32,7 @@ function build() {
       '<select id="adSort" aria-label="Sort users">' + SORTS.map(function (s, i) { return '<option value="' + i + '">' + s[2] + '</option>'; }).join('') + '</select>' +
       '<button type="button" class="btn" id="adCsv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download users CSV</button></div></div>' +
       '<div class="tg-msg" id="adUMsg" role="alert" hidden></div>' +
-      '<div class="ad-tw"><table class="ad-t ad-ut"><thead><tr><th>User</th><th>Provider</th><th>Joined</th><th>Last login</th><th>Last visit</th><th>Status</th><th><span class="ad-sr">Actions</span></th></tr></thead><tbody id="adURows"></tbody></table></div>' +
+      '<div class="ad-tw"><table class="ad-t ad-ut"><thead><tr><th>User</th><th>Provider</th><th>Joined</th><th>Country</th><th>Last login</th><th>Last visit</th><th>Status</th><th><span class="ad-sr">Actions</span></th></tr></thead><tbody id="adURows"></tbody></table></div>' +
       '<div class="ad-pg"><button type="button" class="btn sm" id="adPrev">Previous</button><span id="adPInfo"></span><button type="button" class="btn sm" id="adNext">Next</button></div>' +
     '</section>' +
     '<dialog class="zdlg tg-dlg ad-confirm" id="adConfirm" aria-labelledby="adCT"><form class="card tg-card" method="dialog"><div class="tg-head"><h2 id="adCT"></h2><p class="tg-sub" id="adCP"></p></div><div class="tg-row2"><button type="submit" class="btn" value="no">Cancel</button><button type="submit" class="btn p" value="yes" id="adCYes">Confirm</button></div></form></dialog>';
@@ -148,12 +148,22 @@ async function loadUsers(quiet) {
     var acts = (u.is_admin || u.id === me) ? '' : '<button type="button" class="btn sm" data-act="' + (u.blocked ? 'unblock' : 'block') + '" data-id="' + esc(u.id) + '">' + (u.blocked ? 'Unblock' : 'Block') + '</button><button type="button" class="btn sm dg" data-act="delete" data-id="' + esc(u.id) + '">Delete</button>';
     return '<tr' + (u.blocked ? ' class="ad-blk"' : '') + '><td><div class="ad-user">' + T.avatar(u.avatar_url, u.full_name || u.email, 'sm') + '<span><b>' + esc(u.full_name || '–') + '</b><em>' + esc(u.email) + '</em></span></div></td>' +
       '<td><em class="tg-prov ' + (u.provider === 'google' ? 'g' : 'e') + '">' + (u.provider === 'google' ? 'Google' : 'Email') + '</em></td>' +
-      '<td>' + T.fmtDate(u.created_at) + '</td><td title="' + esc(u.last_login ? new Date(u.last_login).toLocaleString() : '') + '">' + T.ago(u.last_login) + '</td><td>' + T.ago(u.last_seen) + '</td><td>' + status + '</td><td class="ad-acts">' + acts + '</td></tr>';
-  }).join('') : '<tr><td colspan="7" class="ad-none">' + (st.search ? 'No user matches "' + esc(st.search) + '".' : 'No users yet.') + '</td></tr>';
+      '<td>' + esc(T.fmtDateTime(u.created_at)) + '</td><td data-cc="' + esc(u.id) + '">' + esc(cname(ctry[u.id])) + '</td><td title="' + esc(u.last_login ? new Date(u.last_login).toLocaleString() : '') + '">' + T.ago(u.last_login) + '</td><td>' + T.ago(u.last_seen) + '</td><td>' + status + '</td><td class="ad-acts">' + acts + '</td></tr>';
+  }).join('') : '<tr><td colspan="8" class="ad-none">' + (st.search ? 'No user matches "' + esc(st.search) + '".' : 'No users yet.') + '</td></tr>';
   $('adUCount').textContent = '(' + n(st.total) + ')';
   var from = st.total ? st.page * st.size + 1 : 0, to = Math.min(st.total, (st.page + 1) * st.size);
   $('adPInfo').textContent = from + '–' + to + ' of ' + n(st.total);
   $('adPrev').disabled = st.page === 0; $('adNext').disabled = to >= st.total;
+  countries(st.rows.map(function (u) { return u.id; }));
+}
+/* ---------- signup country (admins only) ---------- */
+var ctry = {};
+function cname(c) { if (!c) return '–'; try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c) || c; } catch (e) { return c; } }
+async function countries(ids) {
+  var need = ids.filter(function (id) { return !ctry[id]; }); if (!need.length) return;
+  var r = await T.sb.rpc('admin_countries', { p_ids: need }); if (r.error) return;
+  (r.data || []).forEach(function (x) { if (x.country_code) ctry[x.user_id] = x.country_code; });
+  document.querySelectorAll('#adURows [data-cc]').forEach(function (td) { var c = ctry[td.getAttribute('data-cc')]; if (c) td.textContent = cname(c); });
 }
 function ask(title, text, yes, danger) {
   var d = $('adConfirm'); $('adCT').textContent = title; $('adCP').textContent = text;

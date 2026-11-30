@@ -1714,7 +1714,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
 .tg-ver{flex:none;align-self:center;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd));background:var(--ac-s);color:var(--ac);font:700 .72rem/1 var(--fb);letter-spacing:.02em;white-space:nowrap}
 @media (min-width:1024px){.top .brand{flex-direction:row;align-items:center;gap:10px}}
 </style>
-<link rel="stylesheet" href="auth.css?v=20261129-1">
+<link rel="stylesheet" href="auth.css?v=20261130-1">
 </head>
 <body>
 <header class="top"><div class="wrap hbar">
@@ -2276,8 +2276,11 @@ function loadKeys(){
     seen[k]=1;keys.push({k:k,p:pv,state:'ok',until:0,last:0});
   });
 }
+var keysDirty=false;
 function saveKeys(){
-  try{localStorage.setItem('rz-keys',JSON.stringify(keys.map(function(x){return{p:x.p,k:x.k}})));localStorage.removeItem('rz-key');return true}catch(e){return false}
+  var list=keys.map(function(x){return{p:x.p,k:x.k}});
+  if(window.TG&&TG.cloudOn&&TG.cloudOn())TG.saveData({ai_keys:list});else keysDirty=true;   // also keep them in the account
+  try{localStorage.setItem('rz-keys',JSON.stringify(list));localStorage.removeItem('rz-key');return true}catch(e){return false}
 }
 function mask(k){return k.length>10?k.slice(0,4)+' •••• '+k.slice(-4):'••••'}
 function keyStatus(x){
@@ -2853,6 +2856,19 @@ window.RZClearKeys=function(){
   syncProv();
 })();
 loadKeys();paintKeys();
+/* keys saved in the account: load them on every device after login */
+window.addEventListener('tg:cloud',function(e){
+  var d=e.detail||{};
+  function norm(a){var out=[],seen={};(Array.isArray(a)?a:[]).forEach(function(x){if(x&&typeof x.k==='string'&&x.k&&PROV[x.p]&&!seen[x.k]&&out.length<MAXKEYS){seen[x.k]=1;out.push({p:x.p,k:x.k})}});return out}
+  var cl=norm(d.aiKeys),mine=d.replace?[]:keys.map(function(x){return{p:x.p,k:x.k}});
+  var list=(d.fresh||keysDirty)?norm(cl.concat(mine)):cl;keysDirty=false;
+  var old={};if(!d.replace)keys.forEach(function(x){old[x.k]=x});
+  keys=list.map(function(x){return old[x.k]||{k:x.k,p:x.p,state:'ok',until:0,last:0}});
+  try{localStorage.setItem('rz-keys',JSON.stringify(list));localStorage.removeItem('rz-key')}catch(err){}
+  if(d.fresh||JSON.stringify(list)!==JSON.stringify(cl))TG.saveData({ai_keys:list});
+  kSig='';paintKeys();
+  if(keys.length)setKeyMsg(keys.length+(keys.length>1?' keys are':' key is')+' saved and active. You do not need to enter them again.','ok');else setKeyMsg('','info');
+});
 if(keys.length)setKeyMsg(keys.length+(keys.length>1?' keys are':' key is')+' saved and active. You do not need to enter them again.','ok');
 setInterval(paintKeys,1000);
 
@@ -3742,7 +3758,8 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   /* ---------- API keys ---------- */
   var KEYS=(function(){var k=LS.get(KEYS_LS);return Array.isArray(k)?k.filter(Boolean):[]})();
   var mask=function(k){return k.length>10?k.slice(0,4)+' •••• '+k.slice(-4):'••••'};
-  var shown={};
+  var shown={},keysDirty=false;
+  function pushKeys(){if(window.TG&&TG.cloudOn&&TG.cloudOn())TG.saveData({apify_keys:KEYS});else keysDirty=true}   // also keep them in the account
   function pill(el){var n=KEYS.length;el.textContent=n?n+(n===1?' key active':' keys active'):'No key';el.className='pill '+(n?'ok':'wa')}
   function keyUI(){pill($('fzKeyPill'));pill($('fzKPill'))}
   function kmsg(t,kind){var m=$('fzKeyMsg');if(!t){m.hidden=true;return}m.hidden=false;m.className='msg'+(kind?' '+kind:'');m.textContent=t}
@@ -3758,7 +3775,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     var b=e.target.closest('button');if(!b)return;
     if(b.dataset.ks!=null){var i=+b.dataset.ks;shown[i]=!shown[i];klist();return}
     if(b.dataset.kc!=null){copy(KEYS[+b.dataset.kc],b);return}
-    if(b.dataset.kr!=null){KEYS.splice(+b.dataset.kr,1);shown={};LS.set(KEYS_LS,KEYS);keyUI();klist();kmsg('API key removed.','error');idle()}
+    if(b.dataset.kr!=null){KEYS.splice(+b.dataset.kr,1);shown={};LS.set(KEYS_LS,KEYS);pushKeys();keyUI();klist();kmsg('API key removed.','error');idle()}
   });
   var H=document.documentElement;
   function loggedIn(){return H.classList.contains('rz-in')}
@@ -3777,14 +3794,15 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     if(!v)return kmsg('Paste your API key first.','error');
     if(KEYS.indexOf(v)>-1)return kmsg('This key is already saved.','error');
     if(KEYS.length>=MAX_KEYS)return kmsg('You can save up to '+MAX_KEYS+' keys.','error');
-    KEYS.push(v);var ok=LS.set(KEYS_LS,KEYS);$('fzKey').value='';keyUI();klist();
+    KEYS.push(v);var ok=LS.set(KEYS_LS,KEYS);pushKeys();$('fzKey').value='';keyUI();klist();
     kmsg(ok?'API key saved.':'This browser cannot keep the key, so it works only until you reload.',ok?'ok':'er');msg('');idle();
   });
 
   /* ---------- saved scans ---------- */
   (function(){try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf(CACHE)===0){var v=LS.get(k);if(!v||Date.now()-v.t>7*864e5)localStorage.removeItem(k)}}}catch(e){}})();
   function savedList(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(CACHE)===0){var v=LS.get(k);if(v&&v.items){v.k=k;a.push(v)}}}}catch(e){}return a.sort(function(x,y){return y.t-x.t})}
-  function store(key,obj){var l=savedList();l.slice(MAX_SAVED-1).forEach(function(s){LS.del(s.k)});if(!LS.set(key,obj)){l.slice(-5).forEach(function(s){LS.del(s.k)});LS.set(key,obj)}}
+  function store(key,obj){var l=savedList(),old=l.slice(MAX_SAVED-1).filter(function(s){return s.k!==key});old.forEach(function(s){LS.del(s.k)});if(!LS.set(key,obj)){l.slice(-5).forEach(function(s){LS.del(s.k)});LS.set(key,obj)}
+    if(window.TG&&TG.scanSave){TG.scanSave(key,obj);if(old.length)TG.scanDel(old.map(function(s){return s.k}))}}   // also keep scans in the account
 
   /* ---------- state ---------- */
   var mode='search',st={items:[],label:'',id:'',shown:PAGE,busy:false};
@@ -3908,7 +3926,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   }
   $('fzSaved').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
-    if(b.dataset.del){LS.del(b.dataset.del);savedView();return}
+    if(b.dataset.del){LS.del(b.dataset.del);if(window.TG&&TG.scanDel)TG.scanDel([b.dataset.del]);savedView();return}
     var v=LS.get(b.dataset.open);if(!v)return;
     st.items=v.items;st.label=v.label;st.id=v.id||'';st.shown=PAGE;
     setModeQuiet(st.id?'portfolio':'search');$('fzForm').hidden=false;$('fzQ').value=v.id||v.q||'';
@@ -3931,6 +3949,38 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     try{closeKeys()}catch(e){}
     st.items=[];clearView();keyUI();idle();msg('');
   };
+  /* Apify keys and saved scans kept in the account: load them on every device after login */
+  window.addEventListener('tg:cloud',function(e){
+    var d=e.detail||{},T=window.TG;if(!T)return;
+    if(d.replace){KEYS=[];LS.del(KEYS_LS);savedList().forEach(function(s){LS.del(s.k)});st.items=[];clearView();msg('')}
+    var cl=[];(Array.isArray(d.apifyKeys)?d.apifyKeys:[]).forEach(function(k){if(typeof k==='string'&&k&&cl.indexOf(k)<0)cl.push(k)});cl=cl.slice(0,MAX_KEYS);
+    var list=cl.slice();if(d.fresh||keysDirty)KEYS.forEach(function(k){if(list.indexOf(k)<0)list.push(k)});
+    list=list.slice(0,MAX_KEYS);keysDirty=false;KEYS=list;shown={};LS.set(KEYS_LS,KEYS);
+    if(d.fresh||JSON.stringify(list)!==JSON.stringify(cl))T.saveData({apify_keys:KEYS});
+    keyUI();try{if($('fzKeyDlg').open)klist()}catch(err){}idle();
+    var now=Date.now(),keep={},want=[],gone=[];
+    (d.scans||[]).forEach(function(m){
+      if(!m||typeof m.scan_key!=='string'||m.scan_key.indexOf(CACHE)!==0)return;
+      var t=new Date(m.saved_at).getTime();
+      if(!t||now-t>7*864e5){gone.push(m.scan_key);return}
+      keep[m.scan_key]=t;var v=LS.get(m.scan_key);if(!v||!v.items||v.t!==t)want.push(m.scan_key);
+    });
+    if(gone.length)T.scanDel(gone);
+    savedList().forEach(function(s){
+      if(keep[s.k])return;
+      if(d.fresh){T.scanSave(s.k,{t:s.t,label:s.label,q:s.q,id:s.id,n:s.n,items:s.items})}
+      else if(now-s.t>10*60000)LS.del(s.k);
+    });
+    if(mode==='saved')savedView();
+    (async function(){
+      for(var i=0;i<want.length;i+=4){
+        var rows=await T.scanGet(want.slice(i,i+4));
+        if(!T.user()||T.user().id!==d.uid)return;
+        rows.forEach(function(r){if(r&&r.scan_key.indexOf(CACHE)===0&&r.data&&Array.isArray(r.data.items))LS.set(r.scan_key,r.data)});
+        if(mode==='saved')savedView();
+      }
+    })();
+  });
   if(window.MutationObserver)new MutationObserver(function(){
     if(!loggedIn()&&st.items.length){st.items=[];clearView();idle();msg('')}
   }).observe(H,{attributes:true,attributeFilter:['class']});
@@ -3994,7 +4044,7 @@ document.querySelectorAll('.tg-ver-t').forEach(function(e){e.textContent='Versio
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="auth.js?v=20261129-1"></script>
+<script src="auth.js?v=20261130-1"></script>
 <a class="fab fab-wa" href="https://wa.me/8801824704006" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span class="fabdot" aria-hidden="true"></span><span class="fabi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.3 8.4c0 3.3 3 6.3 6.3 6.3l.9-1.3-1.9-1-.9.7c-1-.4-2-1.4-2.4-2.4l.7-.9-1-1.9z" fill="currentColor" stroke-width="1"/></svg></span></a>
 </body>
 </html>
