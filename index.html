@@ -1764,7 +1764,12 @@ details p{font-size:.9rem;padding:0 18px 16px}
 :root[data-theme="dark"] .card,:root[data-theme="dark"] #home .zwhy li,:root[data-theme="dark"] #home .zsteps li,:root[data-theme="dark"] .pfacts li{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--sh)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) #home .zwhy li,:root:not([data-theme="light"]) #home .zsteps li{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--sh)}}
 /* phones and tablets: frosted top bar */
-@media (max-width:1023px){.top{background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}}
+@media (max-width:1023px){.top{background:color-mix(in srgb,var(--surface) 90%,transparent)}
+/* blur on a pseudo-element: backdrop-filter on .top itself trapped the fixed drawer inside the header bar */
+.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.top .nav{height:100vh;height:100dvh;bottom:auto;padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.zov{height:100vh;height:100dvh;bottom:auto}}
+@media (max-width:1023px) and (max-height:700px){.top .nav{gap:2px}.top .nav a{padding-top:4px;padding-bottom:4px}}
 /* upload box: a calm pulse around the icon while you hover or drag a file over it */
 .drop .ic{position:relative}
 .drop:hover .ic::after,.drop.o .ic::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid color-mix(in srgb,var(--ac) 45%,transparent);animation:dropRing 1.4s var(--ease) infinite}
@@ -2132,7 +2137,7 @@ details[open] summary{color:var(--ac)}
       <div class="fname"><h3>Rana Hamid</h3><p class="ftitle">Founder &amp; CEO<i aria-hidden="true"></i><span>Tagvio</span></p></div>
       <p class="fbio">I built Tagvio to save stock contributors hours of naming and tagging work. Have a question, a problem or an idea for a new tool? I read every message and reply personally.</p>
       <ul class="fcon one">
-        <li><span class="fci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="fcx"><small>Phone &amp; WhatsApp</small><b>+880 1824-704006</b></span></li>
+        <li><span class="fci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="fcx"><small>Phone &amp; WhatsApp</small><b>+880 1824703687</b></span></li>
       </ul>
     </div>
   </div>
@@ -4226,6 +4231,6 @@ l.addEventListener('click',go);l.addEventListener('keydown',function(e){if(e.key
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="auth.js?v=20261201-2"></script>
-<a class="fab fab-wa" href="https://wa.me/8801824704006" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span class="fabdot" aria-hidden="true"></span><span class="fabi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.3 8.4c0 3.3 3 6.3 6.3 6.3l.9-1.3-1.9-1-.9.7c-1-.4-2-1.4-2.4-2.4l.7-.9-1-1.9z" fill="currentColor" stroke-width="1"/></svg></span></a>
+<a class="fab fab-wa" href="https://wa.me/8801824703687" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span class="fabdot" aria-hidden="true"></span><span class="fabi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.3 8.4c0 3.3 3 6.3 6.3 6.3l.9-1.3-1.9-1-.9.7c-1-.4-2-1.4-2.4-2.4l.7-.9-1-1.9z" fill="currentColor" stroke-width="1"/></svg></span></a>
 </body>
 </html>
