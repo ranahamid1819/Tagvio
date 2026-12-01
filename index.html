@@ -1745,7 +1745,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
 .fz-nums small{font-size:.64rem}
 .fz-nums b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fz-nums .fz-upd b{font-size:.84rem;color:var(--tx)}
-.fz-nums .fz-upd span{display:none}
+.fz-nums .fz-upd span{display:block;margin-top:1px;font-size:.7rem;font-weight:600;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fz-meta{font-size:.74rem}
 .fz-act{padding-top:0}
 .fz-act button,.fz-act a{height:30px;font-size:.74rem}
@@ -3895,6 +3895,9 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   var day=function(s){return okDate(s)?new Date(s).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'}):'–'};
   var ageDays=function(s){return okDate(s)?(Date.now()-new Date(s))/864e5:null};
   function ago(s){var d=ageDays(s);if(d==null)return '';if(d<1)return 'today';var n=Math.floor(d);if(d<31)return n+(n===1?' day':' days')+' ago';var m=Math.floor(d/30.44);if(m<12)return m+(m===1?' month':' months')+' ago';var y=Math.floor(d/365.25);return y+(y===1?' year':' years')+' ago'}
+  function agoYM(s){var t=new Date(s);if(isNaN(t))return '';var n=new Date();var m=(n.getFullYear()-t.getFullYear())*12+(n.getMonth()-t.getMonth());if(n.getDate()<t.getDate())m--;if(m<0)m=0;
+    if(m<1){var d=Math.floor((n-t)/864e5);if(d<1)return 'today';return d+(d===1?' day':' days')+' ago'}
+    var y=Math.floor(m/12),r=m%12,o=[];if(y)o.push(y+(y===1?' yr':' yrs'));if(r)o.push(r+(r===1?' mo':' mos'));return o.join(' ')+' ago'}
   function parseId(q){var m=String(q).match(/contributor\/(\d+)|creator_id=(\d+)|^\s*(\d{4,})\s*$/);return m&&(m[1]||m[2]||m[3])}
   /* file type: Adobe's media type id is the truth (1 photo, 2 illustration, 3 vector, 4 video, 6 3D, 7 template, 8 audio).
      Vectors come with contentType like "application/illustrator", which the old check read as an illustration. */
@@ -4059,7 +4062,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
       '<div class="fz-th">'+(f.th?'<img loading="lazy" src="'+esc(f.th)+'" alt="'+esc(f.ti)+'" onerror="this.remove()">':'')+
         '<span class="fz-rk">#'+(i+1)+'</span><span class="fz-tags">'+(f.ai?'<i class="ai">Generative AI</i>':'<i class="non">Non-AI</i>')+(TL[f.ty]?'<i>'+TL[f.ty]+'</i>':'')+'</span></div>'+
       '<div class="fz-bd"><p class="fz-tt" title="'+esc(f.ti)+'">'+esc(f.ti||'Untitled')+'</p>'+
-        '<div class="fz-nums"><div><small>Downloads</small><b>'+fmt(f.dl)+'</b></div><div class="fz-upd" title="'+esc(ago(f.da))+'"><small>Uploaded</small><b>'+esc(day(f.da))+'</b><span>'+esc(ago(f.da))+'</span></div></div>'+
+        '<div class="fz-nums"><div><small>Downloads</small><b>'+fmt(f.dl)+'</b></div><div class="fz-upd" title="'+esc(agoYM(f.da))+'"><small>Uploaded</small><b>'+esc(day(f.da))+'</b><span>'+esc(agoYM(f.da))+'</span></div></div>'+
         '<div class="fz-meta">'+(f.cid?'<button type="button" data-cid="'+esc(f.cid)+'" title="Track this portfolio">'+esc(f.nm||'Contributor')+' · '+esc(f.cid)+'</button>':'<span>'+esc(f.nm)+'</span>')+'<span class="fz-id">#'+esc(f.id)+'</span></div>'+
         '<div class="fz-act"><button type="button" data-copy="title" data-id="'+esc(f.id)+'">Copy title</button>'+(f.kw&&f.kw.length?'<button type="button" data-copy="kw" data-id="'+esc(f.id)+'">Copy tags</button>':'')+'<a href="'+link+'" target="_blank" rel="noopener noreferrer">Open</a></div>'+
       '</div></article>';
