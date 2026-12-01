@@ -6,9 +6,9 @@
 'use strict';
 var T = window.TG, $ = function (i) { return document.getElementById(i); }, esc = T.esc;
 var st = { page: 0, size: 20, search: '', sort: 'created_at', desc: true, total: 0, rows: [] };
-var built = false, timer = null, loading = false, names = {}, lastStats = null;
+var built = false, timer = null, loading = false, lastStats = null;
 var TZ = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })();
-var SORTS = [['created_at', true, 'Newest members'], ['created_at', false, 'Oldest members'], ['last_login', true, 'Last login'], ['last_seen', true, 'Last visit'], ['full_name', false, 'Name A to Z'], ['email', false, 'Email A to Z']];
+var SORTS = [['created_at', true, 'Newest members'], ['created_at', false, 'Oldest members'], ['last_login', true, 'Last login'], ['full_name', false, 'Name A to Z'], ['email', false, 'Email A to Z']];
 function n(x) { return Number(x || 0).toLocaleString('en-US'); }
 function root() { return $('tgAdminBody'); }
 
@@ -18,7 +18,7 @@ function build() {
     '<div class="ad-head"><div><h2>Admin dashboard</h2><p class="sub">Updated <span id="adUpd">just now</span> · refreshes every minute · your own visits are not counted</p></div>' +
       '<button type="button" class="btn" id="adRefresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Refresh</button></div>' +
     '<div class="ad-cards" aria-live="polite">' +
-      '<div class="ad-card ad-live"><small><i class="ad-dot" aria-hidden="true"></i>Online now</small><b id="adOn">–</b><ul class="ad-onl" id="adOnList"></ul></div>' +
+      '<div class="ad-card ad-live"><small><i class="ad-dot" aria-hidden="true"></i>Online now</small><b id="adOn">–</b><span id="adOnSub">&nbsp;</span></div>' +
       tile('adToday', 'Visitors today') + tile('adWeek', 'Last 7 days') + tile('adMonth', 'Last 30 days') + tile('adAll', 'All time') +
       '<div class="ad-card"><small>Users</small><b id="adUsers">–</b><span id="adNew">&nbsp;</span></div>' +
     '</div>' +
@@ -32,7 +32,7 @@ function build() {
       '<select id="adSort" aria-label="Sort users">' + SORTS.map(function (s, i) { return '<option value="' + i + '">' + s[2] + '</option>'; }).join('') + '</select>' +
       '<button type="button" class="btn" id="adCsv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download users CSV</button></div></div>' +
       '<div class="tg-msg" id="adUMsg" role="alert" hidden></div>' +
-      '<div class="ad-tw"><table class="ad-t ad-ut"><thead><tr><th>User</th><th>Provider</th><th>Joined</th><th>Country</th><th>Last login</th><th>Last visit</th><th>Status</th><th><span class="ad-sr">Actions</span></th></tr></thead><tbody id="adURows"></tbody></table></div>' +
+      '<div class="ad-tw"><table class="ad-t ad-ut"><thead><tr><th>User</th><th>Provider</th><th>Joined</th><th>Country</th><th>Last login</th><th><span class="ad-sr">Actions</span></th></tr></thead><tbody id="adURows"></tbody></table></div>' +
       '<div class="ad-pg"><button type="button" class="btn sm" id="adPrev">Previous</button><span id="adPInfo"></span><button type="button" class="btn sm" id="adNext">Next</button></div>' +
     '</section>' +
     '<dialog class="zdlg tg-dlg ad-confirm" id="adConfirm" aria-labelledby="adCT"><form class="card tg-card" method="dialog"><div class="tg-head"><h2 id="adCT"></h2><p class="tg-sub" id="adCP"></p></div><div class="tg-row2"><button type="submit" class="btn" value="no">Cancel</button><button type="submit" class="btn p" value="yes" id="adCYes">Confirm</button></div></form></dialog>';
@@ -114,24 +114,33 @@ function chart(rows) {
   svg.addEventListener('mouseleave', hideTip); svg.addEventListener('focusout', hideTip);
 }
 
-/* ---------- online now ---------- */
-async function online() {
-  var ch = T.presence && T.presence(); if (!ch || !$('adOn')) return;
-  var state = ch.presenceState(), uids = [], guests = 0;
-  Object.keys(state).forEach(function (k) {
-    var m = state[k] && state[k][0]; if (!m) return;
-    if (m.u) { if (uids.indexOf(m.u) < 0) uids.push(m.u); } else guests++;
-  });
-  $('adOn').textContent = n(uids.length + guests);
-  var need = uids.filter(function (u) { return !names[u]; });
-  if (need.length) {
-    var r = await T.sb.from('profiles').select('id,email,full_name').in('id', need);
-    (r.data || []).forEach(function (p) { names[p.id] = p.email; });
+/* ---------- online now (only numbers here; the green dot in the users table shows who) ---------- */
+function onlineNow() {
+  var ch = T.presence && T.presence(), uids = {}, users = 0, guests = 0;
+  if (ch) {
+    var state = ch.presenceState();
+    Object.keys(state).forEach(function (k) {
+      var m = state[k] && state[k][0]; if (!m) return;
+      if (m.u) { if (!uids[m.u]) { uids[m.u] = 1; users++; } } else guests++;
+    });
   }
-  var items = uids.slice(0, 8).map(function (u) { return '<li title="' + esc(names[u] || '') + '">' + esc(names[u] || 'Logged-in user') + '</li>'; });
-  if (uids.length > 8) items.push('<li>+' + (uids.length - 8) + ' more logged in</li>');
-  if (guests) items.push('<li class="ad-guest">' + n(guests) + (guests > 1 ? ' guests' : ' guest') + '</li>');
-  $('adOnList').innerHTML = items.join('') || '<li class="ad-guest">Nobody right now</li>';
+  return { uids: uids, users: users, guests: guests };
+}
+function online() {
+  if (!$('adOn')) return;
+  var o = onlineNow();
+  $('adOn').textContent = n(o.users + o.guests);
+  $('adOnSub').textContent = (o.users + o.guests) ? n(o.users) + ' logged in · ' + n(o.guests) + (o.guests === 1 ? ' guest' : ' guests') : 'Nobody right now';
+  markOnline(o.uids);
+}
+function markOnline(uids) {
+  uids = uids || onlineNow().uids;
+  var me = T.user() && T.user().id; if (me) uids[me] = 1;   // you are online too (admins are not counted in the numbers)
+  document.querySelectorAll('#adURows [data-on]').forEach(function (el) {
+    var on = !!uids[el.getAttribute('data-on')];
+    el.classList.toggle('on', on); el.title = on ? 'Online now' : 'Offline';
+    el.setAttribute('aria-label', on ? 'Online now' : 'Offline');
+  });
 }
 
 /* ---------- users ---------- */
@@ -144,26 +153,37 @@ async function loadUsers(quiet) {
   if (!st.rows.length && st.page > 0) { st.page = 0; return loadUsers(quiet); }
   var me = T.user() && T.user().id;
   $('adURows').innerHTML = st.rows.length ? st.rows.map(function (u) {
-    var status = u.is_admin ? '<em class="ad-st ad">Admin</em>' : u.blocked ? '<em class="ad-st bl">Blocked</em>' : '<em class="ad-st ok">Active</em>';
     var acts = (u.is_admin || u.id === me) ? '' : '<button type="button" class="btn sm" data-act="' + (u.blocked ? 'unblock' : 'block') + '" data-id="' + esc(u.id) + '">' + (u.blocked ? 'Unblock' : 'Block') + '</button><button type="button" class="btn sm dg" data-act="delete" data-id="' + esc(u.id) + '">Delete</button>';
-    return '<tr' + (u.blocked ? ' class="ad-blk"' : '') + '><td><div class="ad-user">' + T.avatar(u.avatar_url, u.full_name || u.email, 'sm') + '<span><b>' + esc(u.full_name || '–') + '</b><em>' + esc(u.email) + '</em></span></div></td>' +
+    return '<tr' + (u.blocked ? ' class="ad-blk"' : '') + '><td><div class="ad-user"><i class="ad-live-dot" data-on="' + esc(u.id) + '" role="img" aria-label="Offline"></i>' + T.avatar(u.avatar_url, u.full_name || u.email, 'sm') + '<span><b>' + esc(u.full_name || '–') + (u.is_admin ? ' <small class="ad-tag">Admin</small>' : u.blocked ? ' <small class="ad-tag bl">Blocked</small>' : '') + '</b><em>' + esc(u.email) + '</em></span></div></td>' +
       '<td><em class="tg-prov ' + (u.provider === 'google' ? 'g' : 'e') + '">' + (u.provider === 'google' ? 'Google' : 'Email') + '</em></td>' +
-      '<td>' + esc(T.fmtDateTime(u.created_at)) + '</td><td data-cc="' + esc(u.id) + '">' + esc(cname(ctry[u.id])) + '</td><td title="' + esc(u.last_login ? new Date(u.last_login).toLocaleString() : '') + '">' + T.ago(u.last_login) + '</td><td>' + T.ago(u.last_seen) + '</td><td>' + status + '</td><td class="ad-acts">' + acts + '</td></tr>';
-  }).join('') : '<tr><td colspan="8" class="ad-none">' + (st.search ? 'No user matches "' + esc(st.search) + '".' : 'No users yet.') + '</td></tr>';
+      '<td>' + esc(T.fmtDateTime(u.created_at)) + '</td><td data-cc="' + esc(u.id) + '">' + esc(cname(ctry[u.id])) + '</td><td title="' + esc(u.last_login ? new Date(u.last_login).toLocaleString() : '') + '">' + T.ago(u.last_login) + '</td><td class="ad-acts">' + acts + '</td></tr>';
+  }).join('') : '<tr><td colspan="6" class="ad-none">' + (st.search ? 'No user matches "' + esc(st.search) + '".' : 'No users yet.') + '</td></tr>';
   $('adUCount').textContent = '(' + n(st.total) + ')';
   var from = st.total ? st.page * st.size + 1 : 0, to = Math.min(st.total, (st.page + 1) * st.size);
   $('adPInfo').textContent = from + '–' + to + ' of ' + n(st.total);
   $('adPrev').disabled = st.page === 0; $('adNext').disabled = to >= st.total;
+  markOnline();
   countries(st.rows.map(function (u) { return u.id; }));
 }
 /* ---------- signup country (admins only) ---------- */
 var ctry = {};
 function cname(c) { if (!c) return '–'; try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c) || c; } catch (e) { return c; } }
+var ctryAsked = {};
 async function countries(ids) {
-  var need = ids.filter(function (id) { return !ctry[id]; }); if (!need.length) return;
-  var r = await T.sb.rpc('admin_countries', { p_ids: need }); if (r.error) return;
-  (r.data || []).forEach(function (x) { if (x.country_code) ctry[x.user_id] = x.country_code; });
-  document.querySelectorAll('#adURows [data-cc]').forEach(function (td) { var c = ctry[td.getAttribute('data-cc')]; if (c) td.textContent = cname(c); });
+  var need = ids.filter(function (id) { return !ctry[id] && !ctryAsked[id]; }); if (!need.length) return;
+  need.forEach(function (id) { ctryAsked[id] = 1; });
+  // two sources: the country saved at signup (admin_countries) and the one saved on every login (tg_admin_countries)
+  var res = await Promise.all([
+    T.sb.rpc('tg_admin_countries', { p_ids: need }).then(function (r) { return r; }, function () { return {}; }),
+    T.sb.rpc('admin_countries', { p_ids: need }).then(function (r) { return r; }, function () { return {}; })
+  ]);
+  res.forEach(function (r) {
+    if (!r || r.error) return;
+    (r.data || []).forEach(function (x) { var c = String(x.country_code || '').toUpperCase(); if (/^[A-Z]{2}$/.test(c) && !ctry[x.user_id]) ctry[x.user_id] = c; });
+  });
+  if (res[0] && res[0].error && /function|schema cache|does not exist/i.test(res[0].error.message || '')) console.warn('[Tagvio] Run country.sql in Supabase so countries can show.');
+  setTimeout(function () { need.forEach(function (id) { if (!ctry[id]) delete ctryAsked[id]; }); }, 60000);   // ask again later for people who have no country yet
+  document.querySelectorAll('#adURows [data-cc]').forEach(function (td) { var c = ctry[td.getAttribute('data-cc')]; if (c) { td.textContent = cname(c); td.title = c; } });
 }
 function ask(title, text, yes, danger) {
   var d = $('adConfirm'); $('adCT').textContent = title; $('adCP').textContent = text;
@@ -191,10 +211,11 @@ async function csv() {
   try {
     var r = await T.sb.rpc('admin_users', { p_search: st.search, p_sort: st.sort, p_desc: st.desc, p_limit: 5000, p_offset: 0 });
     if (r.error) throw r.error;
+    try { await countries((r.data || []).map(function (u) { return u.id; })); } catch (x) {}
     var q = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var iso = function (d) { return d ? new Date(d).toISOString().replace('T', ' ').slice(0, 16) : ''; };
-    var rows = [['Name', 'Email', 'Provider', 'Plan', 'Joined', 'Last login', 'Last visit', 'Status']].concat((r.data || []).map(function (u) {
-      return [u.full_name, u.email, u.provider, u.plan, iso(u.created_at), iso(u.last_login), iso(u.last_seen), u.is_admin ? 'admin' : u.blocked ? 'blocked' : 'active'];
+    var rows = [['Name', 'Email', 'Provider', 'Plan', 'Joined', 'Country', 'Last login', 'Last visit', 'Status']].concat((r.data || []).map(function (u) {
+      return [u.full_name, u.email, u.provider, u.plan, iso(u.created_at), ctry[u.id] ? cname(ctry[u.id]) : '', iso(u.last_login), iso(u.last_seen), u.is_admin ? 'admin' : u.blocked ? 'blocked' : 'active'];
     }));
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(function (x) { return x.map(q).join(','); }).join('\r\n')], { type: 'text/csv;charset=utf-8' }));

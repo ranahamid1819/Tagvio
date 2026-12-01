@@ -5,25 +5,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Tagvio | AI metadata and file naming for stock contributors</title>
+<title>Tagvio | Smart file names, titles and keywords for stock contributors</title>
 <meta name="description" content="Tagvio gives your stock images and videos clean, search-friendly file names, and writes titles, keywords and categories for Adobe Stock, Shutterstock and Freepik with AI.">
 <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0c13" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://tagvio.online/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Rana Hamid">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com/gsi/client https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.ftcdn.net https://*.adobe.com https://*.supabase.co https://*.googleusercontent.com; media-src 'self' blob:; frame-src https://accounts.google.com https://challenges.cloudflare.com; connect-src https://api.apify.com https://stock.adobe.io https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.x.ai https://api.openai.com https://*.supabase.co wss://*.supabase.co https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com/gsi/client https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.ftcdn.net https://*.adobe.com https://*.supabase.co https://*.googleusercontent.com; media-src 'self' blob:; frame-src https://accounts.google.com https://challenges.cloudflare.com; connect-src 'self' https://api.apify.com https://stock.adobe.io https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.x.ai https://api.openai.com https://*.supabase.co wss://*.supabase.co https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tagvio">
 <meta property="og:url" content="https://tagvio.online/">
-<meta property="og:title" content="Tagvio | AI metadata and file naming for stock contributors">
+<meta property="og:title" content="Tagvio | Smart file names, titles and keywords for stock contributors">
 <meta property="og:description" content="Clean, search-friendly file names plus titles, keywords and categories for Adobe Stock, Shutterstock and Freepik.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="1.8";</script>
+<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="1.9";</script>
 <script>document.documentElement.className+=" spa";try{if(localStorage.getItem("tg-auth"))document.documentElement.className+=" rz-in"}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tagvio","url":"https://tagvio.online/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","description":"Free AI tool that writes file names, titles, keywords and categories for Adobe Stock, Shutterstock and Freepik contributors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rana Hamid"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1713,14 +1713,94 @@ details p{font-size:.9rem;padding:0 18px 16px}
 .brand{position:relative}
 .tg-ver{flex:none;align-self:center;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd));background:var(--ac-s);color:var(--ac);font:700 .72rem/1 var(--fb);letter-spacing:.02em;white-space:nowrap}
 @media (min-width:1024px){.top .brand{flex-direction:row;align-items:center;gap:10px}}
+
+/* ===== v26: Finder, compact summary and cards (two rows of files fit on one screen) ===== */
+.fz-prof{padding:14px 18px;gap:14px;margin-top:12px}
+.fz-av{width:44px;height:44px;font-size:1.1rem}
+.fz-prof h3{font-size:1.08rem;margin:0 0 2px}
+.fz-prof p{font-size:.84rem}
+.fz-prof .btn{height:38px;padding:0 14px;font-size:.86rem}
+.fz-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fz-st{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--bd)}
+.fz-st small{display:inline;margin:0;font-size:.7rem;letter-spacing:.05em}
+.fz-st b{font-size:.98rem;font-variant-numeric:tabular-nums}
+.fz-st .bar{width:64px;height:5px;margin:0;flex:none}
+.fz-kw{padding:12px 16px;margin-top:12px}
+.fz-kw .hd{margin-bottom:8px}
+.fz-kw h3{font-size:.92rem}
+.fz-kw .hd p{font-size:.78rem}
+.fz-kw .hd .btn{height:32px;padding:0 12px;font-size:.8rem}
+.fz-chips{gap:6px}
+.fz-chips span{padding:3px 9px;font-size:.78rem}
+.fz-kw:not(.open) .fz-chips{max-height:27px;overflow:hidden}
+.fz-kw .hd{align-items:center}
+.fz-kwmore{margin-top:6px;border:0;background:none;padding:2px 0;color:var(--ac);font:600 .78rem var(--fb);cursor:pointer}
+.fz-kwmore:hover{text-decoration:underline}
+.fz-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}
+.fz-th{aspect-ratio:3/2}
+.fz-bd{padding:10px 12px;gap:7px}
+.fz-tt{font-size:.86rem;line-height:1.35}
+.fz-nums{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.fz-nums div{padding:5px 9px}
+.fz-nums small{font-size:.64rem}
+.fz-nums b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-nums .fz-upd b{font-size:.84rem;color:var(--tx)}
+.fz-nums .fz-upd span{display:none}
+.fz-meta{font-size:.74rem}
+.fz-act{padding-top:0}
+.fz-act button,.fz-act a{height:30px;font-size:.74rem}
+@media (max-width:640px){.fz-grid{grid-template-columns:1fr 1fr;gap:10px}.fz-st{padding:6px 11px}.fz-act{flex-wrap:wrap}}
+@media (max-width:420px){.fz-grid{grid-template-columns:1fr}}
+
+/* ===== v27 (1.9): finishing touches: gradient headline, card spotlight, glass header, smoother details ===== */
+/* headline: the key phrase carries the brand gradient, drifting slowly */
+#home .ztitle .zgrad{background:linear-gradient(100deg,#5a6cff 0%,#8a5cf6 35%,#c45cf2 60%,#f59e0b 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:zgrad 9s ease-in-out infinite alternate}
+:root[data-theme="dark"] #home .ztitle .zgrad{background-image:linear-gradient(100deg,#8f9cff 0%,#b18cff 35%,#e08cff 60%,#ffc35c 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #home .ztitle .zgrad{background-image:linear-gradient(100deg,#8f9cff 0%,#b18cff 35%,#e08cff 60%,#ffc35c 100%)}}
+@keyframes zgrad{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* soft light that follows the pointer on feature cards */
+.tg-spot:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ac) 9%,transparent),transparent 65%)!important}
+/* cards: a hairline of light on the top edge in dark mode */
+:root[data-theme="dark"] .card,:root[data-theme="dark"] #home .zwhy li,:root[data-theme="dark"] #home .zsteps li,:root[data-theme="dark"] .pfacts li{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--sh)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) #home .zwhy li,:root:not([data-theme="light"]) #home .zsteps li{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--sh)}}
+/* phones and tablets: frosted top bar */
+@media (max-width:1023px){.top{background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}}
+/* upload box: a calm pulse around the icon while you hover or drag a file over it */
+.drop .ic{position:relative}
+.drop:hover .ic::after,.drop.o .ic::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid color-mix(in srgb,var(--ac) 45%,transparent);animation:dropRing 1.4s var(--ease) infinite}
+@keyframes dropRing{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.25)}}
+.drop.o{border-style:solid}
+/* logo: press to reload */
+.brand-logo:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:8px}
+.brand-logo.tg-rl{opacity:.55;transition:opacity .2s}
+.brand-logo.tg-rl .lg-tag{animation:tagSpin .5s ease-in-out infinite!important;opacity:1}
+@keyframes tagSpin{0%{transform:rotate(0)}50%{transform:rotate(-24deg)}100%{transform:rotate(0)}}
+/* version pill: a light sweep on hover */
+.tg-ver{position:relative;overflow:hidden}
+.tg-ver::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%)}
+.brand:hover .tg-ver::after{transform:translateX(120%);transition:transform .8s var(--ease)}
+/* slim scrollbars */
+*{scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mut) 35%,transparent);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ac) 55%,transparent);background-clip:padding-box}
+::-webkit-scrollbar-track{background:transparent}
+/* toasts: frosted, a little more presence */
+.ztoast{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:color-mix(in srgb,var(--tx) 92%,transparent);padding:11px 20px}
+/* inputs: a gentle glow when focused */
+input[type=text]:focus-visible,input[type=password]:focus-visible,input[type=email]:focus-visible,select:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent)}
+/* FAQ: the answer slides in */
+details summary{border-radius:inherit}
+details[open] summary{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){#home .ztitle .zgrad,.drop:hover .ic::after,.drop.o .ic::after,.brand-logo.tg-rl .lg-tag{animation:none!important}.tg-ver::after{display:none}}
 </style>
-<link rel="stylesheet" href="auth.css?v=20261130-1">
+<link rel="stylesheet" href="auth.css?v=20261201-2">
 </head>
 <body>
 <header class="top"><div class="wrap hbar">
   <div class="brand">
     <h1 class="brand-logo" aria-label="Tagvio"><svg class="rzlogo" viewBox="0 0 128 52" role="img" aria-hidden="true" focusable="false"><text class="lg-w lg-t" x="0" y="42" font-size="42" font-weight="800" textLength="125.5" lengthAdjust="spacingAndGlyphs" style="font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:-1px">tagvıo</text><path class="lg-tag" d="M90.5 7h8.5l5 5-5 5h-8.5z"/></svg></h1>
-  <span class="tg-ver" title="Site version">v1.8</span></div>
+  <span class="tg-ver" title="Site version">v1.9</span></div>
   <nav class="nav" id="znav" aria-label="Main"><a href="#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a><a href="#tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/></svg>Tools</a><a href="#pricing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Pricing</a><a href="#faq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>FAQ</a><a href="#contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact</a><a href="#admin" id="tgAdminNav" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>Admin</a>
   </nav>
   <button class="icon" id="theme" type="button" aria-label="Switch light or dark theme" title="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
@@ -1732,7 +1812,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
 <section id="home" class="wrap pg on">
   <div class="zhero">
     <span class="zbadge"><i></i>Made for stock photographers, designers and video creators</span>
-    <h2 class="ztitle">Name and tag every stock file the way buyers search.</h2>
+    <h2 class="ztitle">Name and tag every stock file <span class="zgrad">the way buyers search.</span></h2>
     <p class="zsub zlines"><span>Rename hundreds of JPG, PNG, SVG, MP4, MOV, EPS and AI files in one go, with clean keyword-first names.</span><span>Get titles, keywords and categories for Adobe Stock, Shutterstock and Freepik.</span><span>Edit anything, then download every file with its new name or export a ready-to-upload CSV.</span></p>
     <div class="zcta"><a class="btn p" href="#tools" id="startFree" data-tool="meta">Start for free</a><a class="btn" href="#tools" data-tool="stock">Adobe Stock Finder</a></div>
     <div class="znote ztrust"><ul aria-label="Why you can trust Tagvio"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.5a2 2 0 0 0 .2.9l1.1 2.1a1 1 0 0 1-.9 1.5H3.6a1 1 0 0 1-.9-1.5l1.1-2.1a2 2 0 0 0 .2-.9V7a2 2 0 0 1 2-2z"/><path d="M20 16H4"/></svg><span>Files stay on your device</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Free, no card needed</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><span>CSV in each platform's format</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".6" fill="currentColor"/></svg><span>Your own AI key, kept in your browser</span></li></ul></div>
@@ -1924,7 +2004,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
         <option value="dl">Most downloaded</option>
         <option value="new">Newest files</option>
         <option value="old">Oldest files</option>
-        <option value="rate">Best per month</option>
+        <option value="rate">Fast sellers</option>
       </select></label>
       <label>Type<select id="fzType">
         <option value="all">All types</option>
@@ -2011,7 +2091,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
     <div class="pv">$0<small>/ forever</small></div>
     <p class="pd">Everything you need for your stock files.</p>
     <ul class="pl">
-      <li><b>AI Titles &amp; Keywords</b> <span>for every file</span></li>
+      <li><b>Smart Titles &amp; Keywords</b> <span>for every file</span></li>
       <li><b>Keyword-First</b> <span>File Renamer</span></li>
       <li><b>Adobe Stock, Shutterstock &amp; Freepik</b> <span>Ready</span></li>
       <li><b>JPG, PNG, SVG, EPS, AI, MP4 &amp; MOV</b> <span>Support</span></li>
@@ -2102,14 +2182,14 @@ details p{font-size:.9rem;padding:0 18px 16px}
   <div class="ftin">
     <div class="ftb">
       <svg class="ftlogo" viewBox="0 0 128 52" role="img" aria-label="Tagvio"><text x="0" y="42" font-size="42" font-weight="800" textLength="125.5" lengthAdjust="spacingAndGlyphs" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-1px" fill="currentColor">tagvıo</text><path d="M90.5 7h8.5l5 5-5 5h-8.5z" fill="#F59E0B"/></svg>
-      <p>Free AI file names and metadata for stock contributors.</p>
+      <p>Smart file names and metadata for stock contributors.</p>
     </div>
     <nav class="ftl" aria-label="Footer">
       <a href="#tools">Tools</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
     </nav>
   </div>
   <p class="ftd">Tagvio is an independent tool and is not affiliated with Adobe, Shutterstock or Freepik.</p>
-  <p class="ftc">© 2026 Tagvio. All rights reserved. · <span class="tg-ver-t">Version 1.8</span></p>
+  <p class="ftc">© 2026 Tagvio. All rights reserved. · <span class="tg-ver-t">Version 1.9</span></p>
 </footer>
 
 <script>
@@ -2195,6 +2275,7 @@ UNIQUENESS (very important)
 - Review every filename in PREVIOUS_NAMES. The new name must NOT share its first three words, its last two words, or its overall word order with any of them.
 - Do not end with the same last two words as any of the last five names in PREVIOUS_NAMES.
 - If PREVIOUS_NAMES is empty, skip these checks.
+- PREVIOUS_NAMES can include names used weeks or months ago. Every filename is used only once, forever: an exact or near copy of any of them is always rejected.
 - If MODE is another, or the same or a very similar asset appears again (even 10 times), build the name from a completely different angle. Rotate in this order: 1 subject first, 2 light or motion first, 3 surface first, 4 color or mood first, 5 use first (overlay, backdrop, mockup), 6 style first. Move to the angle after the one used by the latest earlier name. Change beginning, middle, and end words. Changing only the last word is not allowed.
 
 VIDEO
@@ -2925,7 +3006,7 @@ $('theme').addEventListener('click',function(){
   <h2 id="tpT">Tools</h2>
   <p class="tp-sub">Choose a tool to open.</p>
   <div class="tp-list">
-    <button type="button" class="tp-opt" data-tool="meta"><span class="tp-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span class="tp-tx"><b>File Metadata</b><small>AI file names, titles and keywords</small></span><svg class="tp-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button type="button" class="tp-opt" data-tool="meta"><span class="tp-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span class="tp-tx"><b>File Metadata</b><small>Smart file names, titles and keywords</small></span><svg class="tp-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     <button type="button" class="tp-opt" data-tool="stock"><span class="tp-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="tp-tx"><b>Adobe Stock Finder</b><small>Downloads, upload dates and owners</small></span><svg class="tp-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
 </div>
@@ -2995,21 +3076,61 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     return FMTN[pk]+' does not accept '+e.toUpperCase()+' files here (accepted: '+good+'). The metadata is still made, but this file cannot be uploaded to '+FMTN[pk]+' as it is.';
   }
 
-  /* ---- lifetime history: the same file never gets the same name or metadata twice (kept in this browser) ---- */
-  var HK='tg-history',HS=null;
-  function hLoad(){if(HS)return HS;try{var h=JSON.parse(localStorage.getItem(HK)||'null');if(h&&h.v===1&&h.f&&h.n&&h.t){HS=h;return HS}}catch(e){}HS={v:1,f:{},n:[],t:{}};return HS}
-  function hSave(){
-    var h=hLoad();
-    for(var tries=0;tries<6;tries++){
+  /* ---- lifetime history: a file name, title or first-10 keyword order that was used once is blocked forever ----
+     Kept in this browser (as short fingerprints, so it can hold a very long history) and, when you are logged in,
+     also in your account, so the block list follows you to every device. */
+  var HK='tg-history',HS=null,HB=null,hPushT=null,hNoCol=false;
+  function hh(t){var s=String(t||''),a=2166136261,b=3266489917;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a^=c;a=Math.imul(a,16777619)>>>0;b^=c;b=Math.imul(b,2246822519)>>>0;b=(b<<13|b>>>19)>>>0}return(a*256+(b&255)).toString(36)}
+  function hNormT(t){return String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+  function kwSig(d){var k=(d&&d.keywords||[]).slice(0,10).map(function(x){return String(x).toLowerCase().trim()});return k.length>=6?hh(k.join('|')):''}
+  function hLoad(){
+    if(HS)return HS;
+    var h=null;try{h=JSON.parse(localStorage.getItem(HK)||'null')}catch(e){}
+    if(h&&h.v===2&&h.f&&h.n&&h.t){HS=h;return HS}
+    HS={v:2,f:{},n:[],t:{},bn:'',bt:'',bk:''};
+    if(h&&h.v===1&&h.f&&h.n&&h.t){   // older history: every old name and title stays blocked
+      HS.f=h.f;HS.n=h.n.slice(-400);var bt=[];
+      for(var pk in h.t){HS.t[pk]=h.t[pk].slice(-400);h.t[pk].forEach(function(x){bt.push(hh(hNormT(x)))})}
+      HS.bn=h.n.map(hh).join(',');HS.bt=bt.join(',');
+    }
+    return HS;
+  }
+  function hSets(){
+    if(HB)return HB;var h=hLoad(),sp=function(v){var S=new Set(v?String(v).split(','):[]);S.delete('');return S};
+    HB={n:sp(h.bn),t:sp(h.bt),k:sp(h.bk)};return HB;
+  }
+  function hWrite(){
+    var h=hLoad(),B=hSets();
+    h.bn=Array.from(B.n).join(',');h.bt=Array.from(B.t).join(',');h.bk=Array.from(B.k).join(',');
+    for(var tries=0;tries<8;tries++){
       try{localStorage.setItem(HK,JSON.stringify(h));return}catch(e){
-        // storage full: drop the oldest half of each list and try again
-        h.n=h.n.slice(Math.floor(h.n.length/2));
-        for(var pk in h.t)h.t[pk]=h.t[pk].slice(Math.floor(h.t[pk].length/2));
+        // storage full: drop old per-file notes and recent lists first; the block lists stay (they also live in the account)
         var ks=Object.keys(h.f).sort(function(a,b){return(h.f[a].u||0)-(h.f[b].u||0)});
-        ks.slice(0,Math.ceil(ks.length/2)).forEach(function(k){delete h.f[k]});
+        if(ks.length>20){ks.slice(0,Math.ceil(ks.length/2)).forEach(function(k){delete h.f[k]});continue}
+        h.n=h.n.slice(-100);for(var pk in h.t)h.t[pk]=h.t[pk].slice(-100);
+        if(tries>4)['bn','bt','bk'].forEach(function(k){var a=h[k].split(',');h[k]=a.slice(Math.floor(a.length/3)).join(',')});
       }
     }
   }
+  function hSave(){hWrite();clearTimeout(hPushT);hPushT=setTimeout(hSync,4000)}
+  function hMerge(o){
+    if(!o||typeof o!=='object')return false;var B=hSets(),h=hLoad(),added=false;
+    [['bn','n'],['bt','t'],['bk','k']].forEach(function(p){String(o[p[0]]||'').split(',').forEach(function(x){if(x&&!B[p[1]].has(x)){B[p[1]].add(x);added=true}})});
+    (Array.isArray(o.n)?o.n:[]).forEach(function(x){if(typeof x==='string'&&h.n.indexOf(x)<0)h.n.unshift(x)});h.n=h.n.slice(-400);
+    return added;
+  }
+  // account copy: read what is there, join it with this browser's list, write the joined list back
+  async function hSync(){
+    var T=window.TG;if(hNoCol||!T||!T.sb||!T.cloudOn||!T.cloudOn())return;var u=T.user();if(!u)return;
+    try{
+      var r=await T.sb.from('user_data').select('meta_history').eq('user_id',u.id).maybeSingle();
+      if(r.error){if(/meta_history|column/i.test(r.error.message||''))hNoCol=true;return}
+      var cloud=r.data&&r.data.meta_history;hMerge(cloud);hWrite();
+      var h=hLoad(),out={v:2,bn:h.bn,bt:h.bt,bk:h.bk,n:h.n.slice(-300)};
+      if(!cloud||cloud.bn!==out.bn||cloud.bt!==out.bt||cloud.bk!==out.bk)await T.saveData({meta_history:out});
+    }catch(e){}
+  }
+  window.addEventListener('tg:cloud',function(){setTimeout(hSync,1500)});
   function fnv(buf,h1,h2){var u=new Uint8Array(buf);for(var i=0;i<u.length;i++){h1^=u[i];h1=Math.imul(h1,16777619)>>>0;h2^=u[i];h2=Math.imul(h2,2246822519)>>>0;h2=(h2<<13|h2>>>19)>>>0}return[h1,h2]}
   async function ensureFp(it){
     if(it.fp)return it.fp;
@@ -3025,19 +3146,27 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   function hFile(it){var h=hLoad();var r=h.f[it.fp]||(h.f[it.fp]={n:[],m:{}});r.u=Date.now();return r}
   function hPast(it,pk){var r=it.fp&&hLoad().f[it.fp];return(r&&r.m&&r.m[pk])||[]}
-  function seenName(n){return hLoad().n.indexOf(n)>-1}
+  function seenName(n){n=slug(n);return !!n&&(hSets().n.has(hh(n))||hLoad().n.indexOf(n)>-1)}
   function hName(it){
     if(!it.fp||!it.newName)return;var h=hLoad(),r=hFile(it),n=slug(it.newName);if(!n)return;
     if(r.n.indexOf(n)<0)r.n.push(n);r.n=r.n.slice(-60);
-    if(h.n.indexOf(n)<0)h.n.push(n);if(h.n.length>6000)h.n=h.n.slice(-6000);
+    if(h.n.indexOf(n)<0)h.n.push(n);if(h.n.length>400)h.n=h.n.slice(-400);
+    hSets().n.add(hh(n));
   }
   function hMeta(it,pk,d){
     if(!it.fp||!d)return;var h=hLoad(),r=hFile(it),f=d.title!=null?'title':'description',t=d[f]||'';
     (r.m[pk]=r.m[pk]||[]).push({t:t,k:(d.keywords||[]).slice(0,15).join('|')});r.m[pk]=r.m[pk].slice(-40);
-    var nt=norm(t),L=h.t[pk]=h.t[pk]||[];if(nt&&L.indexOf(nt)<0)L.push(nt);if(L.length>6000)h.t[pk]=L.slice(-6000);
-    hName(it);hSave();
+    var nt=norm(t),L=h.t[pk]=h.t[pk]||[];if(nt&&L.indexOf(nt)<0)L.push(nt);if(L.length>400)h.t[pk]=L.slice(-400);
+    hBlock(d);hName(it);hSave();
   }
-  function usedTitle(pk,d){var f=d.title!=null?'title':'description',L=hLoad().t[pk]||[];return L.indexOf(norm(d[f]))>-1}
+  function hBlock(d){if(!d)return;var B=hSets(),f=d.title!=null?'title':'description',t=hNormT(d[f]);if(t)B.t.add(hh(t));var k=kwSig(d);if(k)B.k.add(k)}
+  // the final state of a file (also after your own edits) is blocked when you download it or export the CSV
+  function hFinal(it){
+    try{if(it.newName){var n=slug(it.newName);if(n){hSets().n.add(hh(n));var h=hLoad();if(h.n.indexOf(n)<0)h.n.push(n);h.n=h.n.slice(-400)}}
+      for(var pk in it.data)hBlock(it.data[pk]);hSave()}catch(e){}
+  }
+  function usedTitle(pk,d){var f=d.title!=null?'title':'description',t=hNormT(d[f]);return !!t&&hSets().t.has(hh(t))}
+  function usedKw(d){var k=kwSig(d);return !!k&&hSets().k.has(k)}
   var ANGLES=['lead with the main subject and its most specific type','lead with the setting, surface or background together with the subject','lead with the strongest visual quality: light, colour, texture or pattern','lead with what a buyer would use it for (concept, theme or design use)','lead with the mood or feeling the asset gives, then the subject','lead with the composition or point of view (close-up, top view, wide scene, isolated), then the subject','lead with the material, style or technique you can see'];
 
   /* ---- workspace controls: length sliders + options ---- */
@@ -3269,7 +3398,10 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var row=mk('div','mnr'),inp=mk('input','mi'),ext=mk('span','mext',it.ext);
     inp.type='text';inp.value=it.newName||'';inp.placeholder=baseOf(it.name);inp.setAttribute('aria-label','File name');
     inp.addEventListener('input',function(){it.newName=inp.value;it.q.nn.textContent=inp.value.trim()?'New name: '+outName(it):''});
-    inp.addEventListener('blur',function(){var v=slug(inp.value);it.newName=v||null;inp.value=v;head(it)});
+    inp.addEventListener('blur',function(){var v=slug(inp.value),was=it._ownName;it.newName=v||null;inp.value=v;
+      it.nameErr=(v&&v!==was&&(seenName(v)||items.some(function(x){return x!==it&&slug(x.newName)===v})))?'This name was already used before. Every name is used only once: press New name or type a different one.':'';
+      head(it)});
+    it._ownName=slug(it.newName);
     cp.onclick=function(){copyText(outName(it),cp)};
     again.disabled=running||it.busy;
     r.appendChild(again);r.appendChild(cp);h.appendChild(lab);h.appendChild(r);
@@ -3379,6 +3511,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       f.push('filename: a search-friendly file name WITHOUT extension. 4 to 8 lowercase English words (letters a to z only) joined by single hyphens, the main buyer search term in the first 2 to 3 words. No digits, no repeated word, no brand, place or people names, no filler words (beautiful, amazing, stunning, best, premium, perfect, nice, aesthetic), no format words (png, jpg, eps, svg, mov, mp4, vector, hd), no sequence words (copy, new, version, final, set, pack). Never start or end with a, an, the, of, on, with, in, over, across, through or and. Use the word transparent only if BACKGROUND says transparent. It must be clearly different from every name already used.');
     }
     f.push(p.free?'This is general-purpose metadata for any website or marketplace: make it the best possible description of the asset.':'Write for '+p.name+' only and follow its own rules. Do not copy wording from other marketplaces.');
+    f.push('Sales boost (stay 100% accurate, never add anything that is not visible): buyers search with short, common phrases, so the keywords must cover (1) the literal subject in its most common singular form, (2) its broader category, (3) 3 to 6 commercial concepts or uses the asset genuinely supports (for example background, copy space, banner, advertising, presentation, wallpaper, healthy lifestyle, technology, business, celebration, nature, education), and (4) true composition words (top view, flat lay, close-up, macro, wide angle, isolated, copy space, horizontal or vertical, nobody or no people when there are no people, the number of people when people are visible). Use American English spelling. In the first 10 keywords never place two keywords that mean the same thing; each one must open a different search.');
     f.push('Quality check before answering: the '+(p.fields.indexOf('title')>-1?'title':'description')+' must be unique to this exact file, factual, specific and free of filler such as beautiful, amazing, stunning, perfect or high quality; it must not be a keyword list; the strongest buyer search phrase belongs near the start; every important word of it must also appear in the keywords; and nothing may describe something that is not visible.');
     f.push('For a video describe the main subject, its movement and the setting, using frames in time order; do not use the words video, footage or clip. For a vector or illustration name the real style and subject. For an icon or pattern name what it shows and its style.');
     f.push('Before answering, silently check the word count, character count, keyword count, duplicates, keyword order, spelling and grammar, and correct any problem.');
@@ -3478,6 +3611,15 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     try{hMeta(it,pk,d)}catch(e){}
     return d;
   }
+  // what the measured background means for buyers' search words
+  function bgHint(bg){
+    if(bg==='transparent')return ' The asset has a real transparent background. When the subject is a cut-out object or element, "isolated", "transparent background" and "cut out" are accurate, valuable keywords, and the title may end with "isolated on transparent background".';
+    if(bg==='solid white')return ' The background is plain white, not transparent. When the subject stands alone on it, "isolated", "white background" and "isolated on white" are accurate, valuable keywords, and the title may end with "isolated on white background". Never use the word transparent.';
+    if(bg==='solid black')return ' The background is plain black. When the subject stands alone on it, "black background", "isolated" and "dark background" are accurate keywords. Never use the word transparent.';
+    if(bg==='solid grey'||bg==='solid color')return ' The background is one plain colour. Name that colour with "background" as a keyword ("blue background") and add "copy space" only if there is clearly a large empty area. Never use the word transparent.';
+    if(bg==='fake checkerboard')return ' The checkerboard is painted into the pixels: never use transparent, png or isolated png.';
+    return '';
+  }
   async function makeOne0(it,pk){
     if(it.vector){if(it.vecP)await it.vecP;if(it.vecErr)throw new Error(it.vecErr)}
     await ensureFp(it);
@@ -3491,7 +3633,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     for(var i=0;i<TRIES;i++){
       var t='Asset: '+(it.video?'video, 3 frames in time order':(it.vector?'vector illustration from an '+it.vec.kind+' file, seen through the preview ('+it.vec.source+'). Describe the artwork itself'+(pk==='adobe'?'. Do not use the words vector, illustration or video in the title or the keywords (Adobe Stock sets the content type from the file)':'; vector and illustration are fitting keywords when they match'):'single image'))+'.';
       if(it.vector&&it.vec.info)t+='\nFacts read from the file (use only if they match the artwork): '+it.vec.info+'.';
-      if(wantName&&!it.newName)t+='\nBACKGROUND (measured from the real pixels, always correct): '+it.bg+'\nFile names already used by other files (never repeat or closely copy them):\n'+(prevMeta(it).slice(-40).join('\n')||'(none)');
+      if(it.bg)t+='\nBACKGROUND (measured from the real pixels, always correct): '+it.bg+'.'+bgHint(it.bg);
+      if(wantName&&!it.newName)t+='\nFile names already used (every name is used only once, forever; never repeat or closely copy them):\n'+(prevMeta(it).slice(-40).join('\n')||'(none)');
       if(others.length){
         t+='\n'+fld+' already used for other files in this batch (yours must use clearly different wording, never repeat or closely copy them):\n'+others.slice(-25).map(function(x){var o=x.data[pk];return '- '+(o.title||o.description)}).join('\n');
         t+='\nFirst keywords already used by other files (use a different selection and order for your first 10 keywords, still accurate):\n'+others.slice(-8).map(function(x){return '- '+x.data[pk].keywords.slice(0,10).join(', ')}).join('\n');
@@ -3520,7 +3663,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var r=fix(pk,o,n);
       if(!r.data){fb=r.msg+nameFb;continue}
       var u=sameness(pk,r.data,others.concat(pastO));
-      if(usedTitle(pk,r.data)&&!u.hard.length)u.hard.push('This exact '+(p.title?'title':'description')+' was already used for a file before. Write a new one.');
+      if(usedTitle(pk,r.data)&&!u.hard.length)u.hard.push('This exact '+(p.title?'title':'description')+' was already used for a file before (every title is used only once, forever). Write a new one with different wording.');
+      if(usedKw(r.data)&&!u.hard.length)u.hard.push('These first 10 keywords, in this exact order, match an earlier version of this file or another file before. Change the selection and order of the first 10 keywords while keeping them accurate.');
       var hard=r.hard.map(function(h){return h.m}).concat(u.hard),soft=r.soft.concat(u.soft);
       if(!hard.length&&!soft.length){if(!it.newName&&softName)it.newName=softName;return r.data}
       var sc=hard.length*100+soft.length;
@@ -3664,13 +3808,14 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   async function dlOne(it,b){
     var t=b.textContent;b.disabled=true;b.textContent='Preparing…';
-    try{var on=outName(it);saveBlob(await embed(it,plat),on);banner(it.vector?'Saved '+on+'. The '+it.vec.kind+' file is exactly your original, only renamed; its metadata is in the CSV.':(it.video?'Saved '+on+'. If the video could not take the metadata safely it is your original, only renamed. The CSV always has the full metadata.':'Saved '+on+' with title, description and keywords written inside.'),'ok')}
+    try{var on=outName(it);saveBlob(await embed(it,plat),on);hFinal(it);banner(it.vector?'Saved '+on+'. The '+it.vec.kind+' file is exactly your original, only renamed; its metadata is in the CSV.':(it.video?'Saved '+on+'. If the video could not take the metadata safely it is your original, only renamed. The CSV always has the full metadata.':'Saved '+on+' with title, description and keywords written inside.'),'ok')}
     catch(e){banner('Could not prepare this file. Try again.','error')}
     b.textContent=t;b.disabled=false;
   }
   function dlCsv(list){
     var pk=plat;if(!list.length)return;
     var base=list.length===1?slug(baseOf(list[0].name))+'-':'';
+    list.forEach(hFinal);
     saveBlob(new Blob([csv(pk,list)],{type:'text/csv;charset=utf-8'}),base+PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');
     var cnt={},same=0;list.forEach(function(x){var k=x.name.toLowerCase();cnt[k]=(cnt[k]||0)+1});Object.keys(cnt).forEach(function(k){if(cnt[k]>1)same+=cnt[k]});
     var warn='';
@@ -3689,7 +3834,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var nm=outName(list[i]),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
       while(used[nm.toLowerCase()]){nm=b0+'-'+(++k2)+e0}
       used[nm.toLowerCase()]=1;
-      try{saveBlob(await embed(list[i],pk),nm);okN++}catch(e){bad.push(list[i].name)}
+      try{saveBlob(await embed(list[i],pk),nm);hFinal(list[i]);okN++}catch(e){bad.push(list[i].name)}
       if(i<list.length-1)await sleep(700);
     }
     b.innerHTML=t;b.disabled=false;
@@ -3737,7 +3882,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   var $=function(id){return document.getElementById(id)};
   if(!$('fzForm'))return;
   var ACTOR='kawsar~adobe-stock-scraper',KEYS_LS='tg-apify-keys',CACHE='tg-fz:',KEEP_H=12,MAX_SAVED=25,MAX_KEYS=5,PAGE=60,MONTH=2629800000;
-  var TL={photo:'Photo',illustration:'Illustration',vector:'Vector',video:'Video',other:'Other'};
+  var TL={photo:'Photo',illustration:'Illustration',vector:'Vector',video:'Video',template:'Template','3d':'3D',audio:'Audio',other:'Other'},TYPEV=2;
   var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
   var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var fmt=function(n){return Number(n||0).toLocaleString('en-US')};
@@ -3746,10 +3891,28 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   var ageDays=function(s){return okDate(s)?(Date.now()-new Date(s))/864e5:null};
   function ago(s){var d=ageDays(s);if(d==null)return '';if(d<1)return 'today';var n=Math.floor(d);if(d<31)return n+(n===1?' day':' days')+' ago';var m=Math.floor(d/30.44);if(m<12)return m+(m===1?' month':' months')+' ago';var y=Math.floor(d/365.25);return y+(y===1?' year':' years')+' ago'}
   function parseId(q){var m=String(q).match(/contributor\/(\d+)|creator_id=(\d+)|^\s*(\d{4,})\s*$/);return m&&(m[1]||m[2]||m[3])}
-  function normType(v){var s=String(v||'').toLowerCase();return s.indexOf('photo')>-1||s.indexOf('image')>-1?'photo':s.indexOf('illustr')>-1?'illustration':s.indexOf('vector')>-1?'vector':s.indexOf('video')>-1?'video':s?'other':''}
+  /* file type: Adobe's media type id is the truth (1 photo, 2 illustration, 3 vector, 4 video, 6 3D, 7 template, 8 audio).
+     Vectors come with contentType like "application/illustrator", which the old check read as an illustration. */
+  var MT={1:'photo',2:'illustration',3:'vector',4:'video',6:'3d',7:'template',8:'audio'};
+  function typeWord(v){var s=String(v||'').toLowerCase();if(!s)return '';
+    if(/vector|svg|postscript|illustrator|\beps\b|\bai\b/.test(s))return 'vector';
+    if(/video|footage|mp4|quicktime/.test(s))return 'video';
+    if(/illustr/.test(s))return 'illustration';
+    if(/template/.test(s))return 'template';if(/\b3d\b|model/.test(s))return '3d';if(/audio/.test(s))return 'audio';
+    if(/photo|image|jpe?g|png/.test(s))return 'photo';return 'other'}
+  function typeOf(x){
+    var id=+(x.mediaTypeId!=null?x.mediaTypeId:x.media_type_id!=null?x.media_type_id:x.mediaType);if(MT[id])return MT[id];
+    if(x.vectorType||x.vector_type||truthy(x.isVector))return 'vector';
+    var w=typeWord(x.assetType)||typeWord(x.assetTypeName)||typeWord(x.type);if(w&&w!=='other'&&w!=='photo')return w;
+    var c=typeWord(x.contentType||x.content_type);return c||w||''}
+  function linkOf(x,id,ti,ty){
+    var u=String(x.detailsUrl||x.assetUrl||x.url||x.link||'');
+    if(/^https:\/\/stock\.adobe\.com\//i.test(u))return u;
+    var slug=String(ti||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'asset';
+    return 'https://stock.adobe.com/'+(ty==='video'?'video':ty==='template'?'templates':ty==='3d'?'3d-assets':'images')+'/'+slug+'/'+encodeURIComponent(id)}
   var truthy=function(v){return v===true||v===1||/^(true|yes|1)$/i.test(String(v))};
   var AI_KEYS=['isGenerativeAI','isGenerativeAi','isGenAI','isGenAi','isGentech','is_gentech','isAiGenerated','isAIGenerated','aiGenerated','generativeAi','generativeAI','genAI','isAI','isAi'];
-  function kwOf(x){var k=x.keywords||x.tags||[];if(typeof k==='string')k=k.split(',');return (Array.isArray(k)?k:[]).map(function(t){return typeof t==='object'&&t?(t.name||t.keyword||''):String(t)}).map(function(t){return t.trim()}).filter(Boolean)}
+  function kwOf(x){var k=x.keywordList||x.keywords||x.tags||[];if(typeof k==='string')k=k.split(',');return (Array.isArray(k)?k:[]).map(function(t){return typeof t==='object'&&t?(t.name||t.keyword||''):String(t)}).map(function(t){return t.trim()}).filter(Boolean)}
   function aiOf(x,kw){
     for(var i=0;i<AI_KEYS.length;i++){var v=x[AI_KEYS[i]];if(v!=null&&v!=='')return truthy(v)}
     var t=[x.assetTitle,x.title,x.contentType,kw.join(' ')].join(' ').toLowerCase();
@@ -3843,19 +4006,19 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     if(id&&mode==='search')setModeQuiet('portfolio');
     var n=+$('fzNum').value,key=CACHE+(id?'p'+id:'k'+q.toLowerCase())+'_'+n,hit=LS.get(key);
     st.shown=PAGE;
-    if(hit&&Date.now()-hit.t<KEEP_H*3600e3){st.items=hit.items;st.label=hit.label;st.id=hit.id||'';msg('Saved result from '+day(hit.t)+'. No Apify credit used.','ok');return draw()}
+    if(hit&&hit.v===TYPEV&&Date.now()-hit.t<KEEP_H*3600e3){st.items=hit.items;st.label=hit.label;st.id=hit.id||'';msg('Saved result from '+day(hit.t)+'. No Apify credit used.','ok');return draw()}
     var body=id?{creatorId:+id,query:'',assetType:'all',order:'downloads',maxItems:n,timeoutSecs:280}:{query:q,assetType:'all',order:'downloads',maxItems:n,timeoutSecs:280};
     st.busy=true;$('fzGo').disabled=true;msg(id?'Scanning portfolio… a big portfolio can take a few minutes.':'Scanning…','info');
     $('fzEmpty').hidden=true;$('fzGrid').innerHTML=skeleton(8);$('fzStats').hidden=true;$('fzKw').hidden=true;$('fzProf').hidden=true;$('fzMore').hidden=true;
     run(body,0).then(function(j){
       var items=(Array.isArray(j)?j:[]).filter(function(x){return x&&(x.assetId||x.id)}).map(function(x){
-        var kw=kwOf(x);
-        return {id:String(x.assetId||x.id),ti:x.assetTitle||x.title||'',da:String(x.createdAt||x.creationDate||x.uploadDate||'').slice(0,10),
+        var kw=kwOf(x),aid=String(x.assetId||x.id),ati=x.assetTitle||x.title||'',aty=typeOf(x);
+        return {id:aid,ti:ati,u:linkOf(x,aid,ati,aty),da:String(x.createdAt||x.creationDate||x.uploadDate||'').slice(0,10),
           dl:+(x.downloadCount||x.downloads||x.nbDownloads||0),th:x.thumb500Url||x.thumbUrl||x.thumbnailUrl||'',
-          nm:x.creatorName||x.author||'',cid:String(x.creatorId||x.creator_id||id||''),ty:normType(x.assetType||x.contentType||x.mediaType||x.type),ai:aiOf(x,kw),kw:kw.slice(0,30)}});
+          nm:x.creatorName||x.author||'',cid:String(x.creatorId||x.creator_id||id||''),ty:aty,ai:aiOf(x,kw),kw:kw.slice(0,30)}});
       if(!items.length)throw new Error('No files found. Check the ID or keyword.');
       st.items=items;st.id=id||'';st.label=id?(items[0].nm?items[0].nm+' · ':'')+'ID '+id:'"'+q+'"';
-      store(key,{t:Date.now(),label:st.label,q:q,id:id||'',n:n,items:items});
+      store(key,{t:Date.now(),v:TYPEV,label:st.label,q:q,id:id||'',n:n,items:items});
       msg('');draw();
     }).catch(function(e){$('fzGrid').innerHTML='';st.items=[];idle();msg(e&&e.message||'Something went wrong. Please try again.','error')})
     .then(function(){st.busy=false;$('fzGo').disabled=false});
@@ -3886,13 +4049,12 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     return r.sort(f);
   }
   function card(f,i){
-    var link='https://stock.adobe.com/images/id/'+encodeURIComponent(f.id),pm=f.r>=1?fmt(Math.round(f.r)):f.r>0?'<1':'0';
+    var link=f.u||linkOf({},f.id,f.ti,f.ty);
     return '<article class="fz-card">'+
       '<div class="fz-th">'+(f.th?'<img loading="lazy" src="'+esc(f.th)+'" alt="'+esc(f.ti)+'" onerror="this.remove()">':'')+
         '<span class="fz-rk">#'+(i+1)+'</span><span class="fz-tags">'+(f.ai?'<i class="ai">Generative AI</i>':'<i class="non">Non-AI</i>')+(TL[f.ty]?'<i>'+TL[f.ty]+'</i>':'')+'</span></div>'+
       '<div class="fz-bd"><p class="fz-tt" title="'+esc(f.ti)+'">'+esc(f.ti||'Untitled')+'</p>'+
-        '<div class="fz-nums"><div><small>Downloads</small><b>'+fmt(f.dl)+'</b></div><div><small>Per month</small><b>'+pm+'</b></div></div>'+
-        '<div class="fz-up"><small>Uploaded</small><b>'+esc(day(f.da))+'</b><span>'+esc(ago(f.da))+'</span></div>'+
+        '<div class="fz-nums"><div><small>Downloads</small><b>'+fmt(f.dl)+'</b></div><div class="fz-upd" title="'+esc(ago(f.da))+'"><small>Uploaded</small><b>'+esc(day(f.da))+'</b><span>'+esc(ago(f.da))+'</span></div></div>'+
         '<div class="fz-meta">'+(f.cid?'<button type="button" data-cid="'+esc(f.cid)+'" title="Track this portfolio">'+esc(f.nm||'Contributor')+' · '+esc(f.cid)+'</button>':'<span>'+esc(f.nm)+'</span>')+'<span class="fz-id">#'+esc(f.id)+'</span></div>'+
         '<div class="fz-act"><button type="button" data-copy="title" data-id="'+esc(f.id)+'">Copy title</button>'+(f.kw&&f.kw.length?'<button type="button" data-copy="kw" data-id="'+esc(f.id)+'">Copy tags</button>':'')+'<a href="'+link+'" target="_blank" rel="noopener noreferrer">Open</a></div>'+
       '</div></article>';
@@ -3908,16 +4070,19 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     var aiPct=R.length?Math.round(ai/R.length*100):0;
     S.innerHTML='<div class="fz-st"><small>Files</small><b>'+fmt(R.length)+'</b></div>'+
       '<div class="fz-st"><small>Total downloads</small><b>'+fmt(tot)+'</b></div>'+
-      '<div class="fz-st"><small>Average per file</small><b>'+fmt(Math.round(tot/Math.max(1,R.length)))+'</b></div>'+
-      '<div class="fz-st"><small>AI / Non-AI</small><b>'+fmt(ai)+' / '+fmt(R.length-ai)+'</b><div class="bar"><i style="width:'+aiPct+'%"></i></div></div>';
+      '<div class="fz-st fz-st-ai"><small>AI / Non-AI</small><b>'+fmt(ai)+' / '+fmt(R.length-ai)+'</b><div class="bar" title="'+aiPct+'% AI"><i style="width:'+aiPct+'%"></i></div></div>';
     var kws={};R.forEach(function(f){(f.kw||[]).forEach(function(k){k=k.toLowerCase();kws[k]=(kws[k]||0)+1})});
     var tk=Object.keys(kws).sort(function(a,b){return kws[b]-kws[a]}).slice(0,24),K=$('fzKw');
-    if(tk.length){K.hidden=false;K.innerHTML='<div class="hd"><div><h3>'+(st.id?'Most used keywords':'Popular keywords in these results')+'</h3><p>From the '+fmt(R.length)+' files shown.</p></div><button class="btn" type="button" id="fzKwCopy">Copy all</button></div><div class="fz-chips">'+tk.map(function(k){return '<span>'+esc(k)+'<em>'+kws[k]+'</em></span>'}).join('')+'</div>';$('fzKwCopy').onclick=function(){copy(tk.join(', '),this)}}else K.hidden=true;
+    K.classList.remove('open');if(tk.length){K.hidden=false;K.innerHTML='<div class="hd"><div><h3>'+(st.id?'Most used keywords':'Popular keywords in these results')+'</h3><p>From the '+fmt(R.length)+' files shown.</p></div><button class="btn" type="button" id="fzKwCopy">Copy all</button></div><div class="fz-chips">'+tk.map(function(k){return '<span>'+esc(k)+'<em>'+kws[k]+'</em></span>'}).join('')+'</div><button type="button" class="fz-kwmore" id="fzKwMore" aria-expanded="false">Show all keywords</button>';$('fzKwCopy').onclick=function(){copy(tk.join(', '),this)};
+      $('fzKwMore').onclick=function(){var o=K.classList.toggle('open');this.textContent=o?'Show less':'Show all keywords';this.setAttribute('aria-expanded',o?'true':'false')}}else K.hidden=true;
     var P=$('fzProf');
     if(st.id&&st.items.length){var f0=st.items[0],ds=st.items.map(function(i){return i.da}).filter(okDate).sort();P.hidden=false;
       P.innerHTML='<div class="fz-av">'+esc((f0.nm||'?').charAt(0).toUpperCase())+'</div><div><h3>'+esc(f0.nm||'Contributor')+'</h3><p>ID '+esc(st.id)+' · '+fmt(st.items.length)+' files scanned'+(ds.length?' · uploads from '+day(ds[0])+' to '+day(ds[ds.length-1]):'')+'</p></div>'+
-        '<a class="btn" href="https://stock.adobe.com/contributor/'+encodeURIComponent(st.id)+'" target="_blank" rel="noopener noreferrer">View on Adobe Stock</a>'}else P.hidden=true;
+        '<a class="btn" href="'+esc(contribUrl(st.id,f0.nm))+'" target="_blank" rel="noopener noreferrer">View on Adobe Stock</a>'}else P.hidden=true;
   }
+  /* Adobe opens a portfolio only with the name after the ID (stock.adobe.com/contributor/ID/Name);
+     without a name, a search filtered by the contributor shows all of their files */
+  function contribUrl(id,nm){nm=String(nm||'').trim();return nm?'https://stock.adobe.com/contributor/'+encodeURIComponent(id)+'/'+encodeURIComponent(nm.replace(/\s+/g,'-')):'https://stock.adobe.com/search?creator_id='+encodeURIComponent(id)}
   function savedView(){
     var l=savedList(),S=$('fzSaved');S.hidden=false;
     if(!l.length){S.innerHTML='';$('fzEmpty').hidden=false;$('fzEmptyK').hidden=true;$('fzEmptyT').textContent='No saved scans yet';$('fzEmptyP').textContent='Every scan you run is saved here for 7 days. Opening one uses no Apify credit.';return}
@@ -4020,6 +4185,11 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 (function(){var v=window.TG_VERSION;if(!v)return;
 document.querySelectorAll('.tg-ver').forEach(function(e){e.textContent='v'+v});
 document.querySelectorAll('.tg-ver-t').forEach(function(e){e.textContent='Version '+v})})();
+/* press the Tagvio logo to reload the whole page */
+(function(){var l=document.querySelector('.brand-logo');if(!l)return;
+l.setAttribute('role','button');l.setAttribute('tabindex','0');l.setAttribute('title','Reload Tagvio');l.setAttribute('aria-label','Tagvio, reload the page');
+function go(){if(l.classList.contains('tg-rl'))return;l.classList.add('tg-rl');setTimeout(function(){location.reload()},220)}
+l.addEventListener('click',go);l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})();
 </script>
 <script>
 (function(){
@@ -4043,8 +4213,19 @@ document.querySelectorAll('.tg-ver-t').forEach(function(e){e.textContent='Versio
   new MutationObserver(function(m){for(var i=0;i<m.length;i++)if(m[i].addedNodes.length){setTimeout(arm,30);break}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script>
+/* soft spotlight that follows the pointer on feature cards (desktop only) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var SEL='#home .zwhy li,#home .zsteps li,#pricing .pfacts li,#pricing .price,#faq details,.tp-opt';
+  function arm(){document.querySelectorAll(SEL).forEach(function(el){el.classList.add('tg-spot')})}
+  var raf=0,ev=null;
+  document.addEventListener('pointermove',function(e){ev=e;if(raf)return;raf=requestAnimationFrame(function(){raf=0;var t=ev.target.closest&&ev.target.closest('.tg-spot');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(ev.clientX-r.left)+'px');t.style.setProperty('--my',(ev.clientY-r.top)+'px')})},{passive:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm);else arm();
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="auth.js?v=20261130-1"></script>
+<script src="auth.js?v=20261201-2"></script>
 <a class="fab fab-wa" href="https://wa.me/8801824704006" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span class="fabdot" aria-hidden="true"></span><span class="fabi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.3 8.4c0 3.3 3 6.3 6.3 6.3l.9-1.3-1.9-1-.9.7c-1-.4-2-1.4-2.4-2.4l.7-.9-1-1.9z" fill="currentColor" stroke-width="1"/></svg></span></a>
 </body>
 </html>

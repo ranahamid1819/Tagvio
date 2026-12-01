@@ -521,7 +521,7 @@ async function onAuth(ev, s) {
       var isNew = user.id !== lastUid;
       lastUid = user.id;
       try { await Promise.all([loadProfile(), checkAdmin()]); } catch (e) { admin = false; }
-      if (isNew) { pullCloud(); signupCountry(); }
+      if (isNew) { pullCloud(); signupCountry(); saveCountry(); }
       if (justSignedIn && (ev === 'SIGNED_IN' || ev === 'TOKEN_REFRESHED' || ev === 'INITIAL_SESSION')) {
         justSignedIn = false;
         toast(profile && profile.prev_login ? 'Welcome back, ' + nameOf(profile, user).split(' ')[0] + '!' : 'Welcome to ' + C.SITE_NAME + '!');
@@ -598,6 +598,38 @@ function signupCountry() {
   sb.functions.invoke('signup-country', { body: {} }).then(function (r) { if (r && !r.error) ls(k, '1'); }, function () {});
 }
 
+
+/* ---------- country of every user (saved on login, every few days; only admins can see it) ----------
+   1st choice: the visitor's real location from Cloudflare (/cdn-cgi/trace, works when the site runs behind Cloudflare)
+   2nd choice: the device time zone (Asia/Dhaka -> BD). Needs country.sql in Supabase. */
+var TZC = 'Asia/Dhaka:BD,Asia/Kolkata:IN,Asia/Calcutta:IN,Asia/Karachi:PK,Asia/Kathmandu:NP,Asia/Katmandu:NP,Asia/Colombo:LK,Asia/Thimphu:BT,Indian/Maldives:MV,Asia/Kabul:AF,Asia/Tehran:IR,Asia/Baghdad:IQ,Asia/Riyadh:SA,Asia/Dubai:AE,Asia/Muscat:OM,Asia/Qatar:QA,Asia/Bahrain:BH,Asia/Kuwait:KW,Asia/Aden:YE,Asia/Amman:JO,Asia/Beirut:LB,Asia/Damascus:SY,Asia/Jerusalem:IL,Asia/Tel_Aviv:IL,Asia/Gaza:PS,Asia/Hebron:PS,Europe/Istanbul:TR,Asia/Istanbul:TR,Asia/Nicosia:CY,Asia/Tbilisi:GE,Asia/Yerevan:AM,Asia/Baku:AZ,Asia/Tashkent:UZ,Asia/Samarkand:UZ,Asia/Almaty:KZ,Asia/Qyzylorda:KZ,Asia/Aqtobe:KZ,Asia/Bishkek:KG,Asia/Dushanbe:TJ,Asia/Ashgabat:TM,Asia/Shanghai:CN,Asia/Chongqing:CN,Asia/Urumqi:CN,Asia/Hong_Kong:HK,Asia/Macau:MO,Asia/Taipei:TW,Asia/Tokyo:JP,Asia/Seoul:KR,Asia/Pyongyang:KP,Asia/Ulaanbaatar:MN,Asia/Bangkok:TH,Asia/Ho_Chi_Minh:VN,Asia/Saigon:VN,Asia/Phnom_Penh:KH,Asia/Vientiane:LA,Asia/Yangon:MM,Asia/Rangoon:MM,Asia/Kuala_Lumpur:MY,Asia/Kuching:MY,Asia/Singapore:SG,Asia/Jakarta:ID,Asia/Makassar:ID,Asia/Jayapura:ID,Asia/Pontianak:ID,Asia/Manila:PH,Asia/Brunei:BN,Asia/Dili:TL,Europe/London:GB,Europe/Dublin:IE,Europe/Lisbon:PT,Atlantic/Madeira:PT,Atlantic/Azores:PT,Europe/Madrid:ES,Atlantic/Canary:ES,Europe/Paris:FR,Europe/Brussels:BE,Europe/Amsterdam:NL,Europe/Luxembourg:LU,Europe/Berlin:DE,Europe/Zurich:CH,Europe/Vienna:AT,Europe/Rome:IT,Europe/Malta:MT,Europe/Copenhagen:DK,Europe/Oslo:NO,Europe/Stockholm:SE,Europe/Helsinki:FI,Atlantic/Reykjavik:IS,Europe/Warsaw:PL,Europe/Prague:CZ,Europe/Bratislava:SK,Europe/Budapest:HU,Europe/Ljubljana:SI,Europe/Zagreb:HR,Europe/Belgrade:RS,Europe/Sarajevo:BA,Europe/Podgorica:ME,Europe/Skopje:MK,Europe/Tirane:AL,Europe/Athens:GR,Europe/Sofia:BG,Europe/Bucharest:RO,Europe/Chisinau:MD,Europe/Kiev:UA,Europe/Kyiv:UA,Europe/Minsk:BY,Europe/Vilnius:LT,Europe/Riga:LV,Europe/Tallinn:EE,Europe/Moscow:RU,Europe/Samara:RU,Asia/Yekaterinburg:RU,Asia/Novosibirsk:RU,Asia/Krasnoyarsk:RU,Asia/Irkutsk:RU,Asia/Vladivostok:RU,Europe/Kaliningrad:RU,Europe/Volgograd:RU,Africa/Cairo:EG,Africa/Tripoli:LY,Africa/Tunis:TN,Africa/Algiers:DZ,Africa/Casablanca:MA,Africa/Khartoum:SD,Africa/Addis_Ababa:ET,Africa/Nairobi:KE,Africa/Kampala:UG,Africa/Dar_es_Salaam:TZ,Africa/Kigali:RW,Africa/Mogadishu:SO,Africa/Lagos:NG,Africa/Accra:GH,Africa/Abidjan:CI,Africa/Dakar:SN,Africa/Douala:CM,Africa/Kinshasa:CD,Africa/Lubumbashi:CD,Africa/Luanda:AO,Africa/Lusaka:ZM,Africa/Harare:ZW,Africa/Maputo:MZ,Africa/Johannesburg:ZA,Africa/Windhoek:NA,Africa/Gaborone:BW,Indian/Mauritius:MU,Indian/Antananarivo:MG,America/New_York:US,America/Detroit:US,America/Chicago:US,America/Denver:US,America/Phoenix:US,America/Los_Angeles:US,America/Anchorage:US,Pacific/Honolulu:US,America/Indiana/Indianapolis:US,America/Kentucky/Louisville:US,America/Boise:US,America/Toronto:CA,America/Vancouver:CA,America/Edmonton:CA,America/Winnipeg:CA,America/Halifax:CA,America/St_Johns:CA,America/Regina:CA,America/Mexico_City:MX,America/Monterrey:MX,America/Tijuana:MX,America/Cancun:MX,America/Guatemala:GT,America/El_Salvador:SV,America/Tegucigalpa:HN,America/Managua:NI,America/Costa_Rica:CR,America/Panama:PA,America/Havana:CU,America/Jamaica:JM,America/Santo_Domingo:DO,America/Puerto_Rico:PR,America/Port_of_Spain:TT,America/Bogota:CO,America/Caracas:VE,America/Guayaquil:EC,America/Lima:PE,America/La_Paz:BO,America/Santiago:CL,America/Argentina/Buenos_Aires:AR,America/Buenos_Aires:AR,America/Argentina/Cordoba:AR,America/Montevideo:UY,America/Asuncion:PY,America/Sao_Paulo:BR,America/Fortaleza:BR,America/Recife:BR,America/Bahia:BR,America/Manaus:BR,America/Belem:BR,Australia/Sydney:AU,Australia/Melbourne:AU,Australia/Brisbane:AU,Australia/Perth:AU,Australia/Adelaide:AU,Australia/Hobart:AU,Australia/Darwin:AU,Pacific/Auckland:NZ,Pacific/Fiji:FJ,Pacific/Port_Moresby:PG';
+function tzCountry() {
+  try {
+    var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (!z) return '';
+    var m = TZC.match(new RegExp('(?:^|,)' + z.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + ':([A-Z]{2})(?:,|$)'));
+    if (m) return m[1];
+    var r = (navigator.language || '').match(/-([A-Z]{2})$/); return r ? r[1] : '';
+  } catch (e) { return ''; }
+}
+async function ipCountry() {
+  try {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 3000);
+    var r = await fetch('/cdn-cgi/trace', { cache: 'no-store', signal: c.signal }); clearTimeout(t);
+    if (!r.ok) return '';
+    var m = (await r.text()).match(/^loc=([A-Z]{2})\s*$/m);
+    return m && m[1] !== 'XX' && m[1] !== 'T1' ? m[1] : '';
+  } catch (e) { return ''; }
+}
+async function saveCountry() {
+  if (!sb || !user) return;
+  var uid = user.id, k = 'tg-cc-' + uid;
+  if (Date.now() - (+(ls(k) || 0)) < 3 * 864e5) return;
+  var cc = await ipCountry(), src = 'ip';
+  if (!cc) { cc = tzCountry(); src = 'tz'; }
+  if (!cc || !user || user.id !== uid) return;
+  try { var r = await sb.rpc('tg_set_country', { p_cc: cc, p_src: src }); if (!r.error) ls(k, String(Date.now())); } catch (e) {}
+}
+
 /* ---------- last seen ---------- */
 var lastTouch = 0;
 function touch(force) { if (!user || !sb) return; if (!force && Date.now() - lastTouch < 4 * 60000) return; lastTouch = Date.now(); sb.rpc('touch_seen').then(function () {}, function () {}); }
@@ -646,7 +678,7 @@ function joinPresence() {
 var adminLoading = null;
 function loadAdmin() {
   if (window.TGAdmin) { window.TGAdmin.show(); return; }
-  if (!adminLoading) adminLoading = loadScript('admin.js?v=20261130-1').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
+  if (!adminLoading) adminLoading = loadScript('admin.js?v=20261201-2').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
 }
 
 /* ---------- tools are for logged-in users ---------- */

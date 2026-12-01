@@ -1682,3 +1682,83 @@ details p{font-size:.9rem;padding:0 18px 16px}
 .brand{position:relative}
 .tg-ver{flex:none;align-self:center;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd));background:var(--ac-s);color:var(--ac);font:700 .72rem/1 var(--fb);letter-spacing:.02em;white-space:nowrap}
 @media (min-width:1024px){.top .brand{flex-direction:row;align-items:center;gap:10px}}
+
+/* ===== v26: Finder, compact summary and cards (two rows of files fit on one screen) ===== */
+.fz-prof{padding:14px 18px;gap:14px;margin-top:12px}
+.fz-av{width:44px;height:44px;font-size:1.1rem}
+.fz-prof h3{font-size:1.08rem;margin:0 0 2px}
+.fz-prof p{font-size:.84rem}
+.fz-prof .btn{height:38px;padding:0 14px;font-size:.86rem}
+.fz-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fz-st{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--bd)}
+.fz-st small{display:inline;margin:0;font-size:.7rem;letter-spacing:.05em}
+.fz-st b{font-size:.98rem;font-variant-numeric:tabular-nums}
+.fz-st .bar{width:64px;height:5px;margin:0;flex:none}
+.fz-kw{padding:12px 16px;margin-top:12px}
+.fz-kw .hd{margin-bottom:8px}
+.fz-kw h3{font-size:.92rem}
+.fz-kw .hd p{font-size:.78rem}
+.fz-kw .hd .btn{height:32px;padding:0 12px;font-size:.8rem}
+.fz-chips{gap:6px}
+.fz-chips span{padding:3px 9px;font-size:.78rem}
+.fz-kw:not(.open) .fz-chips{max-height:27px;overflow:hidden}
+.fz-kw .hd{align-items:center}
+.fz-kwmore{margin-top:6px;border:0;background:none;padding:2px 0;color:var(--ac);font:600 .78rem var(--fb);cursor:pointer}
+.fz-kwmore:hover{text-decoration:underline}
+.fz-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}
+.fz-th{aspect-ratio:3/2}
+.fz-bd{padding:10px 12px;gap:7px}
+.fz-tt{font-size:.86rem;line-height:1.35}
+.fz-nums{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.fz-nums div{padding:5px 9px}
+.fz-nums small{font-size:.64rem}
+.fz-nums b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-nums .fz-upd b{font-size:.84rem;color:var(--tx)}
+.fz-nums .fz-upd span{display:none}
+.fz-meta{font-size:.74rem}
+.fz-act{padding-top:0}
+.fz-act button,.fz-act a{height:30px;font-size:.74rem}
+@media (max-width:640px){.fz-grid{grid-template-columns:1fr 1fr;gap:10px}.fz-st{padding:6px 11px}.fz-act{flex-wrap:wrap}}
+@media (max-width:420px){.fz-grid{grid-template-columns:1fr}}
+
+/* ===== v27 (1.9): finishing touches: gradient headline, card spotlight, glass header, smoother details ===== */
+/* headline: the key phrase carries the brand gradient, drifting slowly */
+#home .ztitle .zgrad{background:linear-gradient(100deg,#5a6cff 0%,#8a5cf6 35%,#c45cf2 60%,#f59e0b 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:zgrad 9s ease-in-out infinite alternate}
+:root[data-theme="dark"] #home .ztitle .zgrad{background-image:linear-gradient(100deg,#8f9cff 0%,#b18cff 35%,#e08cff 60%,#ffc35c 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #home .ztitle .zgrad{background-image:linear-gradient(100deg,#8f9cff 0%,#b18cff 35%,#e08cff 60%,#ffc35c 100%)}}
+@keyframes zgrad{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* soft light that follows the pointer on feature cards */
+.tg-spot:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ac) 9%,transparent),transparent 65%)!important}
+/* cards: a hairline of light on the top edge in dark mode */
+:root[data-theme="dark"] .card,:root[data-theme="dark"] #home .zwhy li,:root[data-theme="dark"] #home .zsteps li,:root[data-theme="dark"] .pfacts li{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--sh)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) #home .zwhy li,:root:not([data-theme="light"]) #home .zsteps li{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--sh)}}
+/* phones and tablets: frosted top bar */
+@media (max-width:1023px){.top{background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}}
+/* upload box: a calm pulse around the icon while you hover or drag a file over it */
+.drop .ic{position:relative}
+.drop:hover .ic::after,.drop.o .ic::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid color-mix(in srgb,var(--ac) 45%,transparent);animation:dropRing 1.4s var(--ease) infinite}
+@keyframes dropRing{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.25)}}
+.drop.o{border-style:solid}
+/* logo: press to reload */
+.brand-logo:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:8px}
+.brand-logo.tg-rl{opacity:.55;transition:opacity .2s}
+.brand-logo.tg-rl .lg-tag{animation:tagSpin .5s ease-in-out infinite!important;opacity:1}
+@keyframes tagSpin{0%{transform:rotate(0)}50%{transform:rotate(-24deg)}100%{transform:rotate(0)}}
+/* version pill: a light sweep on hover */
+.tg-ver{position:relative;overflow:hidden}
+.tg-ver::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%)}
+.brand:hover .tg-ver::after{transform:translateX(120%);transition:transform .8s var(--ease)}
+/* slim scrollbars */
+*{scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mut) 35%,transparent);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ac) 55%,transparent);background-clip:padding-box}
+::-webkit-scrollbar-track{background:transparent}
+/* toasts: frosted, a little more presence */
+.ztoast{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:color-mix(in srgb,var(--tx) 92%,transparent);padding:11px 20px}
+/* inputs: a gentle glow when focused */
+input[type=text]:focus-visible,input[type=password]:focus-visible,input[type=email]:focus-visible,select:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent)}
+/* FAQ: the answer slides in */
+details summary{border-radius:inherit}
+details[open] summary{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){#home .ztitle .zgrad,.drop:hover .ic::after,.drop.o .ic::after,.brand-logo.tg-rl .lg-tag{animation:none!important}.tg-ver::after{display:none}}
