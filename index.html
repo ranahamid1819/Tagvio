@@ -1946,6 +1946,8 @@ details[open] summary{color:var(--ac)}
     <input class="mi mtgin" id="vNk" type="text" placeholder="Keywords to remove, comma separated" autocomplete="off" hidden>
     <label class="mtg"><span>Additional keywords</span><input type="checkbox" id="oAk"><i></i></label>
     <input class="mi mtgin" id="vAk" type="text" placeholder="Keywords added to every file, comma separated" autocomplete="off" hidden>
+    <label class="mtg"><span>White background words</span><input type="checkbox" id="oWb"><i></i></label>
+    <label class="mtg"><span>Transparent background words</span><input type="checkbox" id="oTb"><i></i></label>
   </div>
   </div>
 </aside>
@@ -2121,7 +2123,7 @@ details[open] summary{color:var(--ac)}
   <details><summary>Which files can I upload?</summary><p>JPG, PNG, SVG, MP4, MOV, EPS and AI, many at once. For EPS and AI, save the file with a preview in Illustrator. SVG files are read directly. Each marketplace accepts its own formats (for example Adobe Stock takes AI, EPS and SVG vectors, while Shutterstock takes EPS vectors), and Tagvio tells you when a file type is not accepted by the platform you selected.</p></details>
   <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your keys are saved only in your browser.</p></details>
   <details><summary>Why add more than one key?</summary><p>More keys mean faster work and fewer stops from free limits. You can save up to 5, and Tagvio switches between them by itself.</p></details>
-  <details><summary>What do the names look like?</summary><p>4 to 8 simple words joined by hyphens, like <b>rough-grey-concrete-grain-texture-background</b>.</p></details>
+  <details><summary>What do the names look like?</summary><p>6 to 8 simple words joined by hyphens, like <b>rough-grey-concrete-grain-texture-background</b>.</p></details>
   <details><summary>I do not like a name. What can I do?</summary><p>Press New name to get a different one, or type your own.</p></details>
   <details><summary>Is Tagvio part of Adobe Stock, Shutterstock or Freepik?</summary><p>No. Tagvio is an independent free tool made for contributors. Read our <a href="#privacy">Privacy</a> and <a href="#terms">Terms</a> pages for the details.</p></details>
   <details><summary>Does it change my original files?</summary><p>No. You download new copies with the new names. Your original files stay as they are.</p></details>
@@ -2252,7 +2254,7 @@ STRUCTURES (guide, not template: reorder or trim freely)
 HARD FORMAT RULES
 - English only, all lowercase letters a to z.
 - Words separated by a single hyphen. No spaces, no double hyphen, no hyphen at the start or end.
-- Exactly 4 to 8 words. The name must contain 3 to 7 hyphens. Every small word (a, of, on, with, across, through) counts as a word. No joined words like sun-lit; each word stands alone.
+- Exactly 6 to 8 words. The name must contain 5 to 7 hyphens. Never give fewer than 6 words: if the draft is short, add the most specific visible details (material, light, setting, color, use) until it has at least 6. Every small word (a, of, on, with, across, through) counts as a word. No joined words like sun-lit; each word stands alone.
 - The name must not start or end with a small word (a, an, the, of, on, with, in, over, across, through, and).
 - If a draft has more than 8 words, remove the least important words (usually color, mood, or small words) until it has 8 or fewer.
 - No digits and no number words (one, two, three).
@@ -2295,7 +2297,7 @@ QUALITY BOOST (applies on top of every rule above)
 - Two names for similar assets must differ in meaning too, not only in word order.
 
 FINAL CHECKLIST (silent, before every answer)
-- 4 to 8 words? 3 to 7 hyphens?
+- 6 to 8 words? 5 to 7 hyphens?
 - Only a to z and single hyphens? No digits, no repeated word, no forbidden word?
 - Does not start or end with a small word?
 - Truthfully matches what is visible, and matches BACKGROUND?
@@ -2484,7 +2486,7 @@ function repair(n){
 }
 function checkName(n,bg,o,seen){
   var H=function(m){return{hard:true,msg:m}};
-  if(!/^[a-z]+(-[a-z]+){3,7}$/.test(n))return H('needs 4–8 words using only a–z and single hyphens');
+  if(!/^[a-z]+(-[a-z]+){5,7}$/.test(n))return H('needs 6–8 words using only a–z and single hyphens');
   if(n.length>MAXLEN)return H('longer than '+MAXLEN+' characters');
   var w=n.split('-');
   if(SMALL[w[0]]||SMALL[w[w.length-1]])return H('starts or ends with a small word');
@@ -3193,7 +3195,39 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     function on(k){return $('o'+k).checked}
     function v(k){return on(k)?$('v'+k).value.trim():''}
     function list(x){return x.split(/[,\n]/).map(function(y){return y.trim().toLowerCase()}).filter(Boolean)}
-    return {pre:v('Pre'),suf:v('Suf'),nt:list(v('Nt')),nk:list(v('Nk')),ak:list(v('Ak'))};
+    return {pre:v('Pre'),suf:v('Suf'),nt:list(v('Nt')),nk:list(v('Nk')),ak:list(v('Ak')),wb:on('Wb'),tb:on('Tb')};
+  }
+  // Background toggles: ON adds the words, OFF removes them (metadata only, whole batch)
+  var BGW_W=/(?:^|\s)(?:isolated\s+)?(?:on\s+|against\s+)?(?:a\s+)?(?:plain\s+|pure\s+|solid\s+)?white\s+(?:background|backdrop)\b|\bisolated\s+on\s+white\b/gi;
+  var BGW_T=/\b(?:isolated\s+)?(?:on\s+|with\s+|against\s+)?(?:a\s+)?transparent\s+(?:background|backdrop)\b|\bisolated\s+on\s+transparent\b|\bcut[\s-]?out\b/gi;
+  var KWBAD_W=/(?:white\s+(?:background|backdrop)|isolated\s+on\s+white)/i;
+  var KWBAD_T=/(?:^transparent$|transparent\s+(?:background|backdrop)|isolated\s+on\s+transparent|^png$|\bpng\b|cut[\s-]?out|alpha\s+channel)/i;
+  var KWBAD_GEN=/^(?:beautiful|amazing|stunning|perfect|best|nice|cool|aesthetic|premium|high[\s-]?quality|stock|stock photo|photo|image|picture|photography|hd|4k|uhd|trending|popular)$/i;
+  function bgTitle(t,O){
+    if(!O.wb)t=t.replace(BGW_W,' ');
+    if(!O.tb)t=t.replace(BGW_T,' ');
+    return t.replace(/\s+/g,' ').replace(/(\s+(on|with|against|isolated|and|or|a|the))+$/i,'').trim();
+  }
+  function bgKw(arr,n){
+    var O=getOpt();
+    arr=arr.filter(function(k){return !KWBAD_GEN.test(k)&&(O.wb||!KWBAD_W.test(k))&&(O.tb||!KWBAD_T.test(k))});
+    var add=[];
+    if(O.wb)add.push('white background','isolated on white');
+    if(O.tb)add.push('transparent background','transparent','isolated on transparent');
+    add=add.filter(function(k){return arr.indexOf(k)<0});
+    if(add.length){
+      var keep=Math.max(0,n-add.length);
+      arr=arr.slice(0,keep);
+      var at=Math.min(10,arr.length);
+      arr=arr.slice(0,at).concat(add,arr.slice(at));
+    }
+    return arr.slice(0,n);
+  }
+  function bgPolicy(){
+    var O=getOpt(),a=[];
+    a.push(O.wb?'White background words are ON: you may use "white background" and "isolated on white" (they are also added to the keywords by the app).':'White background words are OFF: never write "white background", "white backdrop" or "isolated on white" in the title, description or keywords, even if the file has a white background.');
+    a.push(O.tb?'Transparent background words are ON: you may use "transparent background" and "isolated on transparent" (they are also added to the keywords by the app).':'Transparent background words are OFF: never write "transparent", "transparent background", "png" or "cut out" in the title, description or keywords, even if the file is transparent.');
+    return '\nBACKGROUND WORD POLICY (user setting, it overrides every background note above; everything else must still describe the real file): '+a.join(' ');
   }
   function esc(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
   function stripW(t,list){
@@ -3205,7 +3239,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   function adobeText(t){return String(t||'').replace(/['’`]/g,'').replace(/[^A-Za-z0-9\s\-]/g,' ').replace(/\s+-+\s+|\s+-+|-+\s+/g,' ').replace(/\s+/g,' ').trim()}
   function adobeTitle(t){return adobeText(String(t||'').replace(ADOBE_NOWORD,' ')).replace(/^((of|a|an|the|with|in|on|at|and|or|for|to|by|from)\s+)+/i,'').replace(/(\s+(of|a|an|the|with|in|on|at|and|or|for|to|by|from))+$/i,'').trim()}
   function mainTxt(t,pk,hard){
-    var O=getOpt();if(pk==='adobe')t=adobeTitle(t);t=stripW(t,O.nt);
+    var O=getOpt();t=bgTitle(String(t||''),O);if(pk==='adobe')t=adobeTitle(t);t=stripW(t,O.nt);
     var room=TL(pk)-(O.pre?O.pre.length+1:0)-(O.suf?O.suf.length+1:0);
     t=cutWords(t,Math.max(10,room));
     var _r=cutWords(((O.pre?O.pre+' ':'')+t+(O.suf?' '+O.suf:'')).trim(),hard);if(pk==='adobe')_r=adobeText(_r);
@@ -3509,14 +3543,15 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     else f.push('keywords: between '+p.kw[0]+' and '+n+' items (aim for '+n+' when they are all accurate; never add a keyword only to fill the count). Lowercase English. Single words or meaningful two-word compounds. Order them by descending relevance: the first 10 must be the strongest and most accurate subjects, objects and concepts'+(pk==='adobe'?' because Adobe Stock gives the first 10 keywords the most search weight':'')+'. Then add accurate actions, visual characteristics, colors, styles, moods and relevant broader concepts. No duplicates, no irrelevant, trending, misleading or exaggerated terms, no brand names, trademarks, copyrighted names or people names. Never invent objects, colors, locations, actions or concepts.');
     if(p.cats){
       json+=',"categories":[...]}';
-      f.push('categories: '+(p.catMax>1?'give 1 category; give a 2nd only if it is genuinely relevant and never force an unrelated one':'give exactly 1 category')+', chosen from this exact list: '+p.cats.join(' | ')+'. Copy the spelling exactly. Never invent a category.');
+      f.push('categories: '+(p.catMax>1?'give 1 category; give a 2nd only if it is genuinely relevant and never force an unrelated one':'give exactly 1 category')+', chosen from this exact list: '+p.cats.join(' | ')+'. Copy the spelling exactly. Never invent a category. Choose by the MAIN visible subject of this exact file, not by secondary details, then check the choice against the full list once more before answering.'+(pk==='adobe'?' Adobe Stock guide: textures, patterns, backgrounds, overlays, icons, vectors and design elements go to Graphic Resources; animals to Animals; food to Food; drinks to Drinks; plants, flowers and leaves to Plants and Flowers; scenery to Landscapes; city and buildings to Buildings and Architecture; people to People; work and office scenes to Business; tech devices to Technology; cars, planes and boats to Transport; nature and ecology to The Environment; emotions to States of Mind.':'')+(pk==='shutter'?' Shutterstock guide: textures, backgrounds, overlays and shadows go to Backgrounds/Textures; patterns, shapes and color art go to Abstract; icons, signs and symbols go to Signs/Symbols; drawings and artwork go to Arts; animals to Animals/Wildlife; plants, landscapes and scenery to Nature; food and drinks to Food and drink; buildings to Buildings/Landmarks; household objects to Objects; rooms to Interiors; use Miscellaneous only if nothing else fits.':''));
     }else json+='}';
     if(withName){
       json='{"filename":"...",'+json.slice(1);
-      f.push('filename: a search-friendly file name WITHOUT extension. 4 to 8 lowercase English words (letters a to z only) joined by single hyphens, the main buyer search term in the first 2 to 3 words. No digits, no repeated word, no brand, place or people names, no filler words (beautiful, amazing, stunning, best, premium, perfect, nice, aesthetic), no format words (png, jpg, eps, svg, mov, mp4, vector, hd), no sequence words (copy, new, version, final, set, pack). Never start or end with a, an, the, of, on, with, in, over, across, through or and. Use the word transparent only if BACKGROUND says transparent. It must be clearly different from every name already used.');
+      f.push('filename: a search-friendly file name WITHOUT extension. 6 to 8 lowercase English words (letters a to z only) joined by single hyphens, the main buyer search term in the first 2 to 3 words. No digits, no repeated word, no brand, place or people names, no filler words (beautiful, amazing, stunning, best, premium, perfect, nice, aesthetic), no format words (png, jpg, eps, svg, mov, mp4, vector, hd), no sequence words (copy, new, version, final, set, pack). Never start or end with a, an, the, of, on, with, in, over, across, through or and. Use the word transparent only if BACKGROUND says transparent. It must be clearly different from every name already used.');
     }
     f.push(p.free?'This is general-purpose metadata for any website or marketplace: make it the best possible description of the asset.':'Write for '+p.name+' only and follow its own rules. Do not copy wording from other marketplaces.');
-    f.push('Sales boost (stay 100% accurate, never add anything that is not visible): buyers search with short, common phrases, so the keywords must cover (1) the literal subject in its most common singular form, (2) its broader category, (3) 3 to 6 commercial concepts or uses the asset genuinely supports (for example background, copy space, banner, advertising, presentation, wallpaper, healthy lifestyle, technology, business, celebration, nature, education), and (4) true composition words (top view, flat lay, close-up, macro, wide angle, isolated, copy space, horizontal or vertical, nobody or no people when there are no people, the number of people when people are visible). Use American English spelling. In the first 10 keywords never place two keywords that mean the same thing; each one must open a different search.');
+    f.push('Sales boost (stay 100% accurate, never add anything that is not visible): buyers search with short, common phrases, so the keywords must cover (1) the literal subject in its most common singular form, (2) its broader category, (3) up to 4 concepts or uses the asset clearly supports (only ones directly and obviously supported by what is visible, for example background, copy space, wallpaper; skip any concept you would have to guess), and (4) true composition words (top view, flat lay, close-up, macro, wide angle, isolated, copy space, horizontal or vertical, nobody or no people when there are no people, the number of people when people are visible). Use American English spelling. In the first 10 keywords never place two keywords that mean the same thing; each one must open a different search.');
+    f.push('ACCURACY (highest priority, this beats every count and sales rule): look at the image first and write only what you can actually see. Every title word and every keyword must be visible in the image or be a direct, certain synonym of something visible. Never guess a species, brand, place, material, emotion, season or number. If unsure, use a general word you are sure of. It is better to return fewer keywords than a wrong or unrelated keyword. Do not add trending, abstract or generic keywords that do not describe this exact file. Keep every keyword consistent with the title or description.');
     f.push('Quality check before answering: the '+(p.fields.indexOf('title')>-1?'title':'description')+' must be unique to this exact file, factual, specific and free of filler such as beautiful, amazing, stunning, perfect or high quality; it must not be a keyword list; the strongest buyer search phrase belongs near the start; every important word of it must also appear in the keywords; and nothing may describe something that is not visible.');
     f.push('For a video describe the main subject, its movement and the setting, using frames in time order; do not use the words video, footage or clip. For a vector or illustration name the real style and subject. For an icon or pattern name what it shows and its style.');
     f.push('Before answering, silently check the word count, character count, keyword count, duplicates, keyword order, spelling and grammar, and correct any problem.');
@@ -3550,7 +3585,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var arr=Array.isArray(o.keywords)?o.keywords:String(o.keywords||'').split(','),seen={};
     d.keywords=arr.map(function(k){return str(k).toLowerCase().replace(/^[#\-\s]+|[,.;]+$/g,'')}).filter(function(k){if(k.length<2||k.length>40||seen[k])return false;seen[k]=1;return true});
     if(pk==='adobe')d.keywords=d.keywords.filter(function(k){return !/^(vectors?|illustrations?|videos?|footage|4k|uhd|hd)$/.test(k)});
-    d.keywords=applyKw(d.keywords,n);
+    d.keywords=bgKw(applyKw(d.keywords,n+6),n);
     if(d.keywords.length<p.kw[0])hard.push({k:'kw',m:'Only '+d.keywords.length+' keywords came back. At least '+p.kw[0]+' are needed'+(p.free?'.':'; give exactly '+n+'.')});
     else if(!p.free&&d.keywords.length<n)soft.push('Only '+d.keywords.length+' keywords came back; give exactly '+n+'.');
     if(p.cats){
@@ -3582,7 +3617,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     return{hard:hard.slice(0,2),soft:soft.slice(0,2)};
   }
   function callG(it,sys,text,fr,temp){
-    return C.callAI({sys:sys,text:text,frames:fr,json:true,temperature:temp||.5,signal:ctrlM.signal,isStopped:function(){return stopM},onNote:function(n){it.note=n;head(it)}});
+    return C.callAI({sys:sys,text:text,frames:fr,json:true,temperature:temp||.3,signal:ctrlM.signal,isStopped:function(){return stopM},onNote:function(n){it.note=n;head(it)}});
   }
   /* ---- automatic file names ---- */
   function autoRn(){var c=$('oRn');return !c||c.checked}
@@ -3639,6 +3674,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var t='Asset: '+(it.video?'video, 3 frames in time order':(it.vector?'vector illustration from an '+it.vec.kind+' file, seen through the preview ('+it.vec.source+'). Describe the artwork itself'+(pk==='adobe'?'. Do not use the words vector, illustration or video in the title or the keywords (Adobe Stock sets the content type from the file)':'; vector and illustration are fitting keywords when they match'):'single image'))+'.';
       if(it.vector&&it.vec.info)t+='\nFacts read from the file (use only if they match the artwork): '+it.vec.info+'.';
       if(it.bg)t+='\nBACKGROUND (measured from the real pixels, always correct): '+it.bg+'.'+bgHint(it.bg);
+      t+=bgPolicy();
       if(wantName&&!it.newName)t+='\nFile names already used (every name is used only once, forever; never repeat or closely copy them):\n'+(prevMeta(it).slice(-40).join('\n')||'(none)');
       if(others.length){
         t+='\n'+fld+' already used for other files in this batch (yours must use clearly different wording, never repeat or closely copy them):\n'+others.slice(-25).map(function(x){var o=x.data[pk];return '- '+(o.title||o.description)}).join('\n');
