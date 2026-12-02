@@ -146,7 +146,9 @@ function markOnline(uids) {
 /* ---------- users ---------- */
 async function loadUsers(quiet) {
   var m = $('adUMsg'); if (!quiet) $('adURows').classList.add('dim');
-  var r = await T.sb.rpc('admin_users', { p_search: st.search, p_sort: st.sort, p_desc: st.desc, p_limit: st.size, p_offset: st.page * st.size });
+  var r;
+  try { r = await T.sb.rpc('admin_users', { p_search: st.search, p_sort: st.sort, p_desc: st.desc, p_limit: st.size, p_offset: st.page * st.size }); }
+  catch (ex) { r = { error: ex }; }
   $('adURows').classList.remove('dim');
   if (r.error) { m.hidden = false; m.textContent = T.errMsg(r.error); return; }
   m.hidden = true; st.rows = r.data || []; st.total = st.rows.length ? +st.rows[0].total : 0;
@@ -209,9 +211,15 @@ async function userAction(e) {
 async function csv() {
   var b = $('adCsv'), t = b.innerHTML; b.disabled = true; b.textContent = 'Preparing…';
   try {
-    var r = await T.sb.rpc('admin_users', { p_search: st.search, p_sort: st.sort, p_desc: st.desc, p_limit: 5000, p_offset: 0 });
-    if (r.error) throw r.error;
-    try { await countries((r.data || []).map(function (u) { return u.id; })); } catch (x) {}
+    var all = [], off = 0, PG = 1000;
+    for (;;) {   // the server returns at most 1000 rows per request, so read page by page
+      var pr = await T.sb.rpc('admin_users', { p_search: st.search, p_sort: st.sort, p_desc: st.desc, p_limit: PG, p_offset: off });
+      if (pr.error) throw pr.error;
+      var part = pr.data || []; all = all.concat(part); off += PG;
+      if (part.length < PG || all.length >= 50000) break;
+    }
+    var r = { data: all };
+    try { await countries(all.map(function (u) { return u.id; })); } catch (x) {}
     var q = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var iso = function (d) { return d ? new Date(d).toISOString().replace('T', ' ').slice(0, 16) : ''; };
     var rows = [['Name', 'Email', 'Provider', 'Plan', 'Joined', 'Country', 'Last login', 'Last visit', 'Status']].concat((r.data || []).map(function (u) {

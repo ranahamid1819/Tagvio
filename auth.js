@@ -75,7 +75,7 @@ var ICON = {
 /* ---------- friendly error messages ---------- */
 function errMsg(e) {
   var m = String((e && (e.message || e.error_description)) || e || ''), c = (e && (e.code || e.error_code)) || '', s = e && e.status;
-  if (!navigator.onLine || (e && e.name === 'TypeError') || /failed to fetch|networkerror|load failed|network request/i.test(m)) return 'No internet connection. Check your connection and try again.';
+  if (!navigator.onLine || /failed to fetch|networkerror|load failed|network request/i.test(m)) return 'No internet connection. Check your connection and try again.';
   if (c === 'invalid_credentials' || /invalid login credentials/i.test(m)) return 'Wrong email or password. Check them and try again.';
   if (c === 'email_not_confirmed' || /email not confirmed/i.test(m)) return 'Your email is not confirmed yet. Open the link we emailed you, or press "Resend email" below.';
   if (c === 'user_already_exists' || c === 'email_exists' || /already registered|already exists/i.test(m)) return 'An account with this email already exists. Log in instead.';
@@ -84,7 +84,7 @@ function errMsg(e) {
   if (c === 'user_banned' || /banned/i.test(m)) return 'This account has been blocked. Contact us if you think this is a mistake.';
   if (c === 'captcha_failed' || /captcha/i.test(m)) return 'The security check failed. Please try again.';
   if (c === 'reauthentication_needed') return 'For your safety, log out, log in again, then change your password.';
-  if (c === 'otp_expired' || /expired/i.test(m)) return 'This link has expired or was already used. Ask for a new one.';
+  if (c === 'otp_expired' || (/expired/i.test(m) && !/jwt/i.test(m))) return 'This link has expired or was already used. Ask for a new one.';
   if (c === 'provider_disabled' || /provider is not enabled/i.test(m)) return 'Google login is not turned on yet. (Site owner: enable Google in Supabase > Authentication > Providers.)';
   if (c === 'email_address_invalid' || /invalid.*email|email.*invalid/i.test(m)) return 'Please enter a valid email address.';
   if (c === 'signup_disabled') return 'New signups are turned off right now.';
@@ -97,7 +97,7 @@ function accounts() { try { var a = JSON.parse(ls(ACC_KEY) || '[]'); return Arra
 function setAccounts(a) { ls(ACC_KEY, JSON.stringify(a.slice(0, 5))); }
 function saveAccount(s) {
   if (!s || !s.user) return; var u = s.user, a = accounts().filter(function (x) { return x.id !== u.id; });
-  a.unshift({ id: u.id, email: u.email, name: nameOf(profile && profile.id === u.id ? profile : null, u), avatar: (profile && profile.id === u.id ? profile.avatar_url : (u.user_metadata && (u.user_metadata.avatar_url || u.user_metadata.picture))) || '', provider: provOf(u, profile && profile.id === u.id ? profile : null), rt: s.refresh_token, at: Date.now() });
+  a.unshift({ id: u.id, email: u.email, name: nameOf(profile && profile.id === u.id ? profile : null, u), avatar: (profile && profile.id === u.id ? profile.avatar_url : (u.user_metadata && (u.user_metadata.avatar_url || u.user_metadata.picture))) || '', provider: provOf(u, profile && profile.id === u.id ? profile : null), rt: admin ? '' : s.refresh_token, at: Date.now() });   // admin accounts: no saved token, so an admin must log in again to switch back
   setAccounts(a);
 }
 function forgetAccount(id) { setAccounts(accounts().filter(function (x) { return x.id !== id; })); }
@@ -289,7 +289,7 @@ async function submit() {
   if ((mode === 'in' || mode === 'add') && !pass) { msg('Please enter your password.'); f.Pass.focus(); return; }
   if ((mode === 'up' || mode === 'reset' || mode === 'pw') && pass.length < 8) { msg('The password must have at least 8 characters.'); f.Pass.focus(); return; }
   if ((mode === 'reset' || mode === 'pw') && pass !== f.Pass2.value) { msg('The two passwords are not the same.'); f.Pass2.focus(); return; }
-  if (!navigator.onLine) { msg(errMsg({ name: 'TypeError' })); return; }
+  if (!navigator.onLine) { msg(errMsg({ message: 'Failed to fetch' })); return; }
   setBusy(true);
   try {
     var tok, r;
@@ -344,7 +344,7 @@ function renderAcct() {
     menuOpen = false; return;
   }
   var p = profile || {}, nm = nameOf(p, user), pv = provOf(user, p);
-  var others = accounts().filter(function (a) { return a.id !== user.id; });
+  var others = accounts().filter(function (a) { return a.id !== user.id && a.rt; });
   acctBox.innerHTML =
     '<button type="button" class="tg-acbtn" id="tgAcBtn" aria-haspopup="true" aria-expanded="false" aria-controls="tgMenu" title="' + esc(user.email) + '">' + avatar(p.avatar_url, nm, 'sm') + '<span class="tg-acl">Account</span>' + ICON.down + '</button>' +
     '<div class="tg-menu" id="tgMenu" hidden>' +
@@ -537,7 +537,7 @@ async function onAuth(ev, s) {
   joinPresence();
   if (!ready) { ready = true; track(); }
   window.dispatchEvent(new CustomEvent('tg:auth', { detail: { user: user, admin: admin } }));
-  if (admin && location.hash === '#admin') loadAdmin();
+  if (admin && location.hash === '#admin' && !window.TGAdmin) loadAdmin();   // once admin.js is loaded it reacts to tg:auth by itself
 }
 
 /* ---------- saved data in the account: API keys + Finder scans (any device) ---------- */
@@ -639,7 +639,9 @@ setInterval(function () { if (document.visibilityState === 'visible') touch(); }
 var PAGES = ['home', 'tools', 'pricing', 'faq', 'contact', 'privacy', 'terms', 'admin'];
 function track() {
   if (!sb || navigator.webdriver || ls(ADM_KEY) === '1') return;
-  var h = (location.hash || '').slice(1), page = '/' + (PAGES.indexOf(h) > -1 ? h : 'home');
+  var h = (location.hash || '').slice(1);
+  if (h && PAGES.indexOf(h) < 0) return;   // an in-page anchor, not a page: do not count it
+  var page = '/' + (h || 'home');
   if (page === '/admin') return;
   try {
     var last = JSON.parse(sessionStorage.getItem('tg-lv') || 'null');
@@ -678,7 +680,7 @@ function joinPresence() {
 var adminLoading = null;
 function loadAdmin() {
   if (window.TGAdmin) { window.TGAdmin.show(); return; }
-  if (!adminLoading) adminLoading = loadScript('admin.js?v=20261201-2').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
+  if (!adminLoading) adminLoading = loadScript('admin.js?v=20261202-1').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
 }
 
 /* ---------- tools are for logged-in users ---------- */

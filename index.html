@@ -135,9 +135,9 @@ input:focus-visible,select:focus-visible{outline-offset:0;border-color:var(--ac)
 .it[data-s="ready"] .bd,.it[data-s="success"] .bd{background:var(--ok-s);color:var(--ok);border-color:transparent}
 .it[data-s="processing"] .bd{background:var(--wa-s);color:var(--wa);border-color:transparent}
 .it[data-s="failed"] .bd{background:var(--er-s);color:var(--er);border-color:transparent}
-.dock{position:sticky;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 95%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--bd);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
-.dock .wrap{display:flex;flex-direction:column;gap:10px}
-.sts{display:flex;flex-wrap:wrap;gap:6px 8px}
+
+
+
 .sp{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--mut);padding:2px 10px;border:1px solid var(--bd);border-radius:999px;background:var(--surface)}
 .sp b{color:var(--tx);font-variant-numeric:tabular-nums}
 .sp:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
@@ -211,7 +211,7 @@ a.btn{color:var(--tx);text-decoration:none}
 .btn.p:hover:not(:disabled){filter:brightness(1.07)}
 .brand h1{font-family:var(--fd);font-weight:800}
 @media (min-width:561px){.side{flex-direction:row;align-items:center;width:100%;justify-content:space-between;border-top:1px solid var(--bd);padding-top:12px}}
-html:not(.rz-in) .in-only{display:none!important}
+
 .nav{flex:1 1 auto}
 .nav a.act{box-shadow:inset 3px 0 0 var(--ac)}
 .who{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:2px}
@@ -221,8 +221,8 @@ html:not(.rz-in) .in-only{display:none!important}
 .zhero{position:relative;isolation:isolate}
 .zhero:before{content:"";position:absolute;z-index:-1;width:460px;height:460px;max-width:90vw;border-radius:50%;top:-110px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,color-mix(in srgb,var(--ac) 26%,transparent),transparent 70%)}
 .lk{width:58px;height:58px;border-radius:17px;margin:0 auto 16px;background:var(--ac-s);color:var(--ac);display:grid;place-items:center}
-.tbar{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-top:14px;margin-bottom:18px}
-.tbar .tcard{flex:1 1 260px;margin:0}
+
+
 .apib{height:auto;min-height:58px;padding:0 18px;gap:10px}
 .apib .pill{font-size:.72rem}
 .apib.p .pill{background:rgba(255,255,255,.2);color:#fff;border-color:transparent}
@@ -237,10 +237,10 @@ body:has(dialog[open]){overflow:hidden}
 .sec>h2,.sh h2{font-family:var(--fd);font-size:1.7rem;letter-spacing:-.01em;margin:0 0 6px}
 .sec>.sub,.sh .sub{margin:0 0 18px;color:var(--mut);font-size:.92rem}
 .sh{padding-top:34px;padding-bottom:0}
-.tcard{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid var(--ac);background:var(--ac-s);border-radius:12px}
+
 .msg[hidden]{display:none}
-.tcard b{display:block;font-size:.95rem}
-.tcard span{font-size:.82rem;color:var(--mut)}
+
+
 details{background:var(--surface);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;box-shadow:var(--sh)}
 summary{cursor:pointer;padding:14px 16px;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
@@ -271,7 +271,7 @@ body{font-family:var(--fb);background:var(--bg);background-image:none}
 .drop:hover,.drop.o{border-color:var(--ac);background:var(--ac-s)}
 .drop .ic{border-radius:10px}
 details{border-radius:10px;box-shadow:none}
-.tcard{border:1px solid var(--bd);background:var(--surface);border-radius:10px}
+
 .sec>h2,.sh h2{font-family:var(--fd);font-weight:800;letter-spacing:-.02em}
 .sec>h2,.sh h2{font-size:1.9rem}
 .lk{background:var(--hl);color:#0e1a2b;border-radius:12px}
@@ -345,7 +345,7 @@ a.btn.p{color:#fff}
 .zsteps li{border-radius:14px;box-shadow:var(--sh);transition:transform .3s var(--ease),border-color .25s,box-shadow .3s}
 .zsteps li:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 50%,var(--bd));box-shadow:0 16px 30px -20px rgba(20,22,31,.35)}
 .card{border-radius:14px;box-shadow:var(--sh);transition:border-color .25s}
-.tcard{border-radius:12px}
+
 .it{border-radius:14px;transition:border-color .25s,box-shadow .3s;animation:zpop .45s var(--ease) both}
 .it:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd));box-shadow:0 12px 26px -20px rgba(20,22,31,.4)}
 .th{border-radius:10px}
@@ -361,7 +361,7 @@ a.btn.p{color:#fff}
 @keyframes zpulse2{50%{opacity:.55}}
 .it[data-s="success"]{animation:zpop .45s var(--ease) both,zok .9s ease-out .1s}
 @keyframes zok{0%{box-shadow:0 0 0 0 rgba(15,127,90,.35)}100%{box-shadow:0 0 0 12px rgba(15,127,90,0)}}
-.dock{background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+
 .price{border-radius:16px;box-shadow:var(--sh);border-top:3px solid var(--btn)}
 .pl li:before{background:var(--btn);color:#fff}
 details{border-radius:12px;box-shadow:var(--sh);transition:border-color .25s}
@@ -386,7 +386,7 @@ details[open] p{animation:zup .35s var(--ease)}
 .ztoast.on{opacity:1;transform:translate(-50%,0)}
 @keyframes zup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 html.spa .pg.on>*:not(.dock),html.spa .pg.on .zhero>*,html.spa .pg.on .zsteps li{animation:zup .6s var(--ease) both}
-html.spa #tools.on>.dock{animation:zfade .5s ease-out both}
+
 html.spa .pg.on .zhero{animation:none}
 html.spa .pg.on>*:nth-child(1){animation-delay:0.00s}
 html.spa .pg.on>*:nth-child(2){animation-delay:0.04s}
@@ -432,10 +432,9 @@ html.spa .pg.on .zsteps li:nth-child(4){animation-delay:0.51s}
 @keyframes lgWiggle{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-9deg) scale(1.08)}45%{transform:rotate(7deg) scale(1.08)}70%{transform:rotate(-4deg) scale(1.04)}}
 .brand-logo:hover .lg-w{transform:translateX(2px);transition:transform .3s ease}
 .rzlogo .lg-w{transition:transform .3s ease}
-.tcard .tmark{flex:none;width:36px;height:36px;display:block;background:none;border-radius:10px;
-  animation:tmPop .7s cubic-bezier(.2,.9,.3,1.4) both}
-.tcard .tmark .rzicon{display:block;width:100%;height:100%;border-radius:10px;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
-.tcard:hover .tmark .rzicon,.tcard .tmark:hover .rzicon{animation:lgWiggle .7s ease-in-out}
+
+
+
 @keyframes tmPop{from{opacity:0;transform:scale(.6) rotate(-12deg)}to{opacity:1;transform:none}}
 
 
@@ -749,11 +748,11 @@ html.spa .pg.on{min-height:100vh}}
 #home::after{content:"";display:block;height:72px}
 .ft{padding:36px 16px 40px;font-size:.88rem}
 #tools .sh{padding-top:48px}
-.tbar{margin:6px 0 26px;gap:16px}
-.tbar .tcard{padding:18px 20px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--bd);box-shadow:var(--lift)}
-.tcard .tmark{width:46px;height:46px}
-.tcard b{font-size:1.08rem}
-.tcard span{font-size:.92rem}
+
+
+
+
+
 .apib{min-height:84px;padding:0 26px;font-size:1.05rem;border-radius:var(--r-lg)}
 .apib:not(.p){border:1px solid var(--bd);box-shadow:var(--lift)}
 .apib .pill{font-size:.78rem;padding:4px 11px}
@@ -827,16 +826,16 @@ h2 small{font-size:.95rem}
 @media (max-width:560px){.mt-it{grid-template-columns:1fr;grid-template-areas:"th" "info" "side" "body" "bar"}
 .mt-it .th{aspect-ratio:4/3;max-height:300px}
 .it .th{width:84px;height:84px}}
-@media (min-width:1024px){.dock{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 0 22px;pointer-events:none}
-.dock .wrap{pointer-events:auto;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;padding:14px 14px 14px 22px;border-radius:20px;border:1px solid var(--bd);background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:var(--lift2);max-width:calc(var(--maxw) - 96px)}
-.sts{flex-wrap:nowrap}
+@media (min-width:1024px){
+
+
 .abar{flex:0 1 auto}
 .abar{flex-wrap:nowrap;min-width:0}
 .abar .gen{flex:0 0 auto;min-width:200px}
 .abar .btn{height:48px;padding:0 18px}
-.dock .wrap{flex-wrap:wrap}
-.dock .sts{gap:4px 14px}
-.dock .sp{border:0;background:transparent;padding:0;font-size:.88rem}}
+
+
+}
 .sp{font-size:.86rem;padding:4px 12px;background:var(--surface)}
 .zdlg{width:min(680px,calc(100vw - 32px))}
 .zdlg .card{padding:30px;border-radius:22px}
@@ -940,24 +939,24 @@ details p{color:var(--mut)}
 .fbadge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--bd));background:var(--ac-s);color:var(--ac);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .fbadge i{width:7px;height:7px;border-radius:50%;background:#f5b800;box-shadow:0 0 0 4px rgba(245,184,0,.18)}
 .ftext h3{margin:14px 0 6px;font-size:2.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
-.frole{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.frole::before{content:"";width:26px;height:2px;border-radius:2px;background:#f5b800}
+
+
 .fbio{margin:0 0 24px;color:var(--mut);font-size:1.05rem;line-height:1.7;max-width:58ch}
 .fact{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .fact .btn{height:48px;padding:0 24px;gap:9px;border-radius:12px;text-decoration:none}
-.fmail{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 16px;border:1px solid var(--bd);border-radius:12px;background:var(--surface2);max-width:100%}
-.fmail a{color:var(--tx);font-weight:600;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fmail a:hover{color:var(--ac)}
-.fmail .ccopy{flex:none;height:36px;padding:0 12px;border:0;border-radius:9px;background:var(--surface);color:var(--tx);font:600 .85rem var(--fb);cursor:pointer;box-shadow:inset 0 0 0 1px var(--bd)}
-.fmail .ccopy:hover{color:var(--ac)}
+
+
+
+
+
 @media (max-width:760px){#contact .fcard{flex-direction:column;text-align:center;gap:24px;padding:30px 22px}
 .fphoto{width:160px;height:160px}
 .ftext h3{font-size:1.7rem}
 .frole,.fact{justify-content:center}
 .fbio{margin-left:auto;margin-right:auto}
 .fact .btn{width:100%;justify-content:center}}
-.fmail .ccopy{width:auto!important}
-@media (max-width:760px){.fmail{width:100%;justify-content:space-between}}
+
+
 .fz{padding:28px}
 .fz-head h2{margin:0 0 6px}
 .fz-sub{margin:0 0 20px;color:var(--mut)}
@@ -1005,8 +1004,8 @@ details p{color:var(--mut)}
 .fz-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--mut)}
 .fz-meta button{border:0;background:none;padding:0;color:var(--ac);font:600 .8rem var(--fb);cursor:pointer}
 .fz-meta button:hover{text-decoration:underline}
-.fz-k{display:flex;flex-wrap:wrap;gap:5px}
-.fz-k span{padding:3px 8px;border-radius:7px;background:var(--surface2);font-size:.74rem;color:var(--mut)}
+
+
 .fz-act{display:flex;gap:6px;margin-top:auto;padding-top:4px}
 .fz-act button,.fz-act a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:9px;border:1px solid var(--bd);background:var(--surface2);color:var(--tx);font:600 .78rem var(--fb);cursor:pointer;text-decoration:none}
 .fz-act button:hover,.fz-act a:hover{border-color:var(--ac);color:var(--ac)}
@@ -1029,17 +1028,17 @@ details p{color:var(--mut)}
 .fz-filters select{flex:1;max-width:65%}
 .fz-prof a{margin-left:0;width:100%}
 .fz-grid{grid-template-columns:1fr 1fr;gap:10px}
-.fz-k{display:none}}
+}
 @media (prefers-reduced-motion:reduce){.fz-sk div{animation:none}
 .fz-card:hover{transform:none}}
 .fz-tags{top:auto;bottom:10px;right:auto;left:10px}
 @media (max-width:640px){.fz-grid{grid-template-columns:1fr;gap:14px}
-.fz-k{display:flex}}
-.fz-soon{text-align:center;padding:56px 28px}
-.fz-soon .lk{width:60px;height:60px;border-radius:18px;margin:0 auto 16px;background:var(--ac-s);color:var(--ac);display:grid;place-items:center}
-.fz-soon h2{margin:0 0 12px}
-.fz-soon p{margin:16px auto 0;max-width:48ch;color:var(--mut);line-height:1.65}
-#paneStock.nokey>*:not(#fzSoon){display:none!important}
+}
+
+
+
+
+
 
 /* ---- Your limits ---- */
 .mlreset{border:0;background:none;color:var(--ac);font:600 .8rem var(--fb);cursor:pointer;padding:2px 4px}
@@ -1089,7 +1088,7 @@ html.spa .pg.on>*:nth-child(n+6){animation-delay:.25s}
 .mt-it[data-s="failed"]{border-color:color-mix(in srgb,var(--er) 45%,var(--bd));animation:itNo .45s ease both}
 @keyframes itNo{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
 /* counters in the dock bump when they change */
-.dock b{display:inline-block;transition:transform .25s var(--ease)}
+
 /* ===== v12: Your limits ===== */
 .mlh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .mlh .mlbl{margin:0;flex:1}
@@ -1101,7 +1100,7 @@ html.spa .pg.on>*:nth-child(n+6){animation-delay:.25s}
 .mlr{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:12px;padding:12px;border-radius:14px;transition:border-color .25s,background .25s}
 .mlr:hover{border-color:color-mix(in srgb,var(--ac) 30%,var(--bd))}
 .mli{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--ac-s);color:var(--ac);margin-top:1px}
-.mlc{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+
 .mll{flex-direction:row;align-items:baseline;justify-content:space-between;width:100%;gap:8px;font-size:.86rem}
 .mll small{font-size:.72rem;font-weight:600;color:var(--mut);padding:2px 7px;border-radius:999px;background:var(--surface);border:1px solid var(--bd);white-space:nowrap}
 .mlv{width:100%;display:flex;align-items:center;gap:6px}
@@ -1262,7 +1261,7 @@ a{text-underline-offset:3px}
 
 /* ===== v14: compact API button, frameless platform icons, run panel, contact, floating contact ===== */
 /* API Keys: small pill, same family as "Get API key" */
-.tbar{align-items:center}
+
 #apiBtn.apib,#apiBtn.apib.p{flex:0 0 auto;align-self:center;min-height:0;height:42px;padding:0 8px 0 14px;gap:8px;border-radius:999px;font-size:.9rem;font-weight:600;letter-spacing:0;color:var(--ac);background:var(--surface);border:1px solid color-mix(in srgb,var(--ac) 38%,var(--bd));box-shadow:none;transition:background .2s,border-color .2s,transform .2s}
 #apiBtn.apib,#apiBtn.apib.p{background-image:none!important;border-color:color-mix(in srgb,var(--ac) 38%,var(--bd))!important}
 #apiBtn.apib::after{display:none}
@@ -1274,7 +1273,7 @@ a{text-underline-offset:3px}
 :root[data-theme="dark"] #apiBtn.p .pill{color:#fbbf24}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #apiBtn.p .pill{color:#fbbf24}}
 #apiBtn:not(.p) .pill{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
-@media (max-width:640px){.tbar{flex-direction:column;align-items:stretch}.tbar .tcard{flex:0 0 auto}#apiBtn.apib,#apiBtn.apib.p{align-self:flex-start}}
+@media (max-width:640px){#apiBtn.apib,#apiBtn.apib.p{align-self:flex-start}}
 
 /* Platform choice: big icons without frames */
 .mpanel .mplats{gap:10px}
@@ -1323,15 +1322,15 @@ a{text-underline-offset:3px}
 
 /* Floating contact buttons */
 .fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));z-index:1;display:inline-flex;align-items:center;gap:0;height:54px;min-width:54px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);transition:transform .2s var(--ease),box-shadow .2s,gap .25s,padding .25s}
-.fab-mail{left:calc(20px + env(safe-area-inset-left));background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+
 .fab-wa{right:calc(20px + env(safe-area-inset-right));background:#25d366;color:#fff}
 .fabi{display:grid;place-items:center;width:22px;height:22px}
-.fabt{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s var(--ease)}
+
 .fab:hover,.fab:focus-visible{transform:translateY(-2px);gap:10px;box-shadow:0 16px 32px -10px rgba(0,0,0,.5)}
-.fab:hover .fabt,.fab:focus-visible .fabt{max-width:120px}
+
 .fab:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:3px}
-@media (min-width:1024px){.fab{z-index:45}.fab-mail{left:20px;bottom:88px}}
-@media (max-width:560px){.fab{height:50px;min-width:50px;padding:0 14px;bottom:calc(16px + env(safe-area-inset-bottom))}.fab-mail{left:calc(14px + env(safe-area-inset-left))}.fab-wa{right:calc(14px + env(safe-area-inset-right))}}
+@media (min-width:1024px){.fab{z-index:45}}
+@media (max-width:560px){.fab{height:50px;min-width:50px;padding:0 14px;bottom:calc(16px + env(safe-area-inset-bottom))}.fab-wa{right:calc(14px + env(safe-area-inset-right))}}
 @media (prefers-reduced-motion:reduce){.fab,.fabt{transition:none}}
 @media print{.fab{display:none}}
 
@@ -1646,7 +1645,7 @@ details p{font-size:.9rem;padding:0 18px 16px}
 }
 
 /* ===== v20: platform icons: optional own icon files ===== */
-#tools .mpanel .mp .bdg .pimg{width:19px;height:19px;border-radius:5px;object-fit:cover;display:block;image-rendering:auto;box-shadow:0 0 0 1px rgba(128,128,128,.35),0 1px 2px rgba(0,0,0,.25)}
+
 /* ===== v21: gentle colour polish (same indigo-violet identity, a little richer and cleaner) ===== */
 :root{--bg:#f4f5fd;--surface2:#eef0fb;--bd:#dfe2f4;--mut:#576080;--ac:#5547f2;--ac-h:#4538dc;--ac-s:#ecebff;--ac2:#a05cf5;--btn:#5547f2;--btn-h:#4538dc;
   --brand:linear-gradient(135deg,#5a6cff 0%,#8a5cf6 52%,#c45cf2 100%);
@@ -1676,8 +1675,8 @@ details p{font-size:.9rem;padding:0 18px 16px}
 .fz-nums small,.fz-up small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .fz-nums b{display:block;font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx)}
 .fz-nums div:first-child b{color:var(--ac)}
-.fz-up b{font-size:.92rem;font-weight:700;color:var(--tx)}
-.fz-up span{font-size:.78rem;color:var(--mut);margin-left:6px}
+
+
 .fz-meta .fz-id{font-family:var(--fm);font-size:.74rem}
 .fz-saved{display:grid;gap:8px;margin-top:16px}
 .fz-sv{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surface)}
@@ -1799,7 +1798,7 @@ details summary{border-radius:inherit}
 details[open] summary{color:var(--ac)}
 @media (prefers-reduced-motion:reduce){#home .ztitle .zgrad,.drop:hover .ic::after,.drop.o .ic::after,.brand-logo.tg-rl .lg-tag{animation:none!important}.tg-ver::after{display:none}}
 </style>
-<link rel="stylesheet" href="auth.css?v=20261201-2">
+<link rel="stylesheet" href="auth.css?v=20261202-1">
 </head>
 <body>
 <header class="top"><div class="wrap hbar">
@@ -1818,7 +1817,7 @@ details[open] summary{color:var(--ac)}
   <div class="zhero">
     <span class="zbadge"><i></i>Made for stock photographers, designers and video creators</span>
     <h2 class="ztitle">Name and tag every stock file <span class="zgrad">the way buyers search.</span></h2>
-    <p class="zsub zlines"><span>Rename hundreds of JPG, PNG, SVG, MP4, MOV, EPS and AI files in one go, with clean keyword-first names.</span><span>Get titles, keywords and categories for Adobe Stock, Shutterstock and Freepik.</span><span>Edit anything, then download every file with its new name or export a ready-to-upload CSV.</span></p>
+    <p class="zsub zlines"><span>Rename hundreds of JPG, PNG, SVG, MP4, MOV, EPS and AI files in one go, with clean keyword-first names.</span><span>Get titles, keywords and categories for Adobe Stock, Shutterstock and Freepik.</span><span>Edit anything, then download every file with its new name together with a ready-to-upload CSV.</span></p>
     <div class="zcta"><a class="btn p" href="#tools" id="startFree" data-tool="meta">Start for free</a><a class="btn" href="#tools" data-tool="stock">Adobe Stock Finder</a></div>
     <div class="znote ztrust"><ul aria-label="Why you can trust Tagvio"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.5a2 2 0 0 0 .2.9l1.1 2.1a1 1 0 0 1-.9 1.5H3.6a1 1 0 0 1-.9-1.5l1.1-2.1a2 2 0 0 0 .2-.9V7a2 2 0 0 1 2-2z"/><path d="M20 16H4"/></svg><span>Files stay on your device</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Free, no card needed</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><span>CSV in each platform's format</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".6" fill="currentColor"/></svg><span>Your own AI key, kept in your browser</span></li></ul></div>
 
@@ -1837,7 +1836,7 @@ details[open] summary{color:var(--ac)}
       <li><div class="zn">1</div><b>Add your API key</b><p>Open Tools, press API Keys and paste a free key from Google Gemini, Groq or OpenRouter. Two or more keys work best.</p></li>
       <li><div class="zn">2</div><b>Upload your files</b><p>Open File Metadata, choose Adobe Stock, Shutterstock or Freepik, then add your JPG, PNG, SVG, MP4, MOV, EPS or AI files.</p></li>
       <li><div class="zn">3</div><b>Generate</b><p>The AI studies each image, or three frames of a video, and writes the result.</p></li>
-      <li><div class="zn">4</div><b>Download</b><p>Save each renamed file with its metadata inside, or a CSV ready for your platform.</p></li>
+      <li><div class="zn">4</div><b>Download</b><p>One click saves your files with their metadata inside, plus a matching CSV ready for your platform.</p></li>
     </ol>
   </div>
 
@@ -1914,19 +1913,16 @@ details[open] summary{color:var(--ac)}
     <div class="mplats" id="mPlats" role="radiogroup" aria-label="Stock platform"></div>
     <p class="hint" id="mLimits" hidden></p>
   </div>
+  <div class="mps">
+    <label class="mtg"><span>Auto rename files</span><input type="checkbox" id="oRn"><i></i></label>
+  </div>
   <div class="mps" id="mBgWrap">
-    <span class="mlbl">Background words (White / Transparent)</span>
-    <label class="mtg"><span>White background words</span><input type="checkbox" id="oWb"><i></i></label>
-    <label class="mtg"><span>Transparent background words</span><input type="checkbox" id="oTb"><i></i></label>
-    <small class="mhint">On adds the words to every file. Off removes them, even if the file has that background.</small>
+    <label class="mtg"><span>Add white background</span><input type="checkbox" id="oWb"><i></i></label>
+    <label class="mtg"><span>Add transparent background</span><input type="checkbox" id="oTb"><i></i></label>
   </div>
   <div class="mps" id="mLimBox">
     <div class="mlh"><span class="mlhi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="mlbl" id="mLimTitle">Your limits</span><button type="button" class="mlreset" id="mLimReset"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button></div>
     <div class="mlim" id="mLim"></div>
-  </div>
-  <div class="mps">
-    <span class="mlbl">File names</span>
-    <label class="mtg"><span>Auto rename files</span><input type="checkbox" id="oRn"><i></i></label>
   </div>
   <div hidden>
   <div class="mps">
@@ -1976,8 +1972,8 @@ details[open] summary{color:var(--ac)}
     <button class="btn dg" id="mClr" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Clear All</button>
     <button class="btn" id="mStop" type="button" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>
     <button class="btn p gen" id="mGen" type="button" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></svg>Generate Metadata</button>
-    <button class="btn p" id="mDlAll" type="button" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download All Files</button>
-    <button class="btn" id="mExport" type="button" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>Download CSV</button>
+    <button class="btn" id="mRegen" type="button" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Regenerate All</button>
+    <button class="btn p" id="mDlAll" type="button" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download Files + CSV</button>
   </div>
 </section>
 
@@ -2151,20 +2147,20 @@ details[open] summary{color:var(--ac)}
 
 <section id="privacy" class="wrap sec pg legal">
   <h2>Privacy</h2>
-  <p class="sub">Short and clear: what happens to your files and data on Tagvio. Last updated: 30 November 2026.</p>
+  <p class="sub">Short and clear: what happens to your files and data on Tagvio. Last updated: 2 December 2026.</p>
   <div class="card lg">
     <h3>Your files</h3>
     <p>Tagvio runs in your browser. Your original files are never uploaded to a Tagvio server, because Tagvio has no server. Renaming, CSV export and writing metadata into JPG and PNG files all happen on your own device.</p>
     <h3>What goes to the AI service</h3>
     <p>To write metadata, a resized copy of each image (or three frames of a video) is sent directly from your browser to the AI service you choose: Google Gemini, Groq, OpenRouter, xAI or OpenAI. That service handles it under its own privacy policy. Tagvio never sees these requests.</p>
     <h3>Adobe Stock Finder</h3>
-    <p>When you use Adobe Stock Finder, the keyword or contributor ID you type is sent directly from your browser to Apify, using your own Apify API key. Apify handles it under its own privacy policy. Tagvio never sees these requests. Your recent results are kept only in your browser for 7 days.</p>
+    <p>When you use Adobe Stock Finder, the keyword or contributor ID you type is sent directly from your browser to Apify, using your own Apify API key. Apify handles it under its own privacy policy. Tagvio never sees these requests. Your recent results are kept in your browser for 7 days. If you are logged in, scans you save are also stored in your account so you can open them on another device.</p>
     <h3>Your API keys and settings</h3>
-    <p>Your API keys, limits and preferences are saved only in your browser's local storage on this device. You can delete them any time from API Keys, or by clearing your browser data.</p>
+    <p>Your API keys, limits and preferences are saved in your browser's local storage. When you are logged in, your AI and Apify API keys are also saved in your account so they work on every device. Only you can read them, and Tagvio never uses them for anything else. You can delete them any time from API Keys, or by clearing your browser data. Logging out removes them from this browser.</p>
     <h3>Your account</h3>
-    <p>To use the tools you create an account with your email and password or with Google. We store your name, email, profile photo (if you add one), when you joined and when you last logged in and visited. Accounts are stored with Supabase. You can change your name and photo any time in your account menu, and ask us to delete your account from the <a href="#contact">Contact</a> page.</p>
+    <p>To use the tools you create an account with your email and password or with Google. We store your name, email, profile photo (if you add one), your country (taken from your connection or device time zone, only visible to site admins), when you joined and when you last logged in and visited. Accounts are stored with Supabase. You can change your name and photo any time in your account menu, and ask us to delete your account from the <a href="#contact">Contact</a> page.</p>
     <h3>Cookies and visit statistics</h3>
-    <p>Tagvio uses no ads and no third-party analytics. Your browser keeps your login and a random visitor number in local storage. Each page you open is counted (page, time, the site you came from and your account if you are logged in) so we can see how many people use Tagvio. Signup and login are protected by Cloudflare Turnstile, and Google login is provided by Google. Fonts load from Google Fonts, and the site is hosted on GitHub Pages. These services may see your IP address as part of delivering the page.</p>
+    <p>Tagvio uses no ads and no third-party analytics. Your browser keeps your login and a random visitor number in local storage. Each page you open is counted (page, time, the site you came from and your account if you are logged in) so we can see how many people use Tagvio. Google login is provided by Google. If email login or Cloudflare Turnstile is turned on, Turnstile protects signup and login. Fonts load from Google Fonts, and the site is hosted on GitHub Pages. These services may see your IP address as part of delivering the page.</p>
     <h3>Questions</h3>
     <p>Write to us from the <a href="#contact">Contact</a> page.</p>
   </div>
@@ -2209,10 +2205,8 @@ details[open] summary{color:var(--ac)}
 var $=function(i){return document.getElementById(i)};
 var items=[],running=false,stopFlag=false,ctrl=null,think0=true,seq=0;
 var model='gemini-3.5-flash-lite',upQ=[],upActive=0;
-var FALLBACK=['gemini-3.5-flash-lite','gemini-3.5-flash','gemini-flash-latest'],triedModels={};
 var keys=[],MAXKEYS=5;   // {k, state:'ok'|'dead'|'invalid', until:ms, last:ms}
-var OK=/\.(jpe?g|png|mp4|mov)$/i,MAXLEN=80;
-var LABEL={uploading:'Uploading',ready:'Uploaded',processing:'Processing',success:'Done',failed:'Failed'};
+var MAXLEN=80;
 
 var SMALL={},BAD={};
 'a an the of on with in over across through and'.split(' ').forEach(function(w){SMALL[w]=1});
@@ -3064,8 +3058,6 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   var DEF={};ORDER.forEach(function(k){var b=BOUND[k];DEF[k]={wmin:b.w[0],wmax:b.w[1],cmax:b.c[1],kmin:b.k[0],kmax:b.k[1]}});
   var LIM=JSON.parse(JSON.stringify(DEF));
   try{var sv=JSON.parse(localStorage.getItem('tg-limits')||'null');if(sv)ORDER.forEach(function(k){if(sv[k])for(var f in DEF[k])if(typeof sv[k][f]==='number')LIM[k][f]=sv[k][f]})}catch(e){}
-  var SV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  var SB='<svg width="30" height="30" viewBox="5.5 5.5 13 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var PIC={
     general:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.5 4.5 2.5 6.5 7 7-4.5.5-6.5 2.5-7 7-.5-4.5-2.5-6.5-7-7 4.5-.5 6.5-2.5 7-7z" fill="currentColor" stroke="none"/><path d="M19 15v4M17 17h4" stroke-width="1.8"/></svg>',
     adobe:'<span class="pbx"><i>St</i></span>',
@@ -3352,8 +3344,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       row(LIMIC.w,lbl+' words','Rule '+b.w[0]+'–'+b.w[1],step('wmin',b.w[0],b.w[1],'minimum '+lbl.toLowerCase()+' words')+'<em>to</em>'+step('wmax',b.w[0],b.w[1],'maximum '+lbl.toLowerCase()+' words'),bar(L.wmin,L.wmax,b.w[0],b.w[1]))+
       row(LIMIC.c,lbl+' characters','Rule max '+b.c[1],'<em>up to</em>'+step('cmax',b.c[0],b.c[1],'maximum '+lbl.toLowerCase()+' characters'),bar(b.c[0],L.cmax,b.c[0],b.c[1]))+
       row(LIMIC.k,'Keywords','Rule '+b.k[0]+'–'+b.k[1],step('kmin',b.k[0],b.k[1],'minimum keywords')+'<em>to</em>'+step('kmax',b.k[0],b.k[1],'maximum keywords'),bar(L.kmin,L.kmax,b.k[0],b.k[1]));
-    if(p.free){box.innerHTML='<div class="mlfree"><b>No limits</b><span>The AI chooses the best title length and the right number of keywords for each file.</span></div>';$('mLimReset').hidden=true;$('mLimBox').classList.remove('custom');var lh=$('mLimHint');if(lh)lh.hidden=true;return}
-    var lh2=$('mLimHint');if(lh2)lh2.hidden=false;
+    if(p.free){box.innerHTML='<div class="mlfree"><b>No limits</b><span>The AI chooses the best title length and the right number of keywords for each file.</span></div>';$('mLimReset').hidden=true;$('mLimBox').classList.remove('custom');return}
     var same=JSON.stringify(L)===JSON.stringify(DEF[k]);$('mLimReset').hidden=same;
     $('mLimBox').classList.toggle('custom',!same);
   }
@@ -3423,8 +3414,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var sub=mk('div','mt-sub',fmt(it.file.size)+' · '+(it.video?'Video':(it.vector?vecLabel(it.name)+' vector · reading preview…':'Image'))),note=mk('div','mt-note'),nn=mk('div','mt-nn');
     inf.appendChild(fn);inf.appendChild(nn);inf.appendChild(sub);inf.appendChild(note);
     var side=mk('div','mt-side'),bd=mk('span','bd','Ready'),acts=mk('div','mt-acts');
-    var dl=btn('Download file','p',function(){dlOne(it,dl)});
-    var cs=btn('CSV','',function(){dlCsv([it])});
+    var dl=btn('Download file + CSV','p',function(){dlOne(it,dl)});
     var rg=btn('Regenerate','',function(){
       if(running)return;
       var old=it.newName;
@@ -3438,7 +3428,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var bar=mk('div','mt-bar');bar.appendChild(document.createElement('i'));
     var bo=mk('div','mt-body');
     d.appendChild(h);d.appendChild(bar);d.appendChild(bo);
-    it.el=d;it.q={bd:bd,note:note,nn:nn,body:bo,rg:rg,rm:rm,dl:dl,cs:cs,th:th,sub:sub};
+    it.el=d;it.q={bd:bd,note:note,nn:nn,body:bo,rg:rg,rm:rm,dl:dl,th:th,sub:sub};
     body(it);head(it);
   }
   function stateOf(it){return it.busy?'processing':(it.vecErr?'failed':(it.data[plat]?'success':(it.err[plat]?'failed':'ready')))}
@@ -3448,7 +3438,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     it.q.note.textContent=it.note||it.nameErr||fmtWarn(it,plat)||'';
     it.q.nn.textContent=it.newName?'New name: '+outName(it):'';
     it.q.rg.textContent=it.data[plat]?'Regenerate':'Generate';it.q.rg.disabled=running||!!it.vecErr;it.q.rm.disabled=it.busy;
-    it.q.dl.hidden=it.q.cs.hidden=!it.data[plat];it.q.dl.disabled=it.q.cs.disabled=it.busy;
+    it.q.dl.hidden=!it.data[plat];it.q.dl.disabled=it.busy;
   }
 
   /* ---- editable fields ---- */
@@ -3537,7 +3527,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     setC('mU',n);setC('mP',pr);setC('mS',ok);setC('mF',fl);
     $('mCnt').textContent=n?' ('+n+')':'';
     $('mEmpty').hidden=n>0;
-    $('mGen').disabled=running||!n;var lb=$('mLimBox');if(lb){lb.classList.toggle('lock',running);lb.setAttribute('aria-disabled',running?'true':'false')}$('mStop').disabled=!running;$('mExport').disabled=running||!ok;$('mDlAll').disabled=running||!ok;$('mClr').disabled=running||!n;
+    $('mGen').disabled=running||!n;$('mRegen').disabled=running||!ok;var lb=$('mLimBox');if(lb){lb.classList.toggle('lock',running);lb.setAttribute('aria-disabled',running?'true':'false')}$('mStop').disabled=!running;$('mDlAll').disabled=running||!ok;$('mClr').disabled=running||!n;
     items.forEach(head);
   }
   $('mClr').addEventListener('click',function(){clearAll()});
@@ -3554,6 +3544,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var json='{"keywords":[...]';
     f.push('Language: English only.');
     f.push('Analyze the attached asset carefully and base everything on what is really visible. Look at the main subject and secondary objects, visible details, colors, shapes, textures, patterns, background, composition, lighting, style, themes and commercial uses. For a video you get 3 frames in time order: consider the actions, movement, scene changes, camera movement and the overall concept across all frames, not only the first one. For a vector or illustration, judge the artwork itself: graphic elements, shapes, colors, style, design category and purpose. Never rely on a file name or on assumptions.');
+    f.push('LOOK FIRST, THEN WRITE: before writing, study the whole asset and list every distinct object, character, text, number, symbol and graphic element that is clearly visible. Identify the asset only from the picture itself, never from the file name (the file may have no meaningful name or a misleading one). If the artwork contains readable text, a year, a date or numbers (for example 2027), the title or description must name it and it must also be a keyword, written exactly as digits (2027), never spelled out in words (not twenty twenty seven). If several different objects or designs appear together as a set, name the set and its main members, and cover each of them in the keywords.');
     f.push('If the asset cannot be inspected or understood reliably, do not invent anything. Return only {"error":"short reason"}.');
     if(p.fields.indexOf('title')>-1){
       json='{"title":"...",'+json.slice(1);
@@ -3567,7 +3558,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       f.push('Shutterstock rules for the description: a detailed sentence that covers who or what, doing what, where and when (season or time of day only if clearly visible) plus the mood, and that uniquely identifies this file. Never repeat the same word in the description, never list keywords, no camera information, links or trademarks.');
       f.push('description: one natural, meaningful, descriptive sentence of '+p.words[0]+' to '+p.words[1]+' words and never more than '+L+' characters including spaces and punctuation. Aim for '+Math.max(p.words[0],p.words[1]-2)+' to '+p.words[1]+' words and about '+Math.round(L*.88)+' to '+L+' characters. If the word target and the character limit conflict, the character limit and factual accuracy always win, so use short words. Describe the real visible content. No keyword lists, no repeated phrases, no promotional language, no brand names, trademarks or real people names.');
     }
-    f.push('Keyword quality rules for every platform: think like a buyer and include (1) the main subject with its specific and general names, for example golden retriever, dog, pet, animal; (2) visible objects, actions and the setting or background; (3) visual qualities: colors, light, texture, composition (close-up, top view, copy space, isolated) and style; (4) concepts, feelings and uses (teamwork, freshness, celebration, background, banner design) that the asset truly supports; (5) number of people, age group and gender only when clearly visible. The main words of the title or description must also appear among the keywords. Never include both the singular and plural or near-variant of one word (dog, dogs, doggy). No stop words, articles or prepositions as keywords, no symbols, no numbers, no camera or file words. Build the list in this order: (a) the exact subject and its general category, (b) the type of asset and how a buyer would use it (background, banner, pattern, icon, wallpaper, template), (c) style, technique and composition, (d) colors, light and materials, (e) mood, emotions and concepts the picture truly expresses, (f) setting, season or time of day only when clearly visible. Prefer search phrases buyers really type, in the most common spelling, over rare or clever words. Never add a keyword that is not clearly supported by the picture.'+(pk==='adobe'?' The first 10 keywords decide Adobe Stock search ranking: put the most important and specific subject, type and concept words there.':'')+(pk==='freepik'?' Freepik: order by relevance, include theme, style and concept tags, and never add resource words (banner, poster, mockup, flyer) unless the asset really is one.':'')+(pk==='shutter'?' Shutterstock: tailor the list to this one file, use specific single or compound words, include broader topics, feelings and associations, and never spam or repeat word forms.':''));
+    f.push('Keyword quality rules for every platform: think like a buyer and include (1) the main subject with its specific and general names, for example golden retriever, dog, pet, animal; (2) visible objects, actions and the setting or background; (3) visual qualities: colors, light, texture, composition (close-up, top view, copy space, isolated) and style; (4) concepts, feelings and uses (teamwork, freshness, celebration, background, banner design) that the asset truly supports; (5) number of people, age group and gender only when clearly visible. The main words of the title or description must also appear among the keywords. Never include both the singular and plural or near-variant of one word (dog, dogs, doggy). No stop words, articles or prepositions as keywords, no symbols, no camera or file words. Numbers and years are allowed only when they are visibly written in the asset: write them as digits (2027). Build the list in this order: (a) the exact subject and its general category, (b) the type of asset and how a buyer would use it (background, banner, pattern, icon, wallpaper, template), (c) style, technique and composition, (d) colors, light and materials, (e) mood, emotions and concepts the picture truly expresses, (f) setting, season or time of day only when clearly visible. Prefer search phrases buyers really type, in the most common spelling, over rare or clever words. Never add a keyword that is not clearly supported by the picture.'+(pk==='adobe'?' The first 10 keywords decide Adobe Stock search ranking: put the most important and specific subject, type and concept words there.':'')+(pk==='freepik'?' Freepik: order by relevance, include theme, style and concept tags, and never add resource words (banner, poster, mockup, flyer) unless the asset really is one.':'')+(pk==='shutter'?' Shutterstock: tailor the list to this one file, use specific single or compound words, include broader topics, feelings and associations, and never spam or repeat word forms.':''));
     if(p.free)f.push('keywords: as many accurate keywords as this asset truly supports, between '+p.kw[0]+' and '+p.kw[1]+' (most assets: 25 to 45). Quality first: never add a keyword only to make the list longer. Lowercase English, single words or meaningful two-word compounds, ordered by descending relevance with the strongest subjects first. No duplicates, brand names, trademarks or people names. Never invent anything.');
     else f.push('keywords: between '+p.kw[0]+' and '+n+' items (aim for '+n+' when they are all accurate; never add a keyword only to fill the count). Lowercase English. Single words or meaningful two-word compounds. Order them by descending relevance: the first 10 must be the strongest and most accurate subjects, objects and concepts'+(pk==='adobe'?' because Adobe Stock gives the first 10 keywords the most search weight':'')+'. Then add accurate actions, visual characteristics, colors, styles, moods and relevant broader concepts. No duplicates, no irrelevant, trending, misleading or exaggerated terms, no brand names, trademarks, copyrighted names or people names. Never invent objects, colors, locations, actions or concepts.');
     if(p.cats){
@@ -3783,6 +3774,17 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     if(!stopAll&&(ok||bad))banner(ok+' file'+(ok===1?'':'s')+' done'+(bad?' · '+bad+' failed, press Generate again to retry them.':'.'),bad?'info':'ok');
   }
   $('mGen').addEventListener('click',function(){runAll()});
+  $('mRegen').addEventListener('click',function(){
+    if(running)return;
+    var list=items.filter(function(x){return !x.vecErr&&!x.removed});
+    if(!list.length)return;
+    list.forEach(function(it){
+      it._old=it.newName;
+      if(it.data[plat]&&it.newName&&autoRn()&&!it._ownName){(it.hist=it.hist||[]).push(it.newName);it.newName=null}
+    });
+    var pr=runAll(list);
+    if(pr&&pr.then)pr.then(function(){list.forEach(function(it){if(!it.newName&&it._old){it.newName=it._old;try{body(it)}catch(e){}}delete it._old})});
+  });
   $('mStop').addEventListener('click',function(){stopM=true;try{ctrlM.abort()}catch(e){}});
 
 
@@ -4023,21 +4025,21 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   async function dlOne(it,b){
     var t=b.textContent;b.disabled=true;b.textContent='Preparing…';
-    try{var on=outName(it);var bl=await embed(it,plat);saveBlob(bl,on);hFinal(it);banner(it.vector?(bl!==it.file?'Saved '+on+' with title, description and keywords written inside. The CSV has the same data.':'Saved '+on+'. This file could not take the metadata safely, so it is your original, only renamed. Upload the CSV with it: the CSV holds its metadata under this same file name.'):(it.video?'Saved '+on+'. If the video could not take the metadata safely it is your original, only renamed. The CSV always has the full metadata.':'Saved '+on+' with title, description and keywords written inside.'),'ok')}
+    try{var on=outName(it);var bl=await embed(it,plat);saveBlob(bl,on);hFinal(it);it._dlName=on;await sleep(500);saveBlob(new Blob([csv(plat,[it],true)],{type:'text/csv;charset=utf-8'}),(slug(baseOf(it.name))||'file')+'-'+PL[plat].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');banner(it.vector?(bl!==it.file?'Saved '+on+' with title, description and keywords written inside. The CSV has the same data.':'Saved '+on+'. This file could not take the metadata safely, so it is your original, only renamed. Upload the CSV with it: the CSV holds its metadata under this same file name.'):(it.video?'Saved '+on+'. If the video could not take the metadata safely it is your original, only renamed. The CSV always has the full metadata.':'Saved '+on+' with title, description and keywords written inside.'),'ok')}
     catch(e){banner('Could not prepare this file. Try again.','error')}
     b.textContent=t;b.disabled=false;
   }
-  function dlCsv(list){
-    var pk=plat;if(!list.length)return;
-    var base=list.length===1?slug(baseOf(list[0].name))+'-':'';
-    list.forEach(hFinal);
-    saveBlob(new Blob([csv(pk,list)],{type:'text/csv;charset=utf-8'}),base+PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');
-    var cnt={},same=0;list.forEach(function(x){var k=x.name.toLowerCase();cnt[k]=(cnt[k]||0)+1});Object.keys(cnt).forEach(function(k){if(cnt[k]>1)same+=cnt[k]});
-    var warn='';
-    if(pk==='adobe'){var lg=list.filter(function(x){return x.name.length>30}).length;if(lg)warn+=' Adobe Stock reads file names of up to 30 characters in a CSV: '+lg+' file'+(lg>1?'s have':' has')+' a longer name. Shorten those names before you upload.'}
+  // Warnings about the final file names / formats; shown after Download Files + CSV
+  function csvWarn(list,pk){
+    var warn='',cnt={},same=0;
+    function fin(x){return x._dlName||outName(x)}
+    list.forEach(function(x){var k=fin(x).toLowerCase();cnt[k]=(cnt[k]||0)+1});
+    Object.keys(cnt).forEach(function(k){if(cnt[k]>1)same+=cnt[k]});
+    if(pk==='adobe'){var lg=list.filter(function(x){return fin(x).length>30}).length;if(lg)warn+=' Adobe Stock reads file names of up to 30 characters in a CSV: '+lg+' file'+(lg>1?'s have':' has')+' a longer name. Shorten those names before you upload.'}
     if(pk==='shutter'){var nc=list.filter(function(x){return !ssCats(x).length}).length;if(nc)warn+=' Shutterstock needs 1 or 2 categories for every file: '+nc+' file'+(nc>1?'s have':' has')+' none yet. Choose them before you upload.'}
     var bad=list.filter(function(x){return fmtWarn(x,pk)}).length;if(bad)warn+=' '+bad+' file'+(bad>1?'s are':' is')+' not in a format '+PL[pk].name+' accepts.';
-    banner('CSV saved for '+list.length+' file'+(list.length>1?'s':'')+' with the file names shown on each row (your new name if you renamed, otherwise the original). Upload the files with exactly these names to '+PL[pk].name+' first, and then the CSV.'+warn+(same?' Note: '+same+' files share the same original name, so '+PL[pk].name+' can match only one of them. For those, use Download instead (each gets its own new name and metadata inside).':''),(same||warn)?'info':'ok');
+    if(same)warn+=' '+same+' files share the same name, so '+PL[pk].name+' can match only one of them.';
+    return warn;
   }
   // Download All: every file is downloaded on its own (no ZIP), in its own format and with its new name
   $('mDlAll').addEventListener('click',async function(){
@@ -4058,7 +4060,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       try{saveBlob(new Blob([csv(pk,done,true)],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');csvNote=' The CSV was saved too, with exactly these file names. Upload the files to '+PL[pk].name+' first, then upload the CSV: it fills in '+(pk==='shutter'||pk==='adobe'?'categories and ':'')+'the video details.'}catch(e){}
     }
     b.innerHTML=t;b.disabled=false;
-    banner(okN+' file'+(okN===1?'':'s')+' downloaded separately'+(bad.length?' · could not prepare: '+bad.join(', '):'')+'.'+csvNote+' If your browser asks, allow this site to download multiple files.',bad.length?'info':'ok');
+    var cw=done.length?csvWarn(done,pk):'';
+    banner(okN+' file'+(okN===1?'':'s')+' downloaded separately'+(bad.length?' · could not prepare: '+bad.join(', '):'')+'.'+csvNote+cw+' If your browser asks, allow this site to download multiple files.',(bad.length||cw)?'info':'ok');
   });
 
   /* ---- CSV export ---- */
@@ -4088,7 +4091,6 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     }
     return rows.map(function(r){return r.map(function(v){return q(v,sep)}).join(sep)}).join('\r\n')+'\r\n';
   }
-  $('mExport').addEventListener('click',function(){dlCsv(items.filter(function(x){return x.data[plat]}))});
 
   /* ---- clear everything when the user logs out ---- */
   if(window.MutationObserver)new MutationObserver(function(){
@@ -4287,7 +4289,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
       '<div class="fz-bd"><p class="fz-tt" title="'+esc(f.ti)+'">'+esc(f.ti||'Untitled')+'</p>'+
         '<div class="fz-nums"><div><small>Downloads</small><b>'+fmt(f.dl)+'</b></div><div class="fz-upd" title="'+esc(agoYM(f.da))+'"><small>Uploaded</small><b>'+esc(day(f.da))+'</b><span>'+esc(agoYM(f.da))+'</span></div></div>'+
         '<div class="fz-meta">'+(f.cid?'<button type="button" data-cid="'+esc(f.cid)+'" title="Track this portfolio">'+esc(f.nm||'Contributor')+' · '+esc(f.cid)+'</button>':'<span>'+esc(f.nm)+'</span>')+'<span class="fz-id">#'+esc(f.id)+'</span></div>'+
-        '<div class="fz-act"><button type="button" data-copy="title" data-id="'+esc(f.id)+'">Copy title</button>'+(f.kw&&f.kw.length?'<button type="button" data-copy="kw" data-id="'+esc(f.id)+'">Copy tags</button>':'')+'<a href="'+link+'" target="_blank" rel="noopener noreferrer">Open</a></div>'+
+        '<div class="fz-act"><button type="button" data-copy="title" data-id="'+esc(f.id)+'">Copy title</button>'+(f.kw&&f.kw.length?'<button type="button" data-copy="kw" data-id="'+esc(f.id)+'">Copy tags</button>':'')+'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Open</a></div>'+
       '</div></article>';
   }
   function draw(){
@@ -4456,7 +4458,7 @@ l.addEventListener('click',go);l.addEventListener('keydown',function(e){if(e.key
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="auth.js?v=20261201-2"></script>
+<script src="auth.js?v=20261202-1"></script>
 <a class="fab fab-wa" href="https://wa.me/8801824703687" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span class="fabdot" aria-hidden="true"></span><span class="fabi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.3 8.4c0 3.3 3 6.3 6.3 6.3l.9-1.3-1.9-1-.9.7c-1-.4-2-1.4-2.4-2.4l.7-.9-1-1.9z" fill="currentColor" stroke-width="1"/></svg></span></a>
 </body>
 </html>
