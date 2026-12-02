@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="1.9";</script>
+<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="2.0";</script>
 <script>document.documentElement.className+=" spa";try{if(localStorage.getItem("tg-auth"))document.documentElement.className+=" rz-in"}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tagvio","url":"https://tagvio.online/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","description":"Free AI tool that writes file names, titles, keywords and categories for Adobe Stock, Shutterstock and Freepik contributors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rana Hamid"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1797,14 +1797,70 @@ input[type=text]:focus-visible,input[type=password]:focus-visible,input[type=ema
 details summary{border-radius:inherit}
 details[open] summary{color:var(--ac)}
 @media (prefers-reduced-motion:reduce){#home .ztitle .zgrad,.drop:hover .ic::after,.drop.o .ic::after,.brand-logo.tg-rl .lg-tag{animation:none!important}.tg-ver::after{display:none}}
+
+/* ---- first-visit notice ---- */
+.tgn{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,10,35,.55)}
+.tgn[hidden]{display:none}
+.tgn-card{position:relative;width:100%;max-width:560px;background:var(--surface);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:52px 28px 26px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:left}
+.tgn-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:24px;line-height:1;cursor:pointer}
+.tgn-x:hover{background:var(--surface2);color:var(--tx)}
+.tgn-t{margin:0 0 12px;font-size:1.3rem;font-weight:700;line-height:1.6}
+.tgn-b{display:flex;gap:12px;margin-top:24px}
+.tgn-b .btn{padding:14px 18px;font-size:1.05rem}
+.tgn-b .btn{flex:1}
 </style>
 <link rel="stylesheet" href="auth.css?v=20261202-1">
 </head>
 <body>
+<div id="tgNotice" class="tgn" role="dialog" aria-modal="true" aria-labelledby="tgnT" hidden>
+  <div class="tgn-card">
+    <button type="button" class="tgn-x" id="tgnX" aria-label="Close">&times;</button>
+    <p class="tgn-t" id="tgnT" lang="bn">Download Files + CSV বাটনে ক্লিক করুন।</p>
+    <p class="tgn-t" lang="bn">ডাউনলোড হওয়া ফাইলগুলো আগে আপলোড করুন।</p>
+    <p class="tgn-t" lang="bn">ফাইল আপলোড শেষ হলে CSV ফাইলটি আপলোড করুন।</p>
+    <div class="tgn-b">
+      <button type="button" class="btn" id="tgnNo">Cancel</button>
+      <button type="button" class="btn p" id="tgnYes">Continue</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var n=document.getElementById('tgNotice');
+  if(!n)return;
+  var x=document.getElementById('tgnX'),no=document.getElementById('tgnNo'),yes=document.getElementById('tgnYes');
+  var order=[x,no,yes];
+  function key(e){
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();return;}   /* Esc does not close it */
+    if(e.key==='Tab'){
+      var i=order.indexOf(document.activeElement);
+      e.preventDefault();
+      i=e.shiftKey?(i<=0?order.length-1:i-1):(i+1)%order.length;
+      order[i].focus();
+    }
+  }
+  function close(){
+    n.hidden=true;
+    document.documentElement.style.overflow='';
+    document.removeEventListener('keydown',key,true);
+  }
+  /* shown only after metadata generation finishes: window.tgShowNotice() */
+  window.tgShowNotice=function(){
+    n.hidden=false;
+    document.documentElement.style.overflow='hidden';
+    document.removeEventListener('keydown',key,true);
+    document.addEventListener('keydown',key,true);
+    yes.focus();
+  };
+  x.addEventListener('click',function(){close();});
+  no.addEventListener('click',function(){close();});
+  yes.addEventListener('click',function(){close();});
+})();
+</script>
 <header class="top"><div class="wrap hbar">
   <div class="brand">
     <h1 class="brand-logo" aria-label="Tagvio"><svg class="rzlogo" viewBox="0 0 128 52" role="img" aria-hidden="true" focusable="false"><text class="lg-w lg-t" x="0" y="42" font-size="42" font-weight="800" textLength="125.5" lengthAdjust="spacingAndGlyphs" style="font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:-1px">tagvıo</text><path class="lg-tag" d="M90.5 7h8.5l5 5-5 5h-8.5z"/></svg></h1>
-  <span class="tg-ver" title="Site version">v1.9</span></div>
+  <span class="tg-ver" title="Site version">v2.0</span></div>
   <nav class="nav" id="znav" aria-label="Main"><a href="#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a><a href="#tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/></svg>Tools</a><a href="#pricing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Pricing</a><a href="#faq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>FAQ</a><a href="#contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact</a><a href="#admin" id="tgAdminNav" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>Admin</a>
   </nav>
   <button class="icon" id="theme" type="button" aria-label="Switch light or dark theme" title="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
@@ -2121,7 +2177,7 @@ details[open] summary{color:var(--ac)}
   <details><summary>Do I need to pay?</summary><p>No, Tagvio is free. You only need an API key. Gemini, Groq and OpenRouter give free keys. OpenAI is paid.</p></details>
   <details><summary>Where do I get a free API key?</summary><p>Get one from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> (the easiest), <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> or <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a>. Then open Tools, press API Keys and paste it. You only do this once.</p></details>
   <details><summary>Which files can I upload?</summary><p>JPG, PNG, SVG, MP4, MOV, EPS and AI, many at once. For EPS and AI, save the file with a preview in Illustrator. SVG files are read directly. Each marketplace accepts its own formats (for example Adobe Stock takes AI, EPS and SVG vectors, while Shutterstock takes EPS vectors), and Tagvio tells you when a file type is not accepted by the platform you selected.</p></details>
-  <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your keys are saved only in your browser.</p></details>
+  <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your keys stay in your browser, and are also saved to your account if you log in.</p></details>
   <details><summary>Why add more than one key?</summary><p>More keys mean faster work and fewer stops from free limits. You can save up to 5, and Tagvio switches between them by itself.</p></details>
   <details><summary>What do the names look like?</summary><p>6 to 8 simple words joined by hyphens, like <b>rough-grey-concrete-grain-texture-background</b>.</p></details>
   <details><summary>I do not like a name. What can I do?</summary><p>Press New name to get a different one, or type your own.</p></details>
@@ -2196,7 +2252,7 @@ details[open] summary{color:var(--ac)}
     </nav>
   </div>
   <p class="ftd">Tagvio is an independent tool and is not affiliated with Adobe, Shutterstock or Freepik.</p>
-  <p class="ftc">© 2026 Tagvio. All rights reserved. · <span class="tg-ver-t">Version 1.9</span></p>
+  <p class="ftc">© 2026 Tagvio. All rights reserved. · <span class="tg-ver-t">Version 2.0</span></p>
 </footer>
 
 <script>
@@ -3770,8 +3826,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       }
     }
     try{await Promise.all(Array.from({length:workers},worker))}finally{running=false;stopM=false;counters()}
-    var ok=todo.filter(function(x){return x.data[pk]}).length,bad=todo.filter(function(x){return x.err[pk]}).length;
-    if(!stopAll&&(ok||bad))banner(ok+' file'+(ok===1?'':'s')+' done'+(bad?' · '+bad+' failed, press Generate again to retry them.':'.'),bad?'info':'ok');
+    var ok=todo.filter(function(x){return x.data[pk]}).length;
+    if(!stopAll&&ok&&window.tgShowNotice)window.tgShowNotice();
   }
   $('mGen').addEventListener('click',function(){runAll()});
   $('mRegen').addEventListener('click',function(){
