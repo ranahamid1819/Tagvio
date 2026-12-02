@@ -1914,6 +1914,12 @@ details[open] summary{color:var(--ac)}
     <div class="mplats" id="mPlats" role="radiogroup" aria-label="Stock platform"></div>
     <p class="hint" id="mLimits" hidden></p>
   </div>
+  <div class="mps" id="mBgWrap">
+    <span class="mlbl">Background words (White / Transparent)</span>
+    <label class="mtg"><span>White background words</span><input type="checkbox" id="oWb"><i></i></label>
+    <label class="mtg"><span>Transparent background words</span><input type="checkbox" id="oTb"><i></i></label>
+    <small class="mhint">On adds the words to every file. Off removes them, even if the file has that background.</small>
+  </div>
   <div class="mps" id="mLimBox">
     <div class="mlh"><span class="mlhi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="mlbl" id="mLimTitle">Your limits</span><button type="button" class="mlreset" id="mLimReset"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button></div>
     <div class="mlim" id="mLim"></div>
@@ -1946,8 +1952,6 @@ details[open] summary{color:var(--ac)}
     <input class="mi mtgin" id="vNk" type="text" placeholder="Keywords to remove, comma separated" autocomplete="off" hidden>
     <label class="mtg"><span>Additional keywords</span><input type="checkbox" id="oAk"><i></i></label>
     <input class="mi mtgin" id="vAk" type="text" placeholder="Keywords added to every file, comma separated" autocomplete="off" hidden>
-    <label class="mtg"><span>White background words</span><input type="checkbox" id="oWb"><i></i></label>
-    <label class="mtg"><span>Transparent background words</span><input type="checkbox" id="oTb"><i></i></label>
   </div>
   </div>
 </aside>
