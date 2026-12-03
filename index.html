@@ -1994,7 +1994,7 @@ details[open] summary{color:var(--ac)}
     <p class="hint" id="mLimits" hidden></p>
   </div>
   <div class="mps">
-    <label class="mtg"><span>Auto rename files</span><input type="checkbox" id="oRn" checked><i></i></label>
+    <label class="mtg"><span>Auto rename files</span><input type="checkbox" id="oRn" checked autocomplete="off"><i></i></label>
   </div>
   <div class="mps" id="mBgWrap">
     <label class="mtg"><span>Add white background</span><input type="checkbox" id="oWb"><i></i></label>
@@ -3718,6 +3718,13 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   /* ---- automatic file names ---- */
   function autoRn(){var c=$('oRn');return !c||c.checked}
+  /* Auto rename files: ON by default: set when the page loads and when Tools is opened from another page; after that the switch is the user's to control */
+  (function(){
+    function on(){var c=$('oRn');if(c)c.checked=true}
+    on();
+    window.addEventListener('pageshow',on);
+    window.addEventListener('hashchange',function(){if(location.hash==='#tools')on()});
+  })();
   try{localStorage.removeItem('rz-autorn')}catch(e){}
     function baseOf(n){return n.replace(/\.[^.]+$/,'')}
   function slug(v){return String(v||'').toLowerCase().replace(/\.(png|jpe?g|mp4|mov|eps|ai|svg)$/i,'').replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,120)}
