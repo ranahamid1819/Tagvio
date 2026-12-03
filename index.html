@@ -1799,25 +1799,41 @@ details[open] summary{color:var(--ac)}
 @media (prefers-reduced-motion:reduce){#home .ztitle .zgrad,.drop:hover .ic::after,.drop.o .ic::after,.brand-logo.tg-rl .lg-tag{animation:none!important}.tg-ver::after{display:none}}
 
 /* ---- first-visit notice ---- */
-.tgn{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,10,35,.55)}
+.tgn{position:fixed;inset:0;z-index:200;display:flex;padding:96px 16px 28px;overflow:auto;background:rgba(15,10,35,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .tgn[hidden]{display:none}
-.tgn-card{position:relative;width:100%;max-width:560px;background:var(--surface);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:52px 28px 26px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:left}
-.tgn-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:24px;line-height:1;cursor:pointer}
-.tgn-x:hover{background:var(--surface2);color:var(--tx)}
-.tgn-t{margin:0 0 12px;font-size:1.3rem;font-weight:700;line-height:1.6}
-.tgn-b{display:flex;gap:12px;margin-top:24px}
-.tgn-b .btn{padding:14px 18px;font-size:1.05rem}
-.tgn-b .btn{flex:1}
+.tgn-card{position:relative;margin:auto;width:100%;max-width:540px;background:var(--surface);color:var(--tx);border-radius:30px;padding:116px 30px 26px;text-align:center;box-shadow:0 18px 50px rgba(20,10,60,.28);animation:tgnIn .3s cubic-bezier(.2,.9,.3,1.15)}
+.tgn-card::after{content:"";position:absolute;left:7%;right:7%;bottom:-26px;height:26px;z-index:-1;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),transparent 70%);filter:blur(5px)}
+@keyframes tgnIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.tgn-bump{position:absolute;left:50%;top:-70px;width:66%;height:72px;transform:translateX(-50%);color:var(--surface);display:block}
+.tgn-bump path{fill:currentColor}
+.tgn-ic{position:absolute;left:50%;top:-38px;transform:translateX(-50%);width:132px;height:132px;border-radius:50%;background:var(--ac-s);display:grid;place-items:center}
+.tgn-bell{width:84px;height:84px;filter:drop-shadow(0 8px 8px color-mix(in srgb,var(--ac) 35%,transparent))}
+.tgn-x{position:absolute;top:20px;right:20px;width:38px;height:38px;border:0;border-radius:50%;background:color-mix(in srgb,var(--mut) 38%,var(--surface));color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.tgn-x:hover{background:var(--ac)}
+.tgn-lines{display:grid;gap:16px;max-width:440px;margin:0 auto}
+.tgn-t{margin:0;font-size:1.15rem;font-weight:700;line-height:1.6}
+.tgn-e{margin:2px 0 0;font-size:.8rem;line-height:1.4;color:var(--mut)}
+.tgn-b{display:flex;gap:12px;margin-top:26px}
+.tgn-b .btn{flex:1;height:50px;padding:0 18px;font-size:1.05rem;border-radius:12px}
+.tgn-b .btn.p{box-shadow:0 12px 20px -10px color-mix(in srgb,var(--ac) 60%,transparent)}
+@media (max-width:420px){.tgn-card{padding:112px 18px 20px}.tgn-t{font-size:1.02rem}.tgn-x{top:14px;right:14px}}
+@media (prefers-reduced-motion:reduce){.tgn-card{animation:none}}
 </style>
 <link rel="stylesheet" href="auth.css?v=20261202-1">
 </head>
 <body>
 <div id="tgNotice" class="tgn" role="dialog" aria-modal="true" aria-labelledby="tgnT" hidden>
   <div class="tgn-card">
+    <svg class="tgn-bump" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 61C62 61 72 0 150 0S238 61 300 61Z"/></svg>
+    <div class="tgn-ic" aria-hidden="true">
+      <svg class="tgn-bell" viewBox="0 0 64 64" style="transform:rotate(-16deg)"><defs><linearGradient id="tgnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac2)"/><stop offset="1" style="stop-color:var(--ac)"/></linearGradient><linearGradient id="tgnG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--ac-h)"/></linearGradient></defs><circle cx="32" cy="8.5" r="3.5" fill="url(#tgnG2)"/><path d="M32 10c-8.5 0-14.5 6.4-14.5 15v10L13 43v3h38v-3l-4.5-8V25C46.5 16.4 40.5 10 32 10z" fill="url(#tgnG)"/><path d="M23 27c0-5 3.3-9.2 8-10.4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round"/><path d="M25.5 49a6.5 6.5 0 0 0 13 0z" fill="url(#tgnG2)"/></svg>
+    </div>
     <button type="button" class="tgn-x" id="tgnX" aria-label="Close">&times;</button>
-    <p class="tgn-t" id="tgnT" lang="bn">Download Files + CSV বাটনে ক্লিক করুন।</p>
-    <p class="tgn-t" lang="bn">ডাউনলোড হওয়া ফাইলগুলো আগে আপলোড করুন।</p>
-    <p class="tgn-t" lang="bn">ফাইল আপলোড শেষ হলে CSV ফাইলটি আপলোড করুন।</p>
+    <div class="tgn-lines">
+      <div class="tgn-l"><p class="tgn-t" id="tgnT" lang="bn">Download Files + CSV বাটনে ক্লিক করুন।</p><p class="tgn-e">Click the Download Files + CSV button.</p></div>
+      <div class="tgn-l"><p class="tgn-t" lang="bn">ডাউনলোড হওয়া ফাইলগুলো আগে আপলোড করুন।</p><p class="tgn-e">Upload the downloaded files first.</p></div>
+      <div class="tgn-l"><p class="tgn-t" lang="bn">ফাইল আপলোড শেষ হলে CSV ফাইলটি আপলোড করুন।</p><p class="tgn-e">When the file upload is finished, upload the CSV file.</p></div>
+    </div>
     <div class="tgn-b">
       <button type="button" class="btn" id="tgnNo">Cancel</button>
       <button type="button" class="btn p" id="tgnYes">Continue</button>
