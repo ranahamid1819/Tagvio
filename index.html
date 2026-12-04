@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="2.0";</script>
+<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="2.2";</script>
 <script>document.documentElement.className+=" spa";try{if(localStorage.getItem("tg-auth"))document.documentElement.className+=" rz-in"}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tagvio","url":"https://tagvio.online/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","description":"Free AI tool that writes file names, titles, keywords and categories for Adobe Stock, Shutterstock and Freepik contributors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rana Hamid"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3339,6 +3339,30 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var _r=cutWords(((O.pre?O.pre+' ':'')+t+(O.suf?' '+O.suf:'')).trim(),hard);if(pk==='adobe')_r=adobeText(_r);
     return _r.replace(/(\s+(and|or|with|of|the|a|an|in|on|at|to|for|by|from|against|over|under|near|into|as|while|its|their))+$/i,'');
   }
+  /* ---- Keyword ranking (v2.1): demote vague filler, promote title words, cap repeated words in the first 10 ---- */
+  var KW_FILLER=/^(?:(?:modern|creative|artistic|stylish|contemporary|decorative|digital|graphic|visual|dynamic|vibrant|sleek|trendy|unique|elegant|beautiful)\s+(?:backdrop|composition|effect|effects|element|elements|concept|style|design|illustration|shape|shapes|curve|curves|flow|motion|pattern|wallpaper|texture design|surface)|wallpaper design|surface design|backdrop design|soft shading|color blend|visual art|design element|design elements|graphic resource|graphic resources|graphic|graphics|creative|creativity|decoration|decorative|depth|flow|shine|sleek|dynamic|vibrant|stylish|trendy|unique|colorful design|color|colour|colors|light)$/i;
+  var KW_SOFT=/^(?:background|backgrounds|backdrop|wallpaper|design|art|artistic|pattern|texture design|template|illustration|abstract design|modern|digital|abstract)$/i;
+  function kwStem(w){return w.length>3&&!/ss$/.test(w)?w.replace(/ies$/,'y').replace(/(xes|ches|shes|sses)$/,function(m){return m.slice(0,-2)}).replace(/s$/,''):w}
+  function kwWords(k){return k.toLowerCase().split(/[\s-]+/).filter(function(w){return w&&!/^(and|or|with|of|the|a|an|in|on|for)$/.test(w)}).map(kwStem)}
+  function rankKw(arr,title,keepN){
+    var tw={};kwWords(String(title||'')).forEach(function(w){tw[w]=1});
+    keepN=Math.max(0,keepN|0);
+    var head=arr.slice(0,keepN),rest=arr.slice(keepN);
+    var sc=rest.map(function(k,i){
+      var tier=KW_FILLER.test(k)?2:(KW_SOFT.test(k)?1:0),ws=kwWords(k);
+      var inTitle=ws.length>0&&ws.every(function(w){return tw[w]});
+      return{k:k,s:i+tier*100-(inTitle&&tier===0?6:0),i:i};
+    });
+    sc.sort(function(a,b){return a.s-b.s||a.i-b.i});
+    var top=[],later=[],use={};
+    sc.forEach(function(o){
+      var ws=kwWords(o.k),slots=10-head.length;
+      var over=ws.some(function(w){return (use[w]||0)>=3});
+      if(top.length<slots&&!over&&KW_FILLER.test(o.k)===false&&KW_SOFT.test(o.k)===false){top.push(o.k);ws.forEach(function(w){use[w]=(use[w]||0)+1})}
+      else later.push(o);
+    });
+    return head.concat(top,later.map(function(o){return o.k}));
+  }
   function applyKw(arr,n){
     var O=getOpt(),seen={},out=[];
     arr=arr.filter(function(k){return !O.nk.some(function(w){return k===w||(' '+k+' ').indexOf(' '+w+' ')>-1})});
@@ -3654,6 +3678,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     }
     f.push(p.free?'This is general-purpose metadata for any website or marketplace: make it the best possible description of the asset.':'Write for '+p.name+' only and follow its own rules. Do not copy wording from other marketplaces.');
     f.push('Sales boost (stay 100% accurate, never add anything that is not visible): buyers search with short, common phrases, so the keywords must cover (1) the literal subject in its most common singular form, (2) its broader category, (3) up to 4 concepts or uses the asset clearly supports (only ones directly and obviously supported by what is visible, for example background, copy space, wallpaper; skip any concept you would have to guess), and (4) true composition words (top view, flat lay, close-up, macro, wide angle, isolated, copy space, horizontal or vertical, nobody or no people when there are no people, the number of people when people are visible). Use American English spelling. In the first 10 keywords never place two keywords that mean the same thing; each one must open a different search.');
+    f.push('SPECIFICITY (keywords): every keyword must open a different, real buyer search. Never use vague design filler such as modern backdrop, creative backdrop, stylish wallpaper, digital composition, visual effect, graphic element, decorative element, creative illustration, artistic pattern, modern style, contemporary art, dynamic shape, soft shading, and never use one-word fillers such as graphic, creative, decoration, template, color, flow, depth, light, shine, sleek. For abstract, gradient, texture and background artwork, name the real visible technique, material and style instead, for example grainy gradient, noise texture, mesh gradient, fluid art, liquid chrome, holographic, iridescent, glass effect, marble effect, silk, satin, blurred, glow, retro, y2k style, vaporwave, together with the exact color names you see (cobalt blue, navy, indigo, silver). Use only the ones that truly match the picture. In the first 10 keywords use at most 2 keywords that share the same main word. Use a generic type word such as background or wallpaper only once, and place it after the first 10.');
+    f.push('Title ending: never end the title with filler such as design, concept, element, composition or backdrop unless that is truly the asset type. End on the last meaningful subject or detail word.');
     f.push('ACCURACY (highest priority, this beats every count and sales rule): look at the image first and write only what you can actually see. Every title word and every keyword must be visible in the image or be a direct, certain synonym of something visible. Never guess a species, brand, place, material, emotion, season or number. If unsure, use a general word you are sure of. It is better to return fewer keywords than a wrong or unrelated keyword. Do not add trending, abstract or generic keywords that do not describe this exact file. Keep every keyword consistent with the title or description.');
     f.push('Quality check before answering: the '+(p.fields.indexOf('title')>-1?'title':'description')+' must be unique to this exact file, factual, specific and free of filler such as beautiful, amazing, stunning, perfect or high quality; it must not be a keyword list; the strongest buyer search phrase belongs near the start; every important word of it must also appear in the keywords; and nothing may describe something that is not visible.');
     f.push('For a video describe the main subject, its movement and the setting, using frames in time order; do not use the words video, footage or clip. For a vector or illustration name the real style and subject. For an icon or pattern name what it shows and its style.');
@@ -3684,11 +3710,14 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var f=p.fields.indexOf('title')>-1?'title':'description',src=str(o[f]).replace(/[.。]+$/,'');
     if(!src)return{msg:'The '+f+' was empty.'};
     d[f]=mainTxt(src,pk,(p.title||p.desc)[0]);
+    if(p.title&&!getOpt().suf){var _t=d[f].replace(/\b(background|backdrop|texture|gradient|pattern|art|wallpaper)\s+(design|concept|composition|elements?)$/i,'$1');if(wc(_t)>=p.words[0])d[f]=_t}
     chk(f,d[f],TL(pk),p.minc);
     var arr=Array.isArray(o.keywords)?o.keywords:String(o.keywords||'').split(','),seen={};
     d.keywords=arr.map(function(k){return str(k).toLowerCase().replace(/^[#\-\s]+|[,.;]+$/g,'')}).filter(function(k){if(k.length<2||k.length>40||seen[k])return false;seen[k]=1;return true});
     if(pk==='adobe')d.keywords=d.keywords.filter(function(k){return !/^(vectors?|illustrations?|videos?|footage|4k|uhd|hd)$/.test(k)});
-    d.keywords=bgKw(applyKw(d.keywords,n+6),n);
+    d.keywords=bgKw(rankKw(applyKw(d.keywords,n+6),d[f],Math.min(getOpt().ak.length,n)),n);
+    var _ak=getOpt().ak,_fl=d.keywords.filter(function(k){return KW_FILLER.test(k)&&_ak.indexOf(k)<0});
+    if(_fl.length>=3)soft.push('These keywords are vague filler: '+_fl.slice(0,6).join(', ')+'. Replace them with specific accurate keywords for what is visible (technique, style, material, exact color names).');
     if(d.keywords.length<p.kw[0])hard.push({k:'kw',m:'Only '+d.keywords.length+' keywords came back. At least '+p.kw[0]+' are needed'+(p.free?'.':'; give exactly '+n+'.')});
     else if(!p.free&&d.keywords.length<n)soft.push('Only '+d.keywords.length+' keywords came back; give exactly '+n+'.');
     if(p.cats){
