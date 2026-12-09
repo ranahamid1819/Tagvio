@@ -220,3 +220,8 @@
 .ad-tag.bl{background:var(--er-s);color:var(--er)}
 #adOnSub{display:block;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.ad-live-dot.on{animation:none}}
+
+/* skip link (keyboard users) */
+.skip-link{position:absolute;left:8px;top:-60px;z-index:10000;background:#6d4aff;color:#fff;padding:10px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus{top:8px}
+.pg:focus{outline:none}
