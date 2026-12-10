@@ -81,7 +81,7 @@ function errMsg(e) {
   if (c === 'user_already_exists' || c === 'email_exists' || /already registered|already exists/i.test(m)) return 'An account with this email already exists. Log in instead.';
   if (c === 'weak_password' || /password should|weak password/i.test(m)) return 'This password is too weak. Use at least 8 characters, mixing letters and numbers.';
   if (c === 'same_password') return 'The new password must be different from your current password.';
-  if (c === 'user_banned' || /banned/i.test(m)) return 'This account has been blocked. Contact us if you think this is a mistake.';
+  if (c === 'user_banned' || /banned/i.test(m)) return 'This account has been blocked. Message us on WhatsApp if you think this is a mistake.';
   if (c === 'captcha_failed' || /captcha/i.test(m)) return 'The security check failed. Please try again.';
   if (c === 'reauthentication_needed') return 'For your safety, log out, log in again, then change your password.';
   if (c === 'otp_expired' || (/expired/i.test(m) && !/jwt/i.test(m))) return 'This link has expired or was already used. Ask for a new one.';
@@ -636,7 +636,7 @@ function touch(force) { if (!user || !sb) return; if (!force && Date.now() - las
 setInterval(function () { if (document.visibilityState === 'visible') touch(); }, 60000);
 
 /* ---------- page views (admins and bots are not counted) ---------- */
-var PAGES = ['home', 'tools', 'pricing', 'faq', 'contact', 'privacy', 'terms', 'admin'];
+var PAGES = ['home', 'tools', 'pricing', 'faq', 'privacy', 'terms', 'admin'];
 function track() {
   if (!sb || navigator.webdriver || ls(ADM_KEY) === '1') return;
   var h = (location.hash || '').slice(1);
