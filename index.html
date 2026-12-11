@@ -1868,6 +1868,7 @@ html body .nav a[aria-current] svg,html body .nav a.on svg,html body .nav a.acti
 @media (max-width:640px){:root{--t5:1.5rem;--t6:2rem}}
 html body{font-size:var(--t2)}
 html body .nav a.act svg{background:var(--ac)!important;color:var(--on-ac)!important;box-shadow:none}
+@media (max-width:640px){html body .mrun .abar #mDlAll{grid-column:1/-1}}
 </style>
 <link rel="stylesheet" href="auth.css?v=20261210-5">
 </head>
@@ -2996,7 +2997,11 @@ async function callAI(o){
       }
       if(e.net||e.status>=500){
         kk.until=Date.now()+15000;paintKeys();   // let other keys take over while this one rests
-        if(++netTries>3)throw new Error(e.net?e.message:PROV[kk.p].name+' is busy right now. Try again in a moment.');
+        if(++netTries>Math.max(3,keys.length))throw new Error(e.net?e.message:PROV[kk.p].name+' is busy right now. Try again in a moment.');
+        // Another key is ready: switch to it at once instead of counting down.
+        // A busy service is usually busy for all its keys: try another service first.
+        if(!e.net&&keys.some(function(x){return x.p!==kk.p&&x.state==='ok'}))keys.forEach(function(x){if(x.p===kk.p)x.until=Math.max(x.until,Date.now()+15000)});
+        if((!e.net||e.timeout)&&keys.some(function(x){return x!==kk&&x.state==='ok'&&Math.max(x.last+gapOf(x.p),x.until)-Date.now()<=2500}))continue;
         for(var s=3*netTries;s>0;s--){o.onNote((e.net?'Network problem':'Service busy')+' · retrying in '+s+'s');await sleepStop(1000,o.isStopped)}
         o.onNote('');continue;
       }
@@ -3868,14 +3873,16 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     if(!todo.length){banner(items.some(function(x){return x.vecErr})&&!items.some(function(x){return !x.vecErr&&!x.data[pk]})?'There is nothing to generate: the files that are left could not be read.':'Every file already has '+PL[pk].name+' metadata. Use Regenerate on a file to redo it.','info');return}
     banner('');C.resetRun();running=true;stopM=false;ctrlM=new AbortController();
     todo.forEach(function(it){delete it.err[pk]});counters();
-    var workers=1,idx=0,stopAll=false; // one file at a time, in order
+    // Up to 3 files at once, one per ready key. Names are still made one by one so they stay unique.
+    var workers=Math.max(1,Math.min(3,ks.length,todo.length)),idx=0,stopAll=false,naming=Promise.resolve();
+    function nameInTurn(it){var p=naming.then(function(){if(!stopAll&&!stopM)return ensureName(it,false)});naming=p.catch(function(){});return p}
     async function worker(){
       while(!stopAll&&!stopM){
         var it=todo[idx++];if(!it)return;if(it.removed)continue;
         it.busy=true;it.note='';head(it);counters();
         try{
           var d=await makeOne(it,pk);it.data[pk]=d;delete it.err[pk];
-          await ensureName(it,false);
+          await nameInTurn(it);
         }catch(e){
           if(e.stop){/* stopped by user */}
           else if(e.fatal){it.err[pk]=e.message;stopAll=true;banner(e.message,'error')}
@@ -4158,26 +4165,32 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   $('mDlAll').addEventListener('click',async function(){
     var pk=plat,list=items.filter(function(x){return x.data[pk]&&!x.vecErr}),b=this,t=b.innerHTML,used={},okN=0,bad=[],plain=[];
     if(!list.length)return;
+    // Chrome and Edge on a computer: pick a folder once and save everything there, with no "multiple downloads" permission.
+    var dir=null;
+    if(window.showDirectoryPicker){try{dir=await window.showDirectoryPicker({id:'tagvio',mode:'readwrite',startIn:'downloads'})}catch(e){if(e.name==='AbortError')return}}
+    async function has(n){if(!dir)return false;try{await dir.getFileHandle(n);return true}catch(e){return e.name==='TypeMismatchError'}}
+    async function save(blob,n){if(!dir)return saveBlob(blob,n);try{var w=await(await dir.getFileHandle(n,{create:true})).createWritable();await w.write(blob);await w.close()}catch(e){try{await dir.removeEntry(n)}catch(x){}throw e}}
     b.disabled=true;var done=[];
     for(var i=0;i<list.length;i++){
-      b.textContent='Downloading '+(i+1)+' of '+list.length+'…';
+      b.textContent=(dir?'Saving ':'Downloading ')+(i+1)+' of '+list.length+'…';
       var nm=outName(list[i]),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
-      while(used[nm.toLowerCase()]){nm=b0+'-'+(++k2)+e0}
+      while(used[nm.toLowerCase()]||await has(nm)){nm=b0+'-'+(++k2)+e0}
       used[nm.toLowerCase()]=1;
-      try{var bl=await embed(list[i],pk);saveBlob(bl,nm);hFinal(list[i]);okN++;list[i]._dlName=nm;done.push(list[i]);if(bl===list[i].file)plain.push(nm)}catch(e){bad.push(list[i].name)}
-      if(i<list.length-1)await sleep(700);
+      try{var bl=await embed(list[i],pk);await save(bl,nm);hFinal(list[i]);okN++;list[i]._dlName=nm;done.push(list[i]);if(bl===list[i].file)plain.push(nm)}catch(e){bad.push(list[i].name)}
+      if(!dir&&i<list.length-1)await sleep(700);
     }
     var csvNote='';
     if(done.length){
-      await sleep(700);
-      try{saveBlob(new Blob([csv(pk,done,true)],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');csvNote=' The CSV was saved too, with exactly these file names. Upload the files to '+PL[pk].name+' first, then upload the CSV: it fills in '+(pk==='shutter'||pk==='adobe'?'categories and ':'')+'the video details.'}catch(e){}
+      if(!dir)await sleep(700);
+      try{var cb=PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata',cn=cb+'.csv',m=1;while(await has(cn))cn=cb+'-'+(++m)+'.csv';await save(new Blob([csv(pk,done,true)],{type:'text/csv;charset=utf-8'}),cn);csvNote=' The CSV was saved too, with exactly these file names. Upload the files to '+PL[pk].name+' first, then upload the CSV: it fills in '+(pk==='shutter'||pk==='adobe'?'categories and ':'')+'the video details.'}catch(e){}
     }
     b.innerHTML=t;b.disabled=false;
     var cw=done.length?csvWarn(done,pk):'';
     var pn=plain.length?' '+plain.length+' file'+(plain.length===1?' was':'s were')+' saved unchanged because '+(plain.length===1?'it':'they')+' could not take the metadata safely ('+plain.slice(0,5).join(', ')+(plain.length>5?', …':'')+'). Their metadata is in the CSV.':'';
-    banner(okN+' file'+(okN===1?'':'s')+' downloaded separately'+(bad.length?' · could not prepare: '+bad.join(', '):'')+'.'+csvNote+pn+cw+' If your browser asks, allow this site to download multiple files.',(bad.length||cw||pn)?'info':'ok');
+    banner(okN+' file'+(okN===1?'':'s')+(dir?' saved to your folder':' downloaded separately')+(bad.length?' · could not prepare: '+bad.join(', '):'')+'.'+csvNote+pn+cw+(dir?'':' If your browser asks, allow this site to download multiple files.'),(bad.length||cw||pn)?'info':'ok');
   });
 
+  if(window.showDirectoryPicker)$('mDlAll').title='Choose a folder once: all files and the CSV are saved there';
   /* ---- CSV export ---- */
   function q(v,sep){v=String(v==null?'':v);return(v.indexOf(sep)>-1||/["\r\n]/.test(v))?'"'+v.replace(/"/g,'""')+'"':v}
   // Shutterstock video uses its own, shorter category list (CSV names differ from photos)
