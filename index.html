@@ -452,7 +452,7 @@ html.spa .pg.on .zsteps li:nth-child(4){animation-delay:0.51s}
 
 
 @media (prefers-reduced-motion:reduce){.rzlogo .lg-w{animation:none;opacity:1}
-.tcard .tmark,.tcard:hover .tmark .rzicon{animation:none}
+
 }
 
 
@@ -939,7 +939,7 @@ details p{color:var(--mut)}
 
 
 
-.fbio{margin:0 0 24px;color:var(--mut);font-size:var(--t3);line-height:1.7;max-width:58ch}
+
 .fact{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .fact .btn{height:48px;padding:0 24px;gap:9px;border-radius:10px;text-decoration:none}
 
@@ -950,8 +950,8 @@ details p{color:var(--mut)}
 @media (max-width:760px){
 
 
-.frole,.fact{justify-content:center}
-.fbio{margin-left:auto;margin-right:auto}
+.fact{justify-content:center}
+
 .fact .btn{width:100%;justify-content:center}}
 
 
@@ -1178,11 +1178,11 @@ h1,h2,h3,h4,b,strong{letter-spacing:-.015em}
 #home .zh{font-weight:700;letter-spacing:-.02em}
 .sec>.sub,.sh .sub,#home .zlines{color:var(--mut);line-height:1.65}
 #mU,#mP,#mS,#mF,.mcnt,.mst input,.fz-st b,.pv{font-variant-numeric:tabular-nums}
-.mlbl,.rn-k,.cmtxt small,.ceyebrow{letter-spacing:.07em}
+.mlbl,.rn-k{letter-spacing:.07em}
 a{text-underline-offset:3px}
 
 /* ---- one consistent icon style ---- */
-.nav svg,.nav svg *,.wi svg,.wi svg *,.ztrust svg,.ztrust svg *,.pfacts svg,.pfacts svg *,.btn svg,.btn svg *,.mli svg *,.mlhi svg *,.fz svg *,.lk svg *,.cmi svg *,.tcard svg *,.mlreset svg *{stroke-width:1.8;vector-effect:non-scaling-stroke}
+.nav svg,.nav svg *,.wi svg,.wi svg *,.ztrust svg,.ztrust svg *,.pfacts svg,.pfacts svg *,.btn svg,.btn svg *,.mli svg *,.mlhi svg *,.fz svg *,.lk svg *,.mlreset svg *{stroke-width:1.8;vector-effect:non-scaling-stroke}
 .wi{background:linear-gradient(135deg,var(--ac-s),color-mix(in srgb,var(--ac-s) 60%,var(--surface)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 18%,transparent);transition:transform .35s var(--ease),background .3s,color .3s}
 #home .zwhy li:hover .wi{transform:translateY(-2px) rotate(-4deg);background:var(--brand);color:#fff}
 .pfacts li>span{transition:transform .35s var(--ease),background .3s,color .3s}
@@ -1321,7 +1321,7 @@ a{text-underline-offset:3px}
 .fab:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:3px}
 @media (min-width:1024px){.fab{z-index:45}}
 @media (max-width:560px){.fab{height:50px;min-width:50px;padding:0 14px;bottom:calc(16px + env(safe-area-inset-bottom))}.fab-wa{right:calc(14px + env(safe-area-inset-right))}}
-@media (prefers-reduced-motion:reduce){.fab,.fabt{transition:none}}
+@media (prefers-reduced-motion:reduce){.fab{transition:none}}
 @media print{.fab{display:none}}
 
 /* ===== v14b: green live dot, neutral platform icons ===== */
@@ -1615,7 +1615,7 @@ details p{font-size:var(--t2);padding:0 18px 16px}
 
 
 
-.fbio{font-size:var(--t3)}
+
 
 
 .legal .lg{padding:24px 28px}
@@ -4165,32 +4165,26 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   $('mDlAll').addEventListener('click',async function(){
     var pk=plat,list=items.filter(function(x){return x.data[pk]&&!x.vecErr}),b=this,t=b.innerHTML,used={},okN=0,bad=[],plain=[];
     if(!list.length)return;
-    // Chrome and Edge on a computer: pick a folder once and save everything there, with no "multiple downloads" permission.
-    var dir=null;
-    if(window.showDirectoryPicker){try{dir=await window.showDirectoryPicker({id:'tagvio',mode:'readwrite',startIn:'downloads'})}catch(e){if(e.name==='AbortError')return}}
-    async function has(n){if(!dir)return false;try{await dir.getFileHandle(n);return true}catch(e){return e.name==='TypeMismatchError'}}
-    async function save(blob,n){if(!dir)return saveBlob(blob,n);try{var w=await(await dir.getFileHandle(n,{create:true})).createWritable();await w.write(blob);await w.close()}catch(e){try{await dir.removeEntry(n)}catch(x){}throw e}}
     b.disabled=true;var done=[];
     for(var i=0;i<list.length;i++){
-      b.textContent=(dir?'Saving ':'Downloading ')+(i+1)+' of '+list.length+'…';
+      b.textContent='Downloading '+(i+1)+' of '+list.length+'…';
       var nm=outName(list[i]),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
-      while(used[nm.toLowerCase()]||await has(nm)){nm=b0+'-'+(++k2)+e0}
+      while(used[nm.toLowerCase()]){nm=b0+'-'+(++k2)+e0}
       used[nm.toLowerCase()]=1;
-      try{var bl=await embed(list[i],pk);await save(bl,nm);hFinal(list[i]);okN++;list[i]._dlName=nm;done.push(list[i]);if(bl===list[i].file)plain.push(nm)}catch(e){bad.push(list[i].name)}
-      if(!dir&&i<list.length-1)await sleep(700);
+      try{var bl=await embed(list[i],pk);saveBlob(bl,nm);hFinal(list[i]);okN++;list[i]._dlName=nm;done.push(list[i]);if(bl===list[i].file)plain.push(nm)}catch(e){bad.push(list[i].name)}
+      if(i<list.length-1)await sleep(700);
     }
     var csvNote='';
     if(done.length){
-      if(!dir)await sleep(700);
-      try{var cb=PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata',cn=cb+'.csv',m=1;while(await has(cn))cn=cb+'-'+(++m)+'.csv';await save(new Blob([csv(pk,done,true)],{type:'text/csv;charset=utf-8'}),cn);csvNote=' The CSV was saved too, with exactly these file names. Upload the files to '+PL[pk].name+' first, then upload the CSV: it fills in '+(pk==='shutter'||pk==='adobe'?'categories and ':'')+'the video details.'}catch(e){}
+      await sleep(700);
+      try{saveBlob(new Blob([csv(pk,done,true)],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');csvNote=' The CSV was saved too, with exactly these file names. Upload the files to '+PL[pk].name+' first, then upload the CSV: it fills in '+(pk==='shutter'||pk==='adobe'?'categories and ':'')+'the video details.'}catch(e){}
     }
     b.innerHTML=t;b.disabled=false;
     var cw=done.length?csvWarn(done,pk):'';
     var pn=plain.length?' '+plain.length+' file'+(plain.length===1?' was':'s were')+' saved unchanged because '+(plain.length===1?'it':'they')+' could not take the metadata safely ('+plain.slice(0,5).join(', ')+(plain.length>5?', …':'')+'). Their metadata is in the CSV.':'';
-    banner(okN+' file'+(okN===1?'':'s')+(dir?' saved to your folder':' downloaded separately')+(bad.length?' · could not prepare: '+bad.join(', '):'')+'.'+csvNote+pn+cw+(dir?'':' If your browser asks, allow this site to download multiple files.'),(bad.length||cw||pn)?'info':'ok');
+    banner(okN+' file'+(okN===1?'':'s')+' downloaded separately'+(bad.length?' · could not prepare: '+bad.join(', '):'')+'.'+csvNote+pn+cw+' If your browser asks, allow this site to download multiple files.',(bad.length||cw||pn)?'info':'ok');
   });
 
-  if(window.showDirectoryPicker)$('mDlAll').title='Choose a folder once: all files and the CSV are saved there';
   /* ---- CSV export ---- */
   function q(v,sep){v=String(v==null?'':v);return(v.indexOf(sep)>-1||/["\r\n]/.test(v))?'"'+v.replace(/"/g,'""')+'"':v}
   // Shutterstock video uses its own, shorter category list (CSV names differ from photos)

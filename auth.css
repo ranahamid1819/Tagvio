@@ -151,9 +151,9 @@
 .ad-card span{font-size:var(--t1);color:var(--mut)}
 .ad-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent);animation:adpulse 2s infinite}
 @keyframes adpulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.ad-onl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:var(--t1)}
-.ad-onl li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ad-guest{color:var(--mut)}
+
+
+
 .ad-sec{padding:18px!important}
 .ad-sh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 .ad-sh h3{margin:0;font-size:var(--t3)}
@@ -197,10 +197,10 @@
 .ad-user{display:flex;align-items:center;gap:10px;min-width:200px}
 .ad-user>span:not(.tg-av){display:flex;flex-direction:column;min-width:0}
 .ad-user em{font-style:normal;font-size:var(--t1);color:var(--mut)}
-.ad-st{font-style:normal;font-size:var(--t1);font-weight:700;padding:2px 9px;border-radius:999px}
-.ad-st.ok{background:var(--ok-s);color:var(--ok)}
-.ad-st.bl{background:var(--er-s);color:var(--er)}
-.ad-st.ad{background:var(--ac-s);color:var(--ac)}
+
+
+
+
 .ad-blk td{opacity:.75}
 .ad-acts{text-align:right}
 .ad-acts .btn{margin-left:6px}
