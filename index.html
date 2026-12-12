@@ -31,8 +31,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="2.1";
-/* API keys stay only in the visitor's browser. The "Remember my keys on this device" switch decides: on = after logout the keys stay on this device (hidden) and come back at the next login; off (default) = logout removes them. */
-window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')==='1'}catch(e){return false}};</script>
+/* API keys stay only in the visitor's browser. The "Remember my keys on this device" switch is ON for every new login session: ON = after logout the keys stay on this device (hidden) and come back at the next login; if the user turns it OFF, logout removes them, and it is ON again after the next login. */
+window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}catch(e){return true}};</script>
 <script>document.documentElement.className+=" spa";try{if(localStorage.getItem("tg-auth"))document.documentElement.className+=" rz-in"}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tagvio","url":"https://tagvio.online/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","description":"Free AI tool that writes file names, titles, keywords and categories for Adobe Stock, Shutterstock and Freepik contributors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rana Hamid"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -181,9 +181,7 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')==='1'}c
   </div>
   <div class="msg" id="keyMsg" role="status" hidden></div>
   <div class="klist" id="klist"></div>
-  <p class="hint" id="kHint">Keys are saved in this browser, so you only add them once. Save up to 5 keys from any mix of services: Tagvio switches between them automatically, which is faster and avoids free-tier limits. Your images and video frames are sent to the service of the key in use; the original files never leave your device.</p>
-  <label class="mtg" style="margin-top:12px"><span>Remember my keys on this device</span><input type="checkbox" id="keepKeys" autocomplete="off"><i></i></label>
-  <p class="hint" id="keepHint" style="margin-top:6px">Only turn this on for your own personal device. Do not use it on an office, café or shared computer. If it is off, your keys are removed when you log out.</p>
+  <label class="mtg" style="margin-top:12px"><span>Remember my keys on this device</span><input type="checkbox" id="keepKeys" checked autocomplete="off"><i></i></label>
   <div class="mt" id="gModelWrap"><label for="model">Gemini model</label>
     <select id="model">
       <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite (recommended)</option>
@@ -194,8 +192,7 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')==='1'}c
   <div class="mt" id="oModelWrap" hidden><label for="omodel" id="omodelLbl">Model</label>
     <input type="text" id="omodel" list="omodels" autocomplete="off" spellcheck="false">
     <datalist id="omodels"></datalist>
-    <small class="mhint">Use a model that can read images. You can type any other model name from this service.</small>
-  </div>
+      </div>
 </section>
 <div class="zdf"><button class="btn p" id="keyDone" type="button">Done</button></div>
 </dialog>
@@ -375,8 +372,7 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')==='1'}c
   </div>
   <div class="msg" id="fzKeyMsg" role="status" hidden></div>
   <div class="klist" id="fzKlist"></div>
-  <label class="mtg" style="margin-top:12px"><span>Remember my keys on this device</span><input type="checkbox" id="fzKeepKeys" autocomplete="off"><i></i></label>
-  <p class="hint" style="margin-top:6px">Only turn this on for your own personal device. If it is off, your keys are removed when you log out. This is the same setting as in AI API keys.</p>
+  <label class="mtg" style="margin-top:12px"><span>Remember my keys on this device</span><input type="checkbox" id="fzKeepKeys" checked autocomplete="off"><i></i></label>
 </section>
 <div class="zdf"><button class="btn p" id="fzKeyDone" type="button">Done</button></div>
 </dialog>
@@ -425,7 +421,7 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')==='1'}c
   <details><summary>Where do I get a free API key?</summary><p>Get one from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> (the easiest), <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> or <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a>. Then open Tools, press API Keys and paste it. You only do this once.</p></details>
   <details><summary>Which files can I upload?</summary><p>JPG, PNG, SVG, MP4, MOV, EPS and AI, many at once. For EPS and AI, save the file with a preview in Illustrator. SVG files are read directly. Each marketplace accepts its own formats (for example Adobe Stock takes AI, EPS and SVG vectors, while Shutterstock takes EPS vectors), and Tagvio tells you when a file type is not accepted by the platform you selected.</p></details>
   <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your keys stay in your browser only. Tagvio never sends them to its servers.</p></details>
-  <details><summary>Do I need to add my keys again after I log out?</summary><p>By default, yes: when you log out, your keys are removed from your device, so nobody else using it can see them. If you are on your own personal device, turn on "Remember my keys on this device" in API Keys and your keys come back when you log in again. Do not turn it on for an office, café or shared computer. Your keys are never sent to Tagvio's servers, so on a new device you add them once.</p></details>
+  <details><summary>Do I need to add my keys again after I log out?</summary><p>No. “Remember my keys on this device” is on by default, so your keys come back when you log in again on this device. Turn it off in API Keys if you want your keys removed when you log out. Your keys are never sent to Tagvio's servers, so on a new device you add them once.</p></details>
   <details><summary>Why add more than one key?</summary><p>More keys mean faster work and fewer stops from free limits. You can save up to 5, and Tagvio switches between them by itself.</p></details>
   <details><summary>What do the names look like?</summary><p>6 to 8 simple words joined by hyphens, like <b>rough-grey-concrete-grain-texture-background</b>.</p></details>
   <details><summary>I do not like a name. What can I do?</summary><p>Press New name to get a different one, or type your own.</p></details>
@@ -444,7 +440,7 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')==='1'}c
     <h3>Adobe Stock Finder</h3>
     <p>When you use Adobe Stock Finder, the keyword or contributor ID you type is sent directly from your browser to Apify, using your own Apify API key. Apify handles it under its own privacy policy. Tagvio never sees these requests. Your recent results are kept in your browser for 7 days. If you are logged in, scans you save are also stored in your account so you can open them on another device.</p>
     <h3>Your API keys and settings</h3>
-    <p>Your API keys, limits and preferences are saved in your browser's local storage only. Your AI and Apify API keys are never sent to Tagvio's servers, so you add them once on each device you use. When you log out, your keys are removed from this device, unless you turned on “Remember my keys on this device” in API Keys. If you turned it on, the keys are hidden after logout and come back when you log in again, so only use it on your own personal device. You can delete your keys any time from API Keys, or by clearing your browser data.</p>
+    <p>Your API keys, limits and preferences are saved in your browser's local storage only. Your AI and Apify API keys are never sent to Tagvio's servers, so you add them once on each device you use. “Remember my keys on this device” is on by default. After you log out your keys are hidden but stay on this device for your account, and come back when you log in again. If you turn it off, your keys are removed when you log out. You can delete your keys any time from API Keys, or by clearing your browser data.</p>
     <h3>Your account</h3>
     <p>To use the tools you create an account with your email and password or with Google. We store your name, email, profile photo (if you add one), your country (taken from your connection or device time zone, only visible to site admins), when you joined and when you last logged in and visited. Accounts are stored with Supabase. You can change your name and photo any time in your account menu, and ask us to delete your account by <a href="https://wa.me/8801824703687" target="_blank" rel="noopener noreferrer">WhatsApp message</a>.</p>
     <h3>Cookies and visit statistics</h3>
@@ -1234,22 +1230,24 @@ window.RZClearKeys=function(uid){
   });
   syncProv();
 })();
-/* "Remember my keys on this device" switch. Turning it off also deletes any keys already kept aside for logged-out accounts. */
+/* "Remember my keys on this device" switch: ON by default. Turning it off (this session only) also deletes any keys already kept aside for logged-out accounts. It is set back to ON at the next login. */
 (function(){
   var cbs=[$('keepKeys'),$('fzKeepKeys')].filter(Boolean);if(!cbs.length)return;
-  var on=false;try{on=localStorage.getItem('tg-keep-keys')==='1'}catch(e){}
-  cbs.forEach(function(c){c.checked=on});
+  function paint(on){cbs.forEach(function(c){c.checked=on})}
+  var on=true;try{on=localStorage.getItem('tg-keep-keys')!=='0'}catch(e){}
+  paint(on);
   cbs.forEach(function(cb){cb.addEventListener('change',function(){
-    cbs.forEach(function(c){c.checked=cb.checked});
+    paint(cb.checked);
     try{
-      if(cb.checked)localStorage.setItem('tg-keep-keys','1');
+      if(cb.checked)localStorage.removeItem('tg-keep-keys');
       else{
-        localStorage.removeItem('tg-keep-keys');
+        localStorage.setItem('tg-keep-keys','0');
         var del=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('rz-keys-u-')===0||k.indexOf('tg-apify-keys-u-')===0))del.push(k)}
         del.forEach(function(k){localStorage.removeItem(k)});
       }
     }catch(e){}
   })});
+  window.TGKeepReset=function(){try{localStorage.removeItem('tg-keep-keys')}catch(e){}paint(true)};
 })();
 loadKeys();paintKeys();
 /* API keys live in this browser only. Older versions also stored them in the account: on login they are moved to this device once and then deleted from the account. */
@@ -1265,9 +1263,8 @@ window.addEventListener('tg:cloud',function(e){
   var saved=false;try{localStorage.setItem('rz-keys',JSON.stringify(list));localStorage.removeItem('rz-key');saved=true}catch(err){}
   if(saved){stashPut(d.uid,[]);if(Array.isArray(d.aiKeys)&&d.aiKeys.length&&window.TG&&TG.saveData)TG.saveData({ai_keys:[]})}   // the copy in the account is removed only after it is safe on this device
   kSig='';paintKeys();
-  if(keys.length)setKeyMsg(keys.length+(keys.length>1?' keys are':' key is')+' saved in this browser and active. You do not need to enter them again here.','ok');else setKeyMsg('','info');
+  setKeyMsg('','info');
 });
-if(keys.length)setKeyMsg(keys.length+(keys.length>1?' keys are':' key is')+' saved and active. You do not need to enter them again.','ok');
 setInterval(paintKeys,1000);
 
 function curTheme(){return document.documentElement.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
@@ -1838,6 +1835,44 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   $('mClr').addEventListener('click',function(){clearAll()});
   function clearAll(){items.forEach(function(it){it.removed=true;try{URL.revokeObjectURL(it.url)}catch(e){}});items=[];$('mList').textContent='';banner('');counters()}
+
+  /* ---- workspace: kept across refresh / closing the browser, cleared on logout (used by the workspace script at the end of the page) ---- */
+  var WS_CHK=['oRn','oWb','oTb','oPre','oSuf','oNt','oNk','oAk'],WS_VAL=['vPre','vSuf','vNt','vNk','vAk','mNote','mType'];
+  window.RZMetaWS={
+    snap:function(){
+      var f={};WS_CHK.forEach(function(id){var e=$(id);if(e)f[id]=!!e.checked});WS_VAL.forEach(function(id){var e=$(id);if(e)f[id]=e.value});
+      return{plat:plat,tool:$('tools').getAttribute('data-tool'),form:f,items:items.filter(function(x){return !x.removed}).map(function(it){
+        return{file:it.file,name:it.name,data:it.data,err:it.err,newName:it.newName||null,hist:it.hist||null,note:it.note||'',nameErr:it.nameErr||'',fp:it.fp||null,own:!!it._ownName}})};
+    },
+    restore:function(s){
+      if(!s||items.length)return;
+      var f=s.form||{};
+      WS_CHK.forEach(function(id){var e=$(id);if(e&&typeof f[id]==='boolean')e.checked=f[id]});
+      WS_VAL.forEach(function(id){var e=$(id);if(e&&typeof f[id]==='string')e.value=f[id]});
+      ['Pre','Suf','Nt','Nk','Ak'].forEach(function(k){$('v'+k).hidden=!$('o'+k).checked});
+      ctype=$('mType').value||'photo';
+      if(PL[s.plat]&&s.plat!==plat){plat=s.plat;applyPlat()}
+      setTool(s.tool==='stock'?'stock':'meta');
+      (s.items||[]).forEach(function(r){
+        if(!r||!r.file)return;var n=items.length;add([r.file]);
+        if(items.length===n)return;
+        var it=items[items.length-1];
+        it.data=r.data||{};it.err=r.err||{};it.newName=r.newName||null;if(r.hist)it.hist=r.hist;
+        it.note=r.note||'';it.nameErr=r.nameErr||'';if(r.fp)it.fp=r.fp;if(r.own)it._ownName=true;
+      });
+      items.forEach(function(it){body(it);head(it)});counters();banner('');
+    },
+    reset:function(){
+      if(running){stopM=true;try{ctrlM.abort()}catch(e){}}
+      clearAll();
+      WS_CHK.forEach(function(id){var e=$(id);if(e)e.checked=(id==='oRn')});
+      ['vPre','vSuf','vNt','vNk','vAk','mNote'].forEach(function(id){var e=$(id);if(e)e.value=''});
+      ['Pre','Suf','Nt','Nk','Ak'].forEach(function(k){$('v'+k).hidden=true});
+      $('mType').value='photo';ctype='photo';
+      if(plat!=='adobe'){plat='adobe';applyPlat()}
+      setTool('meta');
+    }
+  };
 
   /* ---- Gemini ---- */
   function wc(t){return String(t||'').trim().split(/\s+/).filter(Boolean).length}
@@ -2572,6 +2607,30 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     }).catch(function(e){$('fzGrid').innerHTML='';st.items=[];idle();msg(e&&e.message||'Something went wrong. Please try again.','error')})
     .then(function(){st.busy=false;$('fzGo').disabled=false});
   }
+  /* ---- workspace: kept across refresh / closing the browser, cleared on logout (used by the workspace script at the end of the page) ---- */
+  var FZ_SEL=['fzOrder','fzType','fzAi','fzAge','fzNum'];
+  window.RZFinderWS={
+    snap:function(){
+      var f={};FZ_SEL.forEach(function(id){var e=$(id);if(e)f[id]=e.value});
+      return{mode:mode,q:$('fzQ').value,sel:f,items:st.items,label:st.label,id:st.id,shown:st.shown};
+    },
+    restore:function(s){
+      if(!s||st.items.length)return;
+      Object.keys(s.sel||{}).forEach(function(id){var e=$(id);if(e)e.value=s.sel[id]});
+      $('fzQ').value=s.q||'';
+      st.items=Array.isArray(s.items)?s.items:[];st.label=s.label||'';st.id=s.id||'';st.shown=s.shown||PAGE;
+      if(s.mode==='portfolio'||st.items.length){if(s.mode&&s.mode!=='saved')setMode(s.mode);try{if(document.activeElement)document.activeElement.blur()}catch(e){}}
+      if(st.items.length)draw();else idle();
+    },
+    reset:function(){
+      st.items=[];st.label='';st.id='';st.shown=PAGE;
+      $('fzQ').value='';
+      FZ_SEL.forEach(function(id){var e=$(id);if(!e)return;var k=0;for(var i=0;i<e.options.length;i++)if(e.options[i].defaultSelected){k=i;break}e.selectedIndex=k});
+      if(mode!=='search')setMode('search');
+      try{if(document.activeElement)document.activeElement.blur()}catch(e){}
+      clearView();idle();msg('');
+    }
+  };
   function setModeQuiet(m){mode=m;document.querySelectorAll('.fz-mode button').forEach(function(b){var on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});$('fzGo').textContent=m==='portfolio'?'Track':'Scan'}
   function run(body,ki){
     return fetch('https://api.apify.com/v2/acts/'+ACTOR+'/run-sync-get-dataset-items?timeout=300&clean=true',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEYS[ki]},body:JSON.stringify(body)})
@@ -2774,6 +2833,65 @@ a.addEventListener('click',function(e){e.preventDefault();var p=[].filter.call(d
   var raf=0,ev=null;
   document.addEventListener('pointermove',function(e){ev=e;if(raf)return;raf=requestAnimationFrame(function(){raf=0;var t=ev.target.closest&&ev.target.closest('.tg-spot');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(ev.clientX-r.left)+'px');t.style.setProperty('--my',(ev.clientY-r.top)+'px')})},{passive:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm);else arm();
+})();
+</script>
+<script>
+/* Workspace: the page state (uploaded files, generated metadata, options and inputs, Finder search) is saved in this browser
+   for the logged-in account, so a refresh, leaving the site or closing the browser brings it back.
+   Explicit logout clears it, so the next login starts fresh. API keys and permanent settings are not part of it. */
+(function(){
+  var DB='tg-ws',OS='ws',RK='cur',uid=null,ready=false,gen=0,lastSig='',busy=false;
+  function db(){return new Promise(function(ok,no){
+    try{var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore(OS)};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}catch(e){no(e)}})}
+  function tx(mode,fn){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction(OS,mode),q=fn(t.objectStore(OS));t.oncomplete=function(){ok(q&&q.result);d.close()};t.onerror=t.onabort=function(){no(t.error);d.close()}})})}
+  function load(){return tx('readonly',function(o){return o.get(RK)}).catch(function(){return null})}
+  function wipe(){gen++;lastSig='';return tx('readwrite',function(o){return o.delete(RK)}).catch(function(){})}
+  function snap(){
+    var m=window.RZMetaWS&&RZMetaWS.snap(),f=window.RZFinderWS&&RZFinderWS.snap();if(!m||!f)return null;
+    var sig=JSON.stringify([m.plat,m.tool,m.form,m.items.map(function(x){return[x.name,x.file.size,x.file.lastModified,x.data,x.err,x.newName,x.note,x.nameErr]}),f]);
+    return{sig:sig,v:{uid:uid,t:Date.now(),m:m,f:f}};
+  }
+  function save(){
+    if(!uid||!ready||busy)return;var s=snap();if(!s||s.sig===lastSig)return;
+    var g=gen;busy=true;
+    tx('readwrite',function(o){if(g!==gen)return;return o.put(s.v,RK)}).then(function(){if(g===gen)lastSig=s.sig},function(){}).then(function(){busy=false});
+  }
+  setInterval(save,1500);
+  window.addEventListener('pagehide',save);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save()});
+  function fresh(){
+    try{if(window.RZMetaWS)RZMetaWS.reset()}catch(e){}
+    try{if(window.RZFinderWS)RZFinderWS.reset()}catch(e){}
+  }
+  var started=false;
+  window.addEventListener('tg:auth',function(e){
+    var u=e.detail&&e.detail.user;
+    if(!u){uid=null;ready=false;return}      // signed out (not necessarily by the user): keep what is saved
+    if(uid===u.id)return;
+    var first=!started;started=true;uid=u.id;ready=false;
+    if(!first){ready=true;return}             // later switches are handled in tg:cloud
+    load().then(function(r){
+      if(uid!==u.id)return;
+      if(r&&r.uid===u.id){try{RZMetaWS.restore(r.m);RZFinderWS.restore(r.f)}catch(err){console.warn('[Tagvio] workspace could not be restored',err)}}
+      else if(r)wipe();
+      ready=true;
+    });
+  });
+  /* logging in as another account = a new login session: fresh state, switch ON again */
+  window.addEventListener('tg:cloud',function(e){
+    var d=e.detail||{};
+    if(d.replace||d.fresh){
+      if(d.replace){wipe();fresh()}
+      if(window.TGKeepReset)TGKeepReset();
+    }
+  });
+  /* explicit logout (auth.js calls RZClearKeys): clear the workspace, and set the switch back to ON for the next login */
+  var prev=window.RZClearKeys;
+  window.RZClearKeys=function(id){
+    try{if(prev)prev(id)}catch(err){}
+    uid=null;ready=false;wipe();fresh();
+    if(window.TGKeepReset)TGKeepReset();
+  };
 })();
 </script>
 <script src="supabase-2.119.2.js"></script>
