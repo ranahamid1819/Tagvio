@@ -30,7 +30,9 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="2.1";</script>
+<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="2.1";
+/* API keys stay only in the visitor's browser. The "Remember my keys on this device" switch decides: on = after logout the keys stay on this device (hidden) and come back at the next login; off (default) = logout removes them. */
+window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')==='1'}catch(e){return false}};</script>
 <script>document.documentElement.className+=" spa";try{if(localStorage.getItem("tg-auth"))document.documentElement.className+=" rz-in"}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tagvio","url":"https://tagvio.online/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","description":"Free AI tool that writes file names, titles, keywords and categories for Adobe Stock, Shutterstock and Freepik contributors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rana Hamid"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,6 +182,8 @@
   <div class="msg" id="keyMsg" role="status" hidden></div>
   <div class="klist" id="klist"></div>
   <p class="hint" id="kHint">Keys are saved in this browser, so you only add them once. Save up to 5 keys from any mix of services: Tagvio switches between them automatically, which is faster and avoids free-tier limits. Your images and video frames are sent to the service of the key in use; the original files never leave your device.</p>
+  <label class="mtg" style="margin-top:12px"><span>Remember my keys on this device</span><input type="checkbox" id="keepKeys" autocomplete="off"><i></i></label>
+  <p class="hint" id="keepHint" style="margin-top:6px">Only turn this on for your own personal device. Do not use it on an office, café or shared computer. If it is off, your keys are removed when you log out.</p>
   <div class="mt" id="gModelWrap"><label for="model">Gemini model</label>
     <select id="model">
       <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite (recommended)</option>
@@ -371,6 +375,8 @@
   </div>
   <div class="msg" id="fzKeyMsg" role="status" hidden></div>
   <div class="klist" id="fzKlist"></div>
+  <label class="mtg" style="margin-top:12px"><span>Remember my keys on this device</span><input type="checkbox" id="fzKeepKeys" autocomplete="off"><i></i></label>
+  <p class="hint" style="margin-top:6px">Only turn this on for your own personal device. If it is off, your keys are removed when you log out. This is the same setting as in AI API keys.</p>
 </section>
 <div class="zdf"><button class="btn p" id="fzKeyDone" type="button">Done</button></div>
 </dialog>
@@ -418,7 +424,8 @@
   <details><summary>Do I need to pay?</summary><p>No, Tagvio is free. You only need an API key. Gemini, Groq and OpenRouter give free keys. OpenAI is paid.</p></details>
   <details><summary>Where do I get a free API key?</summary><p>Get one from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> (the easiest), <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> or <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a>. Then open Tools, press API Keys and paste it. You only do this once.</p></details>
   <details><summary>Which files can I upload?</summary><p>JPG, PNG, SVG, MP4, MOV, EPS and AI, many at once. For EPS and AI, save the file with a preview in Illustrator. SVG files are read directly. Each marketplace accepts its own formats (for example Adobe Stock takes AI, EPS and SVG vectors, while Shutterstock takes EPS vectors), and Tagvio tells you when a file type is not accepted by the platform you selected.</p></details>
-  <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your keys stay in your browser, and are also saved to your account if you log in.</p></details>
+  <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your keys stay in your browser only. Tagvio never sends them to its servers.</p></details>
+  <details><summary>Do I need to add my keys again after I log out?</summary><p>By default, yes: when you log out, your keys are removed from your device, so nobody else using it can see them. If you are on your own personal device, turn on "Remember my keys on this device" in API Keys and your keys come back when you log in again. Do not turn it on for an office, café or shared computer. Your keys are never sent to Tagvio's servers, so on a new device you add them once.</p></details>
   <details><summary>Why add more than one key?</summary><p>More keys mean faster work and fewer stops from free limits. You can save up to 5, and Tagvio switches between them by itself.</p></details>
   <details><summary>What do the names look like?</summary><p>6 to 8 simple words joined by hyphens, like <b>rough-grey-concrete-grain-texture-background</b>.</p></details>
   <details><summary>I do not like a name. What can I do?</summary><p>Press New name to get a different one, or type your own.</p></details>
@@ -437,7 +444,7 @@
     <h3>Adobe Stock Finder</h3>
     <p>When you use Adobe Stock Finder, the keyword or contributor ID you type is sent directly from your browser to Apify, using your own Apify API key. Apify handles it under its own privacy policy. Tagvio never sees these requests. Your recent results are kept in your browser for 7 days. If you are logged in, scans you save are also stored in your account so you can open them on another device.</p>
     <h3>Your API keys and settings</h3>
-    <p>Your API keys, limits and preferences are saved in your browser's local storage. When you are logged in, your AI and Apify API keys are also saved in your account so they work on every device. Only you can read them, and Tagvio never uses them for anything else. You can delete them any time from API Keys, or by clearing your browser data. Logging out removes them from this browser.</p>
+    <p>Your API keys, limits and preferences are saved in your browser's local storage only. Your AI and Apify API keys are never sent to Tagvio's servers, so you add them once on each device you use. When you log out, your keys are removed from this device, unless you turned on “Remember my keys on this device” in API Keys. If you turned it on, the keys are hidden after logout and come back when you log in again, so only use it on your own personal device. You can delete your keys any time from API Keys, or by clearing your browser data.</p>
     <h3>Your account</h3>
     <p>To use the tools you create an account with your email and password or with Google. We store your name, email, profile photo (if you add one), your country (taken from your connection or device time zone, only visible to site admins), when you joined and when you last logged in and visited. Accounts are stored with Supabase. You can change your name and photo any time in your account menu, and ask us to delete your account by <a href="https://wa.me/8801824703687" target="_blank" rel="noopener noreferrer">WhatsApp message</a>.</p>
     <h3>Cookies and visit statistics</h3>
@@ -643,10 +650,8 @@ function loadKeys(){
     seen[k]=1;keys.push({k:k,p:pv,state:'ok',until:0,last:0});
   });
 }
-var keysDirty=false;
 function saveKeys(){
-  var list=keys.map(function(x){return{p:x.p,k:x.k}});
-  if(window.TG&&TG.cloudOn&&TG.cloudOn())TG.saveData({ai_keys:list});else keysDirty=true;   // also keep them in the account
+  var list=keys.map(function(x){return{p:x.p,k:x.k}});   // API keys are saved in this browser only, never sent to Tagvio's servers
   try{localStorage.setItem('rz-keys',JSON.stringify(list));localStorage.removeItem('rz-key');return true}catch(e){return false}
 }
 function mask(k){return k.length>10?k.slice(0,4)+' •••• '+k.slice(-4):'••••'}
@@ -1206,10 +1211,13 @@ try{var sm=localStorage.getItem('rz-model');if(sm){$('model').value=sm;if($('mod
 model=$('model').value;
 $('model').addEventListener('change',function(){model=this.value;try{localStorage.setItem('rz-model',model)}catch(e){}keys.forEach(function(x){if(x.p==='gemini'&&x.state==='model')x.state='ok'});kSig='';paintKeys()});
 
-/* keys belong to the logged-in session: no session = no keys */
+/* keys belong to the logged-in session: no session = no keys visible. After logout they are kept aside on this device for that account only (see the "Remember my keys on this device" switch). */
 function wipeKeys(){try{localStorage.removeItem('rz-keys');localStorage.removeItem('rz-key')}catch(e){}}
+function stashPut(uid,list){if(!uid)return;try{if(list&&list.length)localStorage.setItem('rz-keys-u-'+uid,JSON.stringify(list));else localStorage.removeItem('rz-keys-u-'+uid)}catch(e){}}
+function stashGet(uid){try{return uid?(JSON.parse(localStorage.getItem('rz-keys-u-'+uid)||'[]')||[]):[]}catch(e){return[]}}
 window.RZCore={vectorPreview:vectorPreview,isVector:isVector,isVideoName:isVideoName,tfetch:tfetch,callAI:callAI,nameLoop:nameLoop,checkName:checkName,clean:clean,repair:repair,resetRun:resetRun,SYS:SYS,keys:function(){return keys},paintKeys:function(){kSig='';paintKeys()},frames:frames,gapMs:gapMs,fmt:fmt};
-window.RZClearKeys=function(){
+window.RZClearKeys=function(uid){
+  if(window.TGKeep())stashPut(uid,keys.map(function(x){return{p:x.p,k:x.k}}));
   wipeKeys();keys=[];kSig='';
   try{$('key').value='';var d=$('keyDlg');if(d&&d.open)d.close()}catch(e){}
   try{paintKeys();setKeyMsg('','info')}catch(e){}
@@ -1226,19 +1234,38 @@ window.RZClearKeys=function(){
   });
   syncProv();
 })();
+/* "Remember my keys on this device" switch. Turning it off also deletes any keys already kept aside for logged-out accounts. */
+(function(){
+  var cbs=[$('keepKeys'),$('fzKeepKeys')].filter(Boolean);if(!cbs.length)return;
+  var on=false;try{on=localStorage.getItem('tg-keep-keys')==='1'}catch(e){}
+  cbs.forEach(function(c){c.checked=on});
+  cbs.forEach(function(cb){cb.addEventListener('change',function(){
+    cbs.forEach(function(c){c.checked=cb.checked});
+    try{
+      if(cb.checked)localStorage.setItem('tg-keep-keys','1');
+      else{
+        localStorage.removeItem('tg-keep-keys');
+        var del=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('rz-keys-u-')===0||k.indexOf('tg-apify-keys-u-')===0))del.push(k)}
+        del.forEach(function(k){localStorage.removeItem(k)});
+      }
+    }catch(e){}
+  })});
+})();
 loadKeys();paintKeys();
-/* keys saved in the account: load them on every device after login */
+/* API keys live in this browser only. Older versions also stored them in the account: on login they are moved to this device once and then deleted from the account. */
 window.addEventListener('tg:cloud',function(e){
   var d=e.detail||{};
   function norm(a){var out=[],seen={};(Array.isArray(a)?a:[]).forEach(function(x){if(x&&typeof x.k==='string'&&x.k&&PROV[x.p]&&!seen[x.k]&&out.length<MAXKEYS){seen[x.k]=1;out.push({p:x.p,k:x.k})}});return out}
-  var cl=norm(d.aiKeys),mine=d.replace?[]:keys.map(function(x){return{p:x.p,k:x.k}});
-  var list=(d.fresh||keysDirty)?norm(cl.concat(mine)):cl;keysDirty=false;
+  function plain(){return keys.map(function(x){return{p:x.p,k:x.k}})}
+  if(d.replace&&d.prev&&window.TGKeep())stashPut(d.prev,plain());   // another account used this browser before: keep its keys aside for that account
+  var legacy=norm(d.aiKeys);
+  var list=norm((d.replace?[]:plain()).concat(stashGet(d.uid),legacy));
   var old={};if(!d.replace)keys.forEach(function(x){old[x.k]=x});
   keys=list.map(function(x){return old[x.k]||{k:x.k,p:x.p,state:'ok',until:0,last:0}});
-  try{localStorage.setItem('rz-keys',JSON.stringify(list));localStorage.removeItem('rz-key')}catch(err){}
-  if(d.fresh||JSON.stringify(list)!==JSON.stringify(cl))TG.saveData({ai_keys:list});
+  var saved=false;try{localStorage.setItem('rz-keys',JSON.stringify(list));localStorage.removeItem('rz-key');saved=true}catch(err){}
+  if(saved){stashPut(d.uid,[]);if(Array.isArray(d.aiKeys)&&d.aiKeys.length&&window.TG&&TG.saveData)TG.saveData({ai_keys:[]})}   // the copy in the account is removed only after it is safe on this device
   kSig='';paintKeys();
-  if(keys.length)setKeyMsg(keys.length+(keys.length>1?' keys are':' key is')+' saved and active. You do not need to enter them again.','ok');else setKeyMsg('','info');
+  if(keys.length)setKeyMsg(keys.length+(keys.length>1?' keys are':' key is')+' saved in this browser and active. You do not need to enter them again here.','ok');else setKeyMsg('','info');
 });
 if(keys.length)setKeyMsg(keys.length+(keys.length>1?' keys are':' key is')+' saved and active. You do not need to enter them again.','ok');
 setInterval(paintKeys,1000);
@@ -2442,8 +2469,9 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   /* ---------- API keys ---------- */
   var KEYS=(function(){var k=LS.get(KEYS_LS);return Array.isArray(k)?k.filter(Boolean):[]})();
   var mask=function(k){return k.length>10?k.slice(0,4)+' •••• '+k.slice(-4):'••••'};
-  var shown={},keysDirty=false;
-  function pushKeys(){if(window.TG&&TG.cloudOn&&TG.cloudOn())TG.saveData({apify_keys:KEYS});else keysDirty=true}   // also keep them in the account
+  var shown={};   // Apify keys are saved in this browser only, never sent to Tagvio's servers
+  function stashPutA(uid,list){if(!uid)return;if(list&&list.length)LS.set(KEYS_LS+'-u-'+uid,list);else LS.del(KEYS_LS+'-u-'+uid)}
+  function stashGetA(uid){var v=uid?LS.get(KEYS_LS+'-u-'+uid):null;return Array.isArray(v)?v:[]}
   function pill(el){var n=KEYS.length;el.textContent=n?n+(n===1?' key active':' keys active'):'No key';el.className='pill '+(n?'ok':'wa')}
   function keyUI(){pill($('fzKeyPill'));pill($('fzKPill'))}
   function kmsg(t,kind){var m=$('fzKeyMsg');if(!t){m.hidden=true;return}m.hidden=false;m.className='msg'+(kind?' '+kind:'');m.textContent=t}
@@ -2459,7 +2487,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     var b=e.target.closest('button');if(!b)return;
     if(b.dataset.ks!=null){var i=+b.dataset.ks;shown[i]=!shown[i];klist();return}
     if(b.dataset.kc!=null){copy(KEYS[+b.dataset.kc],b);return}
-    if(b.dataset.kr!=null){KEYS.splice(+b.dataset.kr,1);shown={};LS.set(KEYS_LS,KEYS);pushKeys();keyUI();klist();kmsg('API key removed.','error');idle()}
+    if(b.dataset.kr!=null){KEYS.splice(+b.dataset.kr,1);shown={};LS.set(KEYS_LS,KEYS);keyUI();klist();kmsg('API key removed.','error');idle()}
   });
   var H=document.documentElement;
   function loggedIn(){return H.classList.contains('rz-in')}
@@ -2478,7 +2506,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     if(!v)return kmsg('Paste your API key first.','error');
     if(KEYS.indexOf(v)>-1)return kmsg('This key is already saved.','error');
     if(KEYS.length>=MAX_KEYS)return kmsg('You can save up to '+MAX_KEYS+' keys.','error');
-    KEYS.push(v);var ok=LS.set(KEYS_LS,KEYS);pushKeys();$('fzKey').value='';keyUI();klist();
+    KEYS.push(v);var ok=LS.set(KEYS_LS,KEYS);$('fzKey').value='';keyUI();klist();
     kmsg(ok?'API key saved.':'This browser cannot keep the key, so it works only until you reload.',ok?'ok':'er');msg('');idle();
   });
 
@@ -2629,20 +2657,21 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   $('fzMore').addEventListener('click',function(){st.shown+=PAGE;draw()});
   /* keys belong to the logged-in session: logging out removes the Apify keys and saved scans too */
   var prevClear=window.RZClearKeys;
-  window.RZClearKeys=function(){
-    try{if(prevClear)prevClear()}catch(e){}
+  window.RZClearKeys=function(uid){
+    if(window.TGKeep()&&uid)stashPutA(uid,KEYS);
+    try{if(prevClear)prevClear(uid)}catch(e){}
     KEYS=[];shown={};LS.del(KEYS_LS);savedList().forEach(function(s){LS.del(s.k)});
     try{closeKeys()}catch(e){}
     st.items=[];clearView();keyUI();idle();msg('');
   };
-  /* Apify keys and saved scans kept in the account: load them on every device after login */
+  /* Saved scans are kept in the account. Apify keys live in this browser only (older versions also stored them in the account: moved here once, then deleted there). */
   window.addEventListener('tg:cloud',function(e){
     var d=e.detail||{},T=window.TG;if(!T)return;
-    if(d.replace){KEYS=[];LS.del(KEYS_LS);savedList().forEach(function(s){LS.del(s.k)});st.items=[];clearView();msg('')}
-    var cl=[];(Array.isArray(d.apifyKeys)?d.apifyKeys:[]).forEach(function(k){if(typeof k==='string'&&k&&cl.indexOf(k)<0)cl.push(k)});cl=cl.slice(0,MAX_KEYS);
-    var list=cl.slice();if(d.fresh||keysDirty)KEYS.forEach(function(k){if(list.indexOf(k)<0)list.push(k)});
-    list=list.slice(0,MAX_KEYS);keysDirty=false;KEYS=list;shown={};LS.set(KEYS_LS,KEYS);
-    if(d.fresh||JSON.stringify(list)!==JSON.stringify(cl))T.saveData({apify_keys:KEYS});
+    if(d.replace){if(d.prev&&window.TGKeep())stashPutA(d.prev,KEYS);KEYS=[];LS.del(KEYS_LS);savedList().forEach(function(s){LS.del(s.k)});st.items=[];clearView();msg('')}
+    var legacy=[];(Array.isArray(d.apifyKeys)?d.apifyKeys:[]).forEach(function(k){if(typeof k==='string'&&k&&legacy.indexOf(k)<0)legacy.push(k)});
+    var list=[];[KEYS,stashGetA(d.uid),legacy].forEach(function(src){src.forEach(function(k){if(typeof k==='string'&&k&&list.indexOf(k)<0)list.push(k)})});
+    list=list.slice(0,MAX_KEYS);KEYS=list;shown={};
+    if(LS.set(KEYS_LS,KEYS)){stashPutA(d.uid,[]);if(Array.isArray(d.apifyKeys)&&d.apifyKeys.length)T.saveData({apify_keys:[]})}   // the copy in the account is removed only after it is safe on this device
     keyUI();try{if($('fzKeyDlg').open)klist()}catch(err){}idle();
     var now=Date.now(),keep={},want=[],gone=[];
     (d.scans||[]).forEach(function(m){
@@ -2748,7 +2777,7 @@ a.addEventListener('click',function(e){e.preventDefault();var p=[].filter.call(d
 })();
 </script>
 <script src="supabase-2.119.2.js"></script>
-<script src="auth.js?v=20261210-1"></script>
+<script src="auth.js?v=20261212-1"></script>
 <a class="fab fab-wa" href="https://wa.me/8801824703687" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span class="fabdot" aria-hidden="true"></span><span class="fabi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.3 8.4c0 3.3 3 6.3 6.3 6.3l.9-1.3-1.9-1-.9.7c-1-.4-2-1.4-2.4-2.4l.7-.9-1-1.9z" fill="currentColor" stroke-width="1"/></svg></span></a>
 </body>
 </html>

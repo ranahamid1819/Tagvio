@@ -414,7 +414,7 @@ async function logout() {
   if (!sb) return; var id = user && user.id;
   try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
   if (id) forgetAccount(id);
-  try { if (window.RZClearKeys) window.RZClearKeys(); } catch (e) {}
+  try { if (window.RZClearKeys) window.RZClearKeys(id); } catch (e) {}
   cloudUid = null; ls(OWN_KEY, null);
   toast('You are logged out.');
 }
@@ -554,7 +554,7 @@ async function pullCloud() {
     var owner = ls(OWN_KEY);
     cloudUid = uid;
     window.dispatchEvent(new CustomEvent('tg:cloud', { detail: {
-      uid: uid, fresh: !a.data, replace: !!owner && owner !== uid,
+      uid: uid, fresh: !a.data, replace: !!owner && owner !== uid, prev: owner || null,
       aiKeys: a.data ? a.data.ai_keys : null, apifyKeys: a.data ? a.data.apify_keys : null, scans: b.data || []
     } }));
     ls(OWN_KEY, uid);
