@@ -30,7 +30,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="2.1";
+<script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="2.2";
 /* API keys stay only in the visitor's browser. The "Remember my keys on this device" switch is ON for every new login session: ON = after logout the keys stay on this device (hidden) and come back at the next login; if the user turns it OFF, logout removes them, and it is ON again after the next login. */
 window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}catch(e){return true}};</script>
 <script>document.documentElement.className+=" spa";try{if(localStorage.getItem("tg-auth"))document.documentElement.className+=" rz-in"}catch(e){}</script>
@@ -38,7 +38,7 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212-1">
+<link rel="stylesheet" href="style.css?v=20261213-1">
 <link rel="stylesheet" href="auth.css?v=20261210-5">
 </head>
 <body>
@@ -154,7 +154,6 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}c
 <div id="tools" class="tw pg">
 <div class="wrap sh">
   <h2>Tools</h2>
-  <button type="button" class="tl-cur" id="toolName" aria-haspopup="dialog" title="Choose another tool"><span id="toolNameT">File Metadata</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 </div>
 <main class="wrap">
 <noscript><div class="bn error">JavaScript is required to use Tagvio.</div></noscript>
@@ -850,7 +849,7 @@ async function frames(item){
       var t=Math.min(d*ps[k],Math.max(d-.1,0));
       if(Math.abs(v.currentTime-t)>.05){
         await new Promise(function(ok){
-          var done=false,tm=setTimeout(fin,8000);
+          var done=false,tm=setTimeout(fin,30000);   // large videos can seek slowly
           function fin(){if(done)return;done=true;clearTimeout(tm);v.removeEventListener('seeked',fin);ok()}
           v.addEventListener('seeked',fin);v.currentTime=t;
         });
@@ -1862,6 +1861,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       });
       items.forEach(function(it){body(it);head(it)});counters();banner('');
     },
+    notice:function(t){banner(t,'info')},
     reset:function(){
       if(running){stopM=true;try{ctrlM.abort()}catch(e){}}
       clearAll();
@@ -2562,7 +2562,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     if(mode!=='saved')$('fzEmpty').hidden=!!has;
   }
   function setMode(m){
-    mode=m;
+    mode=m;if(m==='saved')seq++;
     document.querySelectorAll('.fz-mode button').forEach(function(b){var on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
     var q=$('fzQ');
     q.placeholder=m==='portfolio'?'Contributor ID or profile link, e.g. stock.adobe.com/contributor/123456':'Try: business meeting, watercolor flowers, cyberpunk city';
@@ -2579,6 +2579,35 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   function skeleton(n){var h='';for(var i=0;i<n;i++)h+='<div class="fz-sk"><div></div><p></p><p style="width:60%"></p></div>';return h}
 
   /* ---------- scan ---------- */
+  var seq=0;   // only the newest request may change the screen
+  function mapItems(j,id){
+    return (Array.isArray(j)?j:[]).filter(function(x){return x&&(x.assetId||x.id)}).map(function(x){
+      var kw=kwOf(x),aid=String(x.assetId||x.id),ati=x.assetTitle||x.title||'',aty=typeOf(x),dl=x.downloadCount!=null?x.downloadCount:x.downloads!=null?x.downloads:x.nbDownloads;
+      return {id:aid,ti:ati,u:linkOf(x,aid,ati,aty),da:String(x.createdAt||x.creationDate||x.uploadDate||'').slice(0,10),
+        dl:dl==null?0:+dl,th:x.thumb500Url||x.thumbUrl||x.thumbnailUrl||'',
+        nm:x.creatorName||x.author||'',cid:String(x.creatorId||x.creator_id||id||''),ty:aty,ai:aiOf(x,kw),kw:kw.slice(0,30)}});
+  }
+  /* download counts change all the time, so they are never stored with a saved scan */
+  function noStats(items){return items.map(function(i){var c={};for(var k in i)if(k!=='dl')c[k]=i[k];return c})}
+  function bodyFor(id,q,n){return id?{creatorId:+id,query:'',assetType:'all',order:'downloads',maxItems:n,timeoutSecs:280}:{query:q,assetType:'all',order:'downloads',maxItems:n,timeoutSecs:280}}
+  function openSaved(v){
+    if(st.busy){msg('Please wait for the current scan to finish.','info');return}
+    var my=++seq;
+    st.items=noStats(v.items);st.label=v.label;st.id=v.id||'';st.shown=PAGE;
+    setModeQuiet(st.id?'portfolio':'search');$('fzForm').hidden=false;$('fzQ').value=v.id||v.q||'';
+    draw();
+    if(!KEYS.length){msg('Saved files are shown without download counts. Add your Apify API key to load current numbers.','error');return}
+    var n=v.n||+$('fzNum').value,q=v.q||'';
+    if(!st.id&&!q){msg('This old saved scan cannot be refreshed. Run a new scan.','error');return}
+    st.busy=true;$('fzGo').disabled=true;msg('Loading current download numbers…','info');
+    run(bodyFor(st.id,q,n),0).then(function(j){
+      if(my!==seq)return;
+      var now={};mapItems(j,st.id).forEach(function(i){now[i.id]=i});
+      var missing=0;st.items=st.items.map(function(i){if(now[i.id])return now[i.id];missing++;return i});
+      msg('Current numbers loaded.'+(missing?' '+fmt(missing)+(missing===1?' file was':' files were')+' not in the new results, so no download count is shown.':''),'ok');draw();
+    }).catch(function(e){if(my===seq)msg('Could not load current numbers. '+(e&&e.message||''),'error')})
+    .then(function(){st.busy=false;$('fzGo').disabled=false});
+  }
   function scan(){
     if(st.busy)return;
     if(!loggedIn()){needLogin();return}
@@ -2588,23 +2617,19 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     if(mode==='portfolio'&&!id){msg('Enter a contributor ID or profile link.','error');return}
     if(!id&&q.length<2){msg('Type a keyword to search.','error');return}
     if(id&&mode==='search')setModeQuiet('portfolio');
-    var n=+$('fzNum').value,key=CACHE+(id?'p'+id:'k'+q.toLowerCase())+'_'+n,hit=LS.get(key);
+    var n=+$('fzNum').value,key=CACHE+(id?'p'+id:'k'+q.toLowerCase())+'_'+n;
     st.shown=PAGE;
-    if(hit&&hit.v===TYPEV&&Date.now()-hit.t<KEEP_H*3600e3){st.items=hit.items;st.label=hit.label;st.id=hit.id||'';msg('Saved result from '+day(hit.t)+'. No Apify credit used.','ok');return draw()}
-    var body=id?{creatorId:+id,query:'',assetType:'all',order:'downloads',maxItems:n,timeoutSecs:280}:{query:q,assetType:'all',order:'downloads',maxItems:n,timeoutSecs:280};
+    var my=++seq,body=bodyFor(id,q,n);   // every scan asks Apify again, so the numbers are current
     st.busy=true;$('fzGo').disabled=true;msg(id?'Scanning portfolio… a big portfolio can take a few minutes.':'Scanning…','info');
     $('fzEmpty').hidden=true;$('fzGrid').innerHTML=skeleton(8);$('fzStats').hidden=true;$('fzKw').hidden=true;$('fzProf').hidden=true;$('fzMore').hidden=true;
     run(body,0).then(function(j){
-      var items=(Array.isArray(j)?j:[]).filter(function(x){return x&&(x.assetId||x.id)}).map(function(x){
-        var kw=kwOf(x),aid=String(x.assetId||x.id),ati=x.assetTitle||x.title||'',aty=typeOf(x);
-        return {id:aid,ti:ati,u:linkOf(x,aid,ati,aty),da:String(x.createdAt||x.creationDate||x.uploadDate||'').slice(0,10),
-          dl:+(x.downloadCount||x.downloads||x.nbDownloads||0),th:x.thumb500Url||x.thumbUrl||x.thumbnailUrl||'',
-          nm:x.creatorName||x.author||'',cid:String(x.creatorId||x.creator_id||id||''),ty:aty,ai:aiOf(x,kw),kw:kw.slice(0,30)}});
+      if(my!==seq)return;
+      var items=mapItems(j,id);
       if(!items.length)throw new Error('No files found. Check the ID or keyword.');
       st.items=items;st.id=id||'';st.label=id?(items[0].nm?items[0].nm+' · ':'')+'ID '+id:'"'+q+'"';
-      store(key,{t:Date.now(),v:TYPEV,label:st.label,q:q,id:id||'',n:n,items:items});
+      store(key,{t:Date.now(),v:TYPEV,label:st.label,q:q,id:id||'',n:n,items:noStats(items)});
       msg('');draw();
-    }).catch(function(e){$('fzGrid').innerHTML='';st.items=[];idle();msg(e&&e.message||'Something went wrong. Please try again.','error')})
+    }).catch(function(e){if(my!==seq)return;$('fzGrid').innerHTML='';st.items=[];idle();msg(e&&e.message||'Something went wrong. Please try again.','error')})
     .then(function(){st.busy=false;$('fzGo').disabled=false});
   }
   /* ---- workspace: kept across refresh / closing the browser, cleared on logout (used by the workspace script at the end of the page) ---- */
@@ -2623,7 +2648,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
       if(st.items.length)draw();else idle();
     },
     reset:function(){
-      st.items=[];st.label='';st.id='';st.shown=PAGE;
+      seq++;st.items=[];st.label='';st.id='';st.shown=PAGE;
       $('fzQ').value='';
       FZ_SEL.forEach(function(id){var e=$(id);if(!e)return;var k=0;for(var i=0;i<e.options.length;i++)if(e.options[i].defaultSelected){k=i;break}e.selectedIndex=k});
       if(mode!=='search')setMode('search');
@@ -2645,7 +2670,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   }
 
   /* ---------- view ---------- */
-  var rate=function(i){return okDate(i.da)?i.dl/Math.max(1,(Date.now()-new Date(i.da))/MONTH):0};
+  var rate=function(i){return okDate(i.da)&&i.dl!=null?i.dl/Math.max(1,(Date.now()-new Date(i.da))/MONTH):0};
   function rows(){
     var t=$('fzType').value,a=$('fzAi').value,g=$('fzAge').value,o=$('fzOrder').value;
     var r=st.items.map(function(i){var c={};for(var k in i)c[k]=i[k];c.r=rate(i);return c}).filter(function(i){
@@ -2653,7 +2678,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
       if(a==='ai'&&!i.ai)return false;if(a==='non'&&i.ai)return false;
       if(g!=='any'){var d=ageDays(i.da);if(d==null)return false;if(g==='old1')return d>365;if(g==='old3')return d>1095;return d<=+g}
       return true});
-    var f={dl:function(x,y){return y.dl-x.dl},new:function(x,y){return String(y.da).localeCompare(String(x.da))},old:function(x,y){return (x.da||'9999').localeCompare(y.da||'9999')},rate:function(x,y){return y.r-x.r}}[o];
+    var f={dl:function(x,y){return (y.dl==null?-1:y.dl)-(x.dl==null?-1:x.dl)},new:function(x,y){return String(y.da).localeCompare(String(x.da))},old:function(x,y){return (x.da||'9999').localeCompare(y.da||'9999')},rate:function(x,y){return y.r-x.r}}[o];
     return r.sort(f);
   }
   function card(f,i){
@@ -2662,14 +2687,14 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
       '<div class="fz-th">'+(f.th?'<img loading="lazy" src="'+esc(f.th)+'" alt="'+esc(f.ti)+'" onerror="this.remove()">':'')+
         '<span class="fz-rk">#'+(i+1)+'</span><span class="fz-tags">'+(f.ai?'<i class="ai">Generative AI</i>':'<i class="non">Non-AI</i>')+(TL[f.ty]?'<i>'+TL[f.ty]+'</i>':'')+'</span></div>'+
       '<div class="fz-bd"><p class="fz-tt" title="'+esc(f.ti)+'">'+esc(f.ti||'Untitled')+'</p>'+
-        '<div class="fz-nums"><div><small>Downloads</small><b>'+fmt(f.dl)+'</b></div><div class="fz-upd" title="'+esc(agoYM(f.da))+'"><small>Uploaded</small><b>'+esc(day(f.da))+'</b><span>'+esc(agoYM(f.da))+'</span></div></div>'+
+        '<div class="fz-nums"><div><small>Downloads</small><b>'+(f.dl==null?'–':fmt(f.dl))+'</b></div><div class="fz-upd" title="'+esc(agoYM(f.da))+'"><small>Uploaded</small><b>'+esc(day(f.da))+'</b><span>'+esc(agoYM(f.da))+'</span></div></div>'+
         '<div class="fz-meta">'+(f.cid?'<button type="button" data-cid="'+esc(f.cid)+'" title="Track this portfolio">'+esc(f.nm||'Contributor')+' · '+esc(f.cid)+'</button>':'<span>'+esc(f.nm)+'</span>')+'<span class="fz-id">#'+esc(f.id)+'</span></div>'+
         '<div class="fz-act"><button type="button" data-copy="title" data-id="'+esc(f.id)+'">Copy title</button>'+(f.kw&&f.kw.length?'<button type="button" data-copy="kw" data-id="'+esc(f.id)+'">Copy tags</button>':'')+'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Open</a></div>'+
       '</div></article>';
   }
   function draw(){
     $('fzSaved').hidden=true;
-    var R=rows(),vis=R.slice(0,st.shown),tot=R.reduce(function(s,i){return s+i.dl},0),ai=R.filter(function(i){return i.ai}).length;
+    var R=rows(),vis=R.slice(0,st.shown),known=R.filter(function(i){return i.dl!=null}),tot=known.reduce(function(s,i){return s+i.dl},0),ai=R.filter(function(i){return i.ai}).length;
     $('fzEmpty').hidden=true;
     $('fzGrid').innerHTML=R.length?vis.map(card).join(''):'';
     if(!R.length)msg('No files match these filters. Try another type, upload time or AI setting.');
@@ -2677,7 +2702,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     var S=$('fzStats');S.hidden=false;
     var aiPct=R.length?Math.round(ai/R.length*100):0;
     S.innerHTML='<div class="fz-st"><small>Files</small><b>'+fmt(R.length)+'</b></div>'+
-      '<div class="fz-st"><small>Total downloads</small><b>'+fmt(tot)+'</b></div>'+
+      '<div class="fz-st"><small>Total downloads</small><b>'+(known.length||!R.length?fmt(tot):'–')+'</b></div>'+
       '<div class="fz-st fz-st-ai"><small>AI / Non-AI</small><b>'+fmt(ai)+' / '+fmt(R.length-ai)+'</b><div class="bar" title="'+aiPct+'% AI"><i style="width:'+aiPct+'%"></i></div></div>';
     var kws={};R.forEach(function(f){(f.kw||[]).forEach(function(k){k=k.toLowerCase();kws[k]=(kws[k]||0)+1})});
     var tk=Object.keys(kws).sort(function(a,b){return kws[b]-kws[a]}).slice(0,24),K=$('fzKw');
@@ -2693,17 +2718,14 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   function contribUrl(id,nm){nm=String(nm||'').trim();return nm?'https://stock.adobe.com/contributor/'+encodeURIComponent(id)+'/'+encodeURIComponent(nm.replace(/\s+/g,'-')):'https://stock.adobe.com/search?creator_id='+encodeURIComponent(id)}
   function savedView(){
     var l=savedList(),S=$('fzSaved');S.hidden=false;
-    if(!l.length){S.innerHTML='';$('fzEmpty').hidden=false;$('fzEmptyK').hidden=true;$('fzEmptyT').textContent='No saved scans yet';$('fzEmptyP').textContent='Every scan you run is saved here for 7 days. Opening one uses no Apify credit.';return}
+    if(!l.length){S.innerHTML='';$('fzEmpty').hidden=false;$('fzEmptyK').hidden=true;$('fzEmptyT').textContent='No saved scans yet';$('fzEmptyP').textContent='Every scan you run is saved here for 7 days. Opening one loads current download numbers and uses Apify credit.';return}
     $('fzEmpty').hidden=true;
     S.innerHTML=l.map(function(s){return '<div class="fz-sv"><div><b>'+esc(s.label||s.q)+'</b><small>'+fmt(s.items.length)+' files · '+esc(day(s.t))+' · '+esc(ago(new Date(s.t).toISOString()))+'</small></div><button class="btn p sm" type="button" data-open="'+esc(s.k)+'">Open</button><button class="btn sm dg" type="button" data-del="'+esc(s.k)+'">Delete</button></div>'}).join('');
   }
   $('fzSaved').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     if(b.dataset.del){LS.del(b.dataset.del);if(window.TG&&TG.scanDel)TG.scanDel([b.dataset.del]);savedView();return}
-    var v=LS.get(b.dataset.open);if(!v)return;
-    st.items=v.items;st.label=v.label;st.id=v.id||'';st.shown=PAGE;
-    setModeQuiet(st.id?'portfolio':'search');$('fzForm').hidden=false;$('fzQ').value=v.id||v.q||'';
-    msg('Saved scan from '+day(v.t)+'. No Apify credit used.','ok');draw();
+    var v=LS.get(b.dataset.open);if(v&&v.items)openSaved(v);
   });
   $('fzGrid').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
@@ -2782,9 +2804,9 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     e.preventDefault();
     if(a.id==='startFree'&&!isIn()){if(window.RZAuth&&RZAuth.open)RZAuth.open('up','Create a free account or log in to start using the tools.');return}
     if(a.dataset.tool){go(a.dataset.tool);return}
+    if(location.hash==='#tools'){window.scrollTo(0,0);return}   // already inside Tools: the tabs switch tools
     openPick();
   },true);
-  document.getElementById('toolName').addEventListener('click',openPick);
   d.querySelectorAll('.tp-opt').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tool)})});
   document.getElementById('tpX').addEventListener('click',function(){d.close()});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
@@ -2836,56 +2858,102 @@ a.addEventListener('click',function(e){e.preventDefault();var p=[].filter.call(d
 })();
 </script>
 <script>
-/* Workspace: the page state (uploaded files, generated metadata, options and inputs, Finder search) is saved in this browser
-   for the logged-in account, so a refresh, leaving the site or closing the browser brings it back.
-   Explicit logout clears it, so the next login starts fresh. API keys and permanent settings are not part of it. */
+/* Workspace
+   Uploaded files (with their results) and the Finder screen survive a page refresh only. Closing the tab or browser,
+   leaving the site, logging out or logging in starts clean. Options are kept per account in this browser. */
 (function(){
-  var DB='tg-ws',OS='ws',RK='cur',uid=null,ready=false,gen=0,lastSig='',busy=false;
+  var DB='tg-ws',OS='ws',uid=null,ready=false,gen=0,lastSig='',busy=false,again=false;
+  var BIG=300*1048576,TOTAL=1024*1048576,told=false;
+  var SS={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+  var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+  var reloaded=!!SS.get('tg-ws-tab')&&(document.wasDiscarded||(nav==='reload'&&Date.now()-Number(SS.get('tg-ws-bye'))<60000));
+  var tab=reloaded?SS.get('tg-ws-tab'):Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  SS.set('tg-ws-tab',tab);
+  var keys=new WeakMap(),stored={},failed=new WeakSet(),n=0;
   function db(){return new Promise(function(ok,no){
     try{var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore(OS)};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}catch(e){no(e)}})}
   function tx(mode,fn){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction(OS,mode),q=fn(t.objectStore(OS));t.oncomplete=function(){ok(q&&q.result);d.close()};t.onerror=t.onabort=function(){no(t.error);d.close()}})})}
-  function load(){return tx('readonly',function(o){return o.get(RK)}).catch(function(){return null})}
-  function wipe(){gen++;lastSig='';return tx('readwrite',function(o){return o.delete(RK)}).catch(function(){})}
-  function snap(){
-    var m=window.RZMetaWS&&RZMetaWS.snap(),f=window.RZFinderWS&&RZFinderWS.snap();if(!m||!f)return null;
-    var sig=JSON.stringify([m.plat,m.tool,m.form,m.items.map(function(x){return[x.name,x.file.size,x.file.lastModified,x.data,x.err,x.newName,x.note,x.nameErr]}),f]);
-    return{sig:sig,v:{uid:uid,t:Date.now(),m:m,f:f}};
-  }
+  function get(k){return tx('readonly',function(o){return o.get(k)}).catch(function(){return null})}
+  /* removes the stored files of tabs that are no longer open (and of this tab, unless it was refreshed) */
+  function drop(test){return tx('readwrite',function(o){var r=o.openKeyCursor();r.onsuccess=function(){var c=r.result;if(!c)return;if(test(String(c.key)))o.delete(c.key);c.continue()}}).catch(function(){})}
+  function mine(k){return k===tab+'|s'||k.indexOf(tab+'|f')===0}
+  var swept=new Promise(function(done){
+    function sweep(live){drop(function(k){var t=k.split('|')[0];return t===tab?!reloaded:live.indexOf(t)<0}).then(done)}
+    if(!(navigator.locks&&navigator.locks.query))return sweep([]);
+    navigator.locks.request('tg-ws-'+tab,function(){return new Promise(function(){})});
+    navigator.locks.query().then(function(q){sweep((q.held||[]).map(function(l){return l.name.slice(6)}))},function(){sweep([])});
+  });
+  function wipe(){gen++;lastSig='';stored={};keys=new WeakMap();return drop(mine)}
+  function optKey(){return 'tg-form-'+uid}
+  function options(){try{return JSON.parse(localStorage.getItem(optKey()))}catch(e){return null}}
+  function applyOptions(){var o=options();if(o&&window.RZMetaWS)RZMetaWS.restore({plat:o.plat,tool:o.tool,form:o.form,items:[]})}
+  function tooBig(){if(!told){told=true;RZMetaWS.notice('Some very large files work as usual, but this browser will not keep them if you refresh the page.')}}
   function save(){
-    if(!uid||!ready||busy)return;var s=snap();if(!s||s.sig===lastSig)return;
+    if(!uid||!ready)return;if(busy){again=true;return}
+    var m=window.RZMetaWS&&RZMetaWS.snap(),f=window.RZFinderWS&&RZFinderWS.snap();if(!m||!f)return;
+    try{localStorage.setItem(optKey(),JSON.stringify({plat:m.plat,tool:m.tool,form:m.form}))}catch(e){}
+    var total=0,put=[],items=[];
+    m.items.forEach(function(x){
+      var file=x.file;if(failed.has(file))return;
+      if(file.size>BIG||total+file.size>TOTAL){tooBig();return}
+      total+=file.size;
+      var k=keys.get(file);if(!k){k=tab+'|f'+Date.now()+'-'+(++n);keys.set(file,k)}
+      if(!stored[k])put.push({k:k,file:file});
+      var c={};for(var p in x)if(p!=='file')c[p]=x[p];c.key=k;items.push(c);
+    });
+    var state={uid:uid,m:{plat:m.plat,tool:m.tool,form:m.form,items:items},f:f};
+    var sig=JSON.stringify(state);if(sig===lastSig&&!put.length)return;
     var g=gen;busy=true;
-    tx('readwrite',function(o){if(g!==gen)return;return o.put(s.v,RK)}).then(function(){if(g===gen)lastSig=s.sig},function(){}).then(function(){busy=false});
+    /* each file is written once; later changes only rewrite the small state record */
+    put.reduce(function(p,x){return p.then(function(){
+      if(g!==gen)return;
+      return tx('readwrite',function(o){if(g===gen)o.put(x.file,x.k)}).then(function(){if(g===gen)stored[x.k]=1},function(){failed.add(x.file);tooBig()});
+    })},Promise.resolve()).then(function(){
+      var live={};items.forEach(function(i){live[i.key]=1});
+      return tx('readwrite',function(o){
+        if(g!==gen)return;o.put(state,tab+'|s');
+        Object.keys(stored).forEach(function(k){if(!live[k]){o.delete(k);delete stored[k]}});
+      });
+    }).then(function(){if(g===gen)lastSig=sig},function(){}).then(function(){busy=false;if(again){again=false;save()}});
   }
   setInterval(save,1500);
-  window.addEventListener('pagehide',save);
+  window.addEventListener('pagehide',function(){SS.set('tg-ws-bye',String(Date.now()));save()});
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save()});
   function fresh(){
     try{if(window.RZMetaWS)RZMetaWS.reset()}catch(e){}
     try{if(window.RZFinderWS)RZFinderWS.reset()}catch(e){}
   }
+  /* coming back with the Back button can revive the old page from memory: start clean */
+  window.addEventListener('pageshow',function(e){if(e.persisted){var r=ready;ready=false;wipe();fresh();ready=r;if(uid)applyOptions()}});
+  function restore(id){
+    return swept.then(function(){return reloaded?get(tab+'|s'):null}).then(function(r){
+      if(uid!==id)return;
+      if(!r||r.uid!==id){if(r)wipe();applyOptions();return}
+      return Promise.all(r.m.items.map(function(i){return get(i.key).then(function(file){
+        if(!file)return null;i.file=file;keys.set(file,i.key);stored[i.key]=1;return i})})).then(function(list){
+        if(uid!==id)return;
+        r.m.items=list.filter(Boolean);RZMetaWS.restore(r.m);RZFinderWS.restore(r.f);
+      });
+    });
+  }
   var started=false;
   window.addEventListener('tg:auth',function(e){
     var u=e.detail&&e.detail.user;
-    if(!u){uid=null;ready=false;return}      // signed out (not necessarily by the user): keep what is saved
+    if(!u){if(uid){uid=null;ready=false;wipe();fresh()}return}   // signed out, also when the session ends by itself
     if(uid===u.id)return;
     var first=!started;started=true;uid=u.id;ready=false;
-    if(!first){ready=true;return}             // later switches are handled in tg:cloud
-    load().then(function(r){
-      if(uid!==u.id)return;
-      if(r&&r.uid===u.id){try{RZMetaWS.restore(r.m);RZFinderWS.restore(r.f)}catch(err){console.warn('[Tagvio] workspace could not be restored',err)}}
-      else if(r)wipe();
-      ready=true;
-    });
+    if(!first){wipe();fresh();applyOptions();ready=true;return}   // a new login: uploaded files and Finder start clean
+    restore(u.id).catch(function(err){console.warn('[Tagvio] workspace could not be restored',err)}).then(function(){if(uid===u.id)ready=true});
   });
   /* logging in as another account = a new login session: fresh state, switch ON again */
   window.addEventListener('tg:cloud',function(e){
     var d=e.detail||{};
     if(d.replace||d.fresh){
-      if(d.replace){wipe();fresh()}
+      if(d.replace){wipe();fresh();if(uid)applyOptions()}
       if(window.TGKeepReset)TGKeepReset();
     }
   });
-  /* explicit logout (auth.js calls RZClearKeys): clear the workspace, and set the switch back to ON for the next login */
+  /* explicit logout (auth.js calls RZClearKeys): remove uploaded files, and set the switch back to ON for the next login */
   var prev=window.RZClearKeys;
   window.RZClearKeys=function(id){
     try{if(prev)prev(id)}catch(err){}

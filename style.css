@@ -1641,7 +1641,6 @@ details p{font-size:var(--t2);padding:0 18px 16px}
 @media (max-width:640px){#fzKeyBtn{width:100%;justify-content:space-between}.fz-sv{flex-wrap:wrap}}
 
 /* ===== v24: Tools picker popup + current tool name ===== */
-#tools .tsw{display:none}
 .tl-cur{display:inline-flex;align-items:center;gap:6px;margin:2px 0 18px;padding:4px 12px 4px 0;border:0;background:none;color:var(--ac);font:600 var(--t3) var(--fb);cursor:pointer;border-radius:6px}
 .tl-cur:hover{text-decoration:underline;text-underline-offset:4px}
 .tl-cur svg{transition:transform .2s}
