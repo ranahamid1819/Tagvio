@@ -1833,7 +1833,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     items.forEach(head);
   }
   $('mClr').addEventListener('click',function(){clearAll()});
-  function clearAll(){items.forEach(function(it){it.removed=true;try{URL.revokeObjectURL(it.url)}catch(e){}});items=[];$('mList').textContent='';banner('');counters()}
+  function clearAll(){items.forEach(function(it){it.removed=true;try{URL.revokeObjectURL(it.url)}catch(e){}});items=[];lastCsv='';$('mList').textContent='';banner('');counters()}
 
   /* ---- workspace: kept across refresh / closing the browser, cleared on logout (used by the workspace script at the end of the page) ---- */
   var WS_CHK=['oRn','oWb','oTb','oPre','oSuf','oNt','oNk','oAk'],WS_VAL=['vPre','vSuf','vNt','vNk','vAk','mNote','mType'];
@@ -2373,9 +2373,33 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.rel='noopener';
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},60000);
   }
+  // Final file names for a whole batch, with the same duplicate handling as Download All (-2, -3 …)
+  function batchNames(list){
+    var used={},map=new Map();
+    list.forEach(function(x){
+      var nm=outName(x),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
+      while(used[nm.toLowerCase()]){nm=b0+'-'+(++k2)+e0}
+      used[nm.toLowerCase()]=1;map.set(x,nm);
+    });
+    return map;
+  }
+  var lastCsv='';  // text of the last CSV saved by a single-file download; the same CSV is not saved again
+  // Single file download: the chosen file + ONE CSV that holds the metadata of every file in this batch that has it
   async function dlOne(it,b){
     var t=b.textContent;b.disabled=true;b.textContent='Preparing…';
-    try{var on=outName(it);var bl=await embed(it,plat);saveBlob(bl,on);hFinal(it);it._dlName=on;await sleep(500);saveBlob(new Blob([csv(plat,[it],true)],{type:'text/csv;charset=utf-8'}),(slug(baseOf(it.name))||'file')+'-'+PL[plat].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');banner(it.vector?(bl!==it.file?'Saved '+on+' with title, description and keywords written inside. The CSV has the same data.':'Saved '+on+'. This file could not take the metadata safely, so it is your original, only renamed. Upload the CSV with it: the CSV holds its metadata under this same file name.'):(it.video?'Saved '+on+'. If the video could not take the metadata safely it is your original, only renamed. The CSV always has the full metadata.':'Saved '+on+' with title, description and keywords written inside.'),'ok')}
+    try{
+      var pk=plat;
+      var list=items.filter(function(x){return x.data[pk]&&!x.vecErr});
+      if(list.indexOf(it)<0)list.push(it);
+      var names=batchNames(list),on=names.get(it);
+      var bl=await embed(it,pk);saveBlob(bl,on);it._dlName=on;
+      list.forEach(function(x){hFinal(x)});
+      await sleep(500);
+      var ctext=csv(pk,list,true,names),fresh=(pk+'|'+ctext)!==lastCsv;
+      if(fresh){saveBlob(new Blob([ctext],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');lastCsv=pk+'|'+ctext}
+      var more=!fresh?' The CSV was already saved earlier, so it was not downloaded again.':list.length>1?' The CSV has the metadata of all '+list.length+' files in this batch.':' The CSV has the same data.';
+      banner(it.vector?(bl!==it.file?'Saved '+on+' with title, description and keywords written inside.'+more:'Saved '+on+'. This file could not take the metadata safely, so it is your original, only renamed. Upload the CSV with it: the CSV holds its metadata under this same file name.'+(fresh?(list.length>1?' The CSV also lists all '+list.length+' files in this batch.':''):' The CSV was already saved earlier.')):(it.video?'Saved '+on+'. If the video could not take the metadata safely it is your original, only renamed. The CSV always has the full metadata.'+(fresh?(list.length>1?' It lists all '+list.length+' files in this batch.':''):' The CSV was already saved earlier.'):'Saved '+on+' with title, description and keywords written inside.'+more),'ok');
+    }
     catch(e){banner('Could not prepare this file. Try again.','error')}
     b.textContent=t;b.disabled=false;
   }
@@ -2423,9 +2447,9 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     if(it.video)c=c.map(function(x){return SS_VMAP[x]||x});
     return c.filter(function(x,i,r){return x&&r.indexOf(x)===i}).slice(0,2);
   }
-  function csv(pk,list,useDl){
+  function csv(pk,list,useDl,names){
     var sep=pk==='freepik'?';':',',rows=[];
-    function nm(it){return useDl&&it._dlName?it._dlName:outName(it)}
+    function nm(it){return names&&names.get(it)?names.get(it):(useDl&&it._dlName?it._dlName:outName(it))}
     if(pk==='adobe'){
       rows.push(['Filename','Title','Keywords','Category','Releases']);
       list.forEach(function(it){var d=it.data.adobe,c=d.categories&&d.categories[0];rows.push([nm(it),adobeText(d.title),d.keywords.join(', '),c?ADOBE_CATS.indexOf(c)+1:'',''])});
