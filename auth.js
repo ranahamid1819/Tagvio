@@ -413,7 +413,7 @@ async function switchTo(id) {
 async function logout() {
   if (!sb) return; var id = user && user.id;
   try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
-  if (id) forgetAccount(id);
+  setAccounts([]);   // logging out ends every login saved in this browser (the current account and the ones added for switching)
   try { if (window.RZClearKeys) window.RZClearKeys(id); } catch (e) {}
   cloudUid = null; ls(OWN_KEY, null);
   toast('You are logged out.');
@@ -516,6 +516,7 @@ async function onAuth(ev, s) {
   if (ev === 'PASSWORD_RECOVERY') { user = s && s.user; openDialog('reset'); }
   user = (s && s.user) || null;
   if (user) {
+    if (!isolate(user.id)) return;
     H.classList.add('rz-in');
     if (user.id !== lastUid || ev === 'USER_UPDATED') {
       var isNew = user.id !== lastUid;
@@ -538,6 +539,25 @@ async function onAuth(ev, s) {
   if (!ready) { ready = true; track(); }
   window.dispatchEvent(new CustomEvent('tg:auth', { detail: { user: user, admin: admin } }));
   if (admin && location.hash === '#admin' && !window.TGAdmin) loadAdmin();   // once admin.js is loaded it reacts to tg:auth by itself
+}
+
+/* ---------- one account's data is never used by another ---------- */
+var tabUid = null;   // the last account this tab has shown
+function isolate(id) {
+  var own = ls(OWN_KEY);   // whose data is active in this browser
+  // another tab has already switched accounts: this tab still holds the old account in memory, so start it again
+  if (tabUid && tabUid !== id && own === id) { location.reload(); return false; }
+  try {   // the old shared name history moves, once, to the account that was last used here
+    var old = localStorage.getItem('tg-history');
+    if (old) {
+      var k = 'tg-history-' + (own || id);
+      localStorage.removeItem('tg-history');
+      if (!localStorage.getItem(k)) { try { localStorage.setItem(k, old); } catch (e) { localStorage.setItem('tg-history', old); } }
+    }
+  } catch (e) {}
+  if (own && own !== id && window.RZClearKeys) { try { window.RZClearKeys(own); } catch (e) {} }
+  ls(OWN_KEY, id); tabUid = id;
+  return true;
 }
 
 /* ---------- saved data in the account: API keys + Finder scans (any device) ---------- */
@@ -680,7 +700,7 @@ function joinPresence() {
 var adminLoading = null;
 function loadAdmin() {
   if (window.TGAdmin) { window.TGAdmin.show(); return; }
-  if (!adminLoading) adminLoading = loadScript('admin.js?v=20261202-1').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
+  if (!adminLoading) adminLoading = loadScript('admin.js?v=20261224-2').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
 }
 
 /* ---------- tools are for logged-in users ---------- */

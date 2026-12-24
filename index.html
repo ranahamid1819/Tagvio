@@ -617,7 +617,7 @@ async function tfetch(url,opt,ms,outer){
 // To add another OpenAI-compatible service, add one entry here.
 var PROV={
   gemini:{name:'Google Gemini',short:'Gemini',link:'https://aistudio.google.com/apikey',note:'Free tier from Google, no card needed. The best choice for most people.'},
-  groq:{name:'Groq',short:'Groq',base:'https://api.groq.com/openai/v1',link:'https://console.groq.com/keys',gap:2500,models:['meta-llama/llama-4-scout-17b-16e-instruct','qwen/qwen3.6-27b','meta-llama/llama-4-maverick-17b-128e-instruct'],note:'Free plan with daily limits and very fast answers, no card needed.'},
+  groq:{name:'Groq',short:'Groq',base:'https://api.groq.com/openai/v1',link:'https://console.groq.com/keys',gap:2500,models:['qwen/qwen3.8-27b'],note:'Free plan with daily limits and very fast answers, no card needed.'},
   openrouter:{name:'OpenRouter',short:'OpenRouter',base:'https://openrouter.ai/api/v1',link:'https://openrouter.ai/settings/keys',gap:3500,models:['openrouter/free','nvidia/nemotron-3.5-super-vl:free'],note:'Free models (names ending in :free). About 50 free requests a day per account.'},
   xai:{name:'xAI Grok',short:'Grok',base:'https://api.x.ai/v1',link:'https://console.x.ai',gap:1500,models:['grok-4.3'],note:'New accounts usually get free credits; after that it is paid.'},
   openai:{name:'OpenAI',short:'OpenAI',base:'https://api.openai.com/v1',link:'https://platform.openai.com/api-keys',gap:1000,models:['gpt-5-mini','gpt-4.1-mini'],note:'No free tier. You pay for what you use.'}
@@ -625,6 +625,8 @@ var PROV={
 var PORDER=['gemini','groq','openrouter','xai','openai'];
 var pmodels={};
 try{pmodels=JSON.parse(localStorage.getItem('rz-pmodels')||'{}')||{}}catch(e){pmodels={}}
+// Groq has shut these down: a browser that saved one of them falls back to the current default.
+if(['meta-llama/llama-4-scout-17b-16e-instruct','meta-llama/llama-4-maverick-17b-128e-instruct','qwen/qwen3.6-27b'].indexOf(pmodels.groq)>-1)delete pmodels.groq;
 function modelOf(p){return p==='gemini'?model:(pmodels[p]||PROV[p].models[0])}
 function guessProv(k){
   if(/^gsk_/.test(k))return'groq';if(/^sk-or-/.test(k))return'openrouter';if(/^xai-/.test(k))return'xai';
@@ -655,6 +657,7 @@ function keyStatus(x){
   if(x.state==='invalid')return['Invalid','er'];
   if(x.state==='dead')return['Daily limit reached','er'];
   if(x.state==='model')return['Model not available','er'];
+  if(x.state==='denied')return['Permission denied','er'];
   if(x.until>now)return['Cooling '+Math.ceil((x.until-now)/1000)+'s','wa'];
   return['Active','ok'];
 }
@@ -667,7 +670,7 @@ function paintKeys(){
     var r=document.createElement('div');r.className='kr';
     var n=document.createElement('span');n.className='kn';n.textContent=PROV[x.p].short;n.title=PROV[x.p].name+' · key '+(i+1);
     var v=document.createElement('span');v.className='kv'+(x.show?' open':'');v.textContent=x.show?x.k:mask(x.k);
-    var p=document.createElement('span');p.className='pill '+st[i][1];p.textContent=st[i][0];
+    var p=document.createElement('span');p.className='pill '+st[i][1];p.textContent=st[i][0];if(x.why&&x.state!=='ok')p.title=x.why;
     var sh=document.createElement('button');sh.type='button';sh.className='btn sm';sh.textContent=x.show?'Hide':'Show';
     sh.setAttribute('aria-label',(x.show?'Hide':'Show')+' key '+(i+1));
     sh.onclick=function(){x.show=!x.show;v.textContent=x.show?x.k:mask(x.k);v.classList.toggle('open',x.show);sh.textContent=x.show?'Hide':'Show'};
@@ -701,6 +704,17 @@ function setKeyMsg(text,type){
   m.className='msg '+(type||'');m.innerHTML=(type==='ok'?ICON_OK:ICON_I);
   var s=document.createElement('span');s.textContent=text;m.appendChild(s);m.hidden=false;
 }
+// What a refusal is about: the key itself, access to the model, the account's permission, or this one request.
+var KEYBAD=/API_KEY_INVALID|API_KEY_EXPIRED|invalid_api_key|(invalid|incorrect|expired|revoked|leaked|unknown|wrong)[ _-]*(x-)?api[ _-]*key|api[ _-]*key[ _-]*(provided )?(is |was |has been )?(not valid|invalid|expired|revoked|disabled|not found|reported as leaked)|no auth credentials/i;
+function errKind(status,msg,code){
+  var t=msg+' '+(code||'');
+  if(status===401||((status===400||status===403)&&KEYBAD.test(t)))return'key';
+  if(status!==403)return'';
+  if(/flagged|moderation|content[ _]policy|safety/i.test(t))return'content';
+  if(/model/i.test(t)&&/access|permission|allow|blocked|not available|not found|does not exist|restricted|not enabled|terms/i.test(t))return'model';
+  return'permission';
+}
+var lastVerify='';
 async function verifyKey(pv,k){
   try{
     var r;
@@ -709,8 +723,9 @@ async function verifyKey(pv,k){
     if(r.ok)return'ok';
     var j=null;try{j=await r.json()}catch(e){}
     var m=(j&&j.error&&(j.error.message||j.error))||'';if(typeof m!=='string')m='';
-    if(r.status===401)return'invalid';
-    if((r.status===400||r.status===403)&&/key|auth|token/i.test(m))return'invalid';
+    var kind=errKind(r.status,m+' '+JSON.stringify((j&&j.error&&j.error.details)||''),j&&j.error&&j.error.code);
+    if(kind==='key')return'invalid';
+    if(kind==='model'||kind==='permission'){lastVerify=m||('HTTP '+r.status);return'denied'}
     return'unknown';
   }catch(e){return'unknown'}
 }
@@ -744,7 +759,7 @@ async function addKey(raw){
   keys.push({k:raw,p:pv,state:'ok',until:0,last:0});
   var ok=saveKeys();
   $('key').value='';kSig='';paintKeys();
-  var tail=(moved?' This looks like a '+PROV[pv].name+' key, so it was saved for '+PROV[pv].name+'.':'')+(v==='unknown'?' (Could not verify it right now.)':'');
+  var tail=(moved?' This looks like a '+PROV[pv].name+' key, so it was saved for '+PROV[pv].name+'.':'')+(v==='unknown'?' (Could not verify it right now.)':'')+(v==='denied'?' But '+PROV[pv].name+' answered the check with a permission error (the key itself was not rejected): '+lastVerify.slice(0,160):'');
   if(ok)setKeyMsg('Saved. '+PROV[pv].name+' key is active.'+tail,'ok');
   else setKeyMsg('Key added for this session, but this browser blocks saving, so you may need to paste it again next time.','info');
   return true;
@@ -763,10 +778,20 @@ function repair(n){
   while(w.length>4&&SMALL[w[w.length-1]])w.pop();
   return w.join('-');
 }
-function checkName(n,bg,o,seen){
+// Adobe Stock's CSV allows 30 characters for a file name, extension included: cut at a word boundary.
+function fitName(n,max){
+  if(n.length<=max)return n;
+  var c=n.slice(0,max+1),i=Math.max(c.lastIndexOf('-'),c.lastIndexOf('_'),c.lastIndexOf(' '));
+  var r=i>2?c.slice(0,i):n.slice(0,max),prev;
+  do{prev=r;r=r.replace(/[-_ .]+$/,'').replace(/-(a|an|the|of|on|with|in|over|across|through|and)$/,'')}while(r!==prev);
+  return r||n.slice(0,max);
+}
+// max: only set for Adobe Stock, where a short name (2 to 5 words) replaces the 6 to 8 word rule
+function checkName(n,bg,o,seen,max){
   var H=function(m){return{hard:true,msg:m}};
-  if(!/^[a-z]+(-[a-z]+){5,7}$/.test(n))return H('needs 6–8 words using only a–z and single hyphens');
-  if(n.length>MAXLEN)return H('longer than '+MAXLEN+' characters');
+  if(max){if(!/^[a-z]+(-[a-z]+){1,4}$/.test(n))return H('needs 2–5 short words using only a–z and single hyphens')}
+  else if(!/^[a-z]+(-[a-z]+){5,7}$/.test(n))return H('needs 6–8 words using only a–z and single hyphens');
+  if(n.length>(max||MAXLEN))return H('longer than '+(max||MAXLEN)+' characters');
   var w=n.split('-');
   if(SMALL[w[0]]||SMALL[w[w.length-1]])return H('starts or ends with a small word');
   var b=w.filter(function(x){return BAD[x]})[0];if(b)return H('contains the forbidden word "'+b+'"');
@@ -1073,7 +1098,7 @@ async function pickKey(o){
   for(;;){
     if(o.isStopped())throw stopErr();
     var live=keys.filter(function(x){return x.state==='ok'});
-    if(!live.length)throw fatal(keys.length?'None of your saved keys can be used right now (invalid, model not available or daily limit reached). Add another key or change the model.':'Add an API key first.');
+    if(!live.length)throw fatal(keys.length?'None of your saved keys can be used right now. '+keys.map(function(x,i){return 'Key '+(i+1)+' ('+PROV[x.p].short+'): '+keyStatus(x)[0]+(x.why&&x.state!=='dead'?' ['+x.why.slice(0,140)+']':'')}).join('; ')+'.':'Add an API key first.');
     var best=null,bt=0;
     live.forEach(function(x){var t=Math.max(x.last+gapOf(x.p),x.until);if(!best||t<bt){best=x;bt=t}});
     var w=bt-Date.now();
@@ -1101,6 +1126,15 @@ async function askOne(kk,o){
     body={model:mdl,messages:[{role:'system',content:o.sys},{role:'user',content:content}]};
     if(pv==='openai')body.max_completion_tokens=o.json?4096:2048;   // newer OpenAI models only accept the default temperature
     else{body.max_tokens=o.json?4096:1024;body.temperature=o.temperature}
+    // Groq's Qwen 3.8: no thinking text, and a small request (the free plan allows 8000 tokens a minute, about 2048 per picture).
+    if(pv==='groq'&&mdl==='qwen/qwen3.8-27b'){
+      body.reasoning_effort='none';body.max_tokens=o.json?1000:200;
+      if(o.frames.length>2){   // video: send the first and last of the three frames
+        content.splice(2,1);
+        body.messages[0].content=o.sys.replace('you get 3 frames','you get 2 frames');
+        content[0].text=o.text.replace('video, 3 frames','video, 2 frames');
+      }
+    }
   }
   try{res=await tfetch(url,{method:'POST',headers:headers,body:JSON.stringify(body)},90000,o.signal)}
   catch(x){
@@ -1119,7 +1153,8 @@ async function askOne(kk,o){
     else{var mm=m.match(/(?:retry|try again) in ([\d.]+)s/i);if(mm)ra=parseFloat(mm[1])}
     e.retry=ra;
     e.daily=res.status===402||(res.status===429&&/PerDay|per day|daily|RPD|TPD/i.test(raw));
-    e.badKey=res.status===401||res.status===403||(res.status===400&&/api key|API_KEY|invalid.{0,10}key/i.test(m+raw));
+    e.kind=errKind(res.status,m+' '+JSON.stringify((j&&j.error&&j.error.details)||''),j&&j.error&&j.error.code);
+    e.badKey=e.kind==='key';
     e.think=pv==='gemini'&&res.status===400&&/think/i.test(m);
     e.noModel=pv!=='gemini'&&(res.status===404||(res.status===400&&/model|image/i.test(m)&&/not found|does not exist|not exist|invalid|not support|decommission|deprecat/i.test(m)));
     throw e;
@@ -1147,14 +1182,16 @@ async function callAI(o){
     try{return await askOne(kk,o)}
     catch(e){
       if(e.stop)throw e;
-      if(e.badKey){kk.state='invalid';paintKeys();continue}
+      if(e.badKey){kk.state='invalid';kk.why=e.message;paintKeys();continue}
+      if(e.kind==='model'){kk.state='model';kk.why=e.message;paintKeys();continue}
+      if(e.kind==='permission'){kk.state='denied';kk.why=e.message;paintKeys();continue}
       if(kk.p==='gemini'&&e.status===404){
         tried[model]=1;
         var sel=$('model'),nx=Array.prototype.map.call(sel.options,function(x){return x.value}).filter(function(m){return !tried[m]})[0];
-        if(!nx){kk.state='model';paintKeys();continue}
+        if(!nx){kk.state='model';kk.why=e.message;paintKeys();continue}
         sel.value=nx;sel.dispatchEvent(new Event('change'));continue;
       }
-      if(e.noModel){kk.state='model';paintKeys();continue}
+      if(e.noModel){kk.state='model';kk.why=e.message;paintKeys();continue}
       if(e.think&&thinkOk){thinkOk=false;continue}
       if(e.status===429||e.status===402){
         if(e.daily){kk.state='dead';paintKeys();continue}
@@ -1176,17 +1213,18 @@ async function callAI(o){
     }
   }
 }
-function resetRun(){thinkOk=true;keys.forEach(function(x){if(x.state==='dead')x.state='ok'});kSig='';paintKeys()}
+function resetRun(){thinkOk=true;keys.forEach(function(x){if(x.state==='dead'||x.state==='denied')x.state='ok'});kSig='';paintKeys()}
 // Builds one file name with retries and the naming rules. used(): names to avoid. ask(text,frames): returns the model reply.
 async function nameLoop(item,used,ask,seen){
   if(!item.frames)item.frames=await frames(item);
-  var fb='',prev='',soft=null,lastHard='';
+  var fb='',prev='',soft=null,lastHard='',max=item.maxName||0;
   for(var i=0;i<5;i++){
     var u=used().slice(-40),mode=((item.hist&&item.hist.length)||i>0)?'another':'new';
-    var t='MODE: '+mode+'\nPREVIOUS_NAMES:\n'+(u.join('\n')||'(empty)')+'\nBACKGROUND: '+item.bg+'\n(Asset: '+(isVideoName(item.ext)?'video, 3 frames in time order':(isVector(item.name||item.ext)?'vector illustration from an EPS, AI or SVG file, seen through its preview':'single image'))+')'+'\nLook closely at every detail first (subject, material, light, colours, mood, motion), then name only what is clearly visible.'+(fb?'\nYour answer "'+prev+'" was rejected because '+fb+'. Reply with a corrected filename only.':'');
+    var t='MODE: '+mode+'\nPREVIOUS_NAMES:\n'+(u.join('\n')||'(empty)')+'\nBACKGROUND: '+item.bg+'\n(Asset: '+(isVideoName(item.ext)?'video, 3 frames in time order':(isVector(item.name||item.ext)?'vector illustration from an EPS, AI or SVG file, seen through its preview':'single image'))+')'+'\nLook closely at every detail first (subject, material, light, colours, mood, motion), then name only what is clearly visible.'+(fb?'\nYour answer "'+prev+'" was rejected because '+fb+'. Reply with a corrected filename only.':'')+(max?'\nHARD LIMIT for this file: at most '+max+' characters in total, hyphens included. Use 2 to 4 short words. This replaces the 6 to 8 words rule.':'');
     var n=repair(clean(await ask(t,item.frames)));
+    if(max&&/^[a-z-]+$/.test(n))n=fitName(n,max);
     if(n==='send-image-again')throw new Error('The file looks unreadable or blank. Try another file.');
-    var r=checkName(n,item.bg,used(),seen);
+    var r=checkName(n,item.bg,used(),seen,max);
     if(!r)return n;
     if(r.hard)lastHard='"'+n+'" '+r.msg;else soft=n;
     if(soft&&i>=2)return soft;
@@ -1210,7 +1248,7 @@ $('model').addEventListener('change',function(){model=this.value;try{localStorag
 function wipeKeys(){try{localStorage.removeItem('rz-keys');localStorage.removeItem('rz-key')}catch(e){}}
 function stashPut(uid,list){if(!uid)return;try{if(list&&list.length)localStorage.setItem('rz-keys-u-'+uid,JSON.stringify(list));else localStorage.removeItem('rz-keys-u-'+uid)}catch(e){}}
 function stashGet(uid){try{return uid?(JSON.parse(localStorage.getItem('rz-keys-u-'+uid)||'[]')||[]):[]}catch(e){return[]}}
-window.RZCore={vectorPreview:vectorPreview,isVector:isVector,isVideoName:isVideoName,tfetch:tfetch,callAI:callAI,nameLoop:nameLoop,checkName:checkName,clean:clean,repair:repair,resetRun:resetRun,SYS:SYS,keys:function(){return keys},paintKeys:function(){kSig='';paintKeys()},frames:frames,gapMs:gapMs,fmt:fmt};
+window.RZCore={vectorPreview:vectorPreview,isVector:isVector,isVideoName:isVideoName,tfetch:tfetch,callAI:callAI,nameLoop:nameLoop,checkName:checkName,fitName:fitName,clean:clean,repair:repair,resetRun:resetRun,SYS:SYS,keys:function(){return keys},paintKeys:function(){kSig='';paintKeys()},frames:frames,gapMs:gapMs,fmt:fmt};
 window.RZClearKeys=function(uid){
   if(window.TGKeep())stashPut(uid,keys.map(function(x){return{p:x.p,k:x.k}}));
   wipeKeys();keys=[];kSig='';
@@ -1380,13 +1418,15 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   /* ---- lifetime history: a file name, title or first-10 keyword order that was used once is blocked forever ----
      Kept in this browser (as short fingerprints, so it can hold a very long history) and, when you are logged in,
      also in your account, so the block list follows you to every device. */
-  var HK='tg-history',HS=null,HB=null,hPushT=null,hNoCol=false;
+  var HK='tg-history',HS=null,HB=null,hPushT=null,hNoCol=false,HU='';
+  function hUid(){var T=window.TG,u=T&&T.user&&T.user();return u?u.id:''}
   function hh(t){var s=String(t||''),a=2166136261,b=3266489917;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a^=c;a=Math.imul(a,16777619)>>>0;b^=c;b=Math.imul(b,2246822519)>>>0;b=(b<<13|b>>>19)>>>0}return(a*256+(b&255)).toString(36)}
   function hNormT(t){return String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
   function kwSig(d){var k=(d&&d.keywords||[]).slice(0,10).map(function(x){return String(x).toLowerCase().trim()});return k.length>=6?hh(k.join('|')):''}
   function hLoad(){
+    var id=hUid();if(id!==HU){HU=id;HS=null;HB=null}   // every account has its own list
     if(HS)return HS;
-    var h=null;try{h=JSON.parse(localStorage.getItem(HK)||'null')}catch(e){}
+    var h=null;try{if(HU)h=JSON.parse(localStorage.getItem(HK+'-'+HU)||'null')}catch(e){}
     if(h&&h.v===2&&h.f&&h.n&&h.t){HS=h;return HS}
     HS={v:2,f:{},n:[],t:{},bn:'',bt:'',bk:''};
     if(h&&h.v===1&&h.f&&h.n&&h.t){   // older history: every old name and title stays blocked
@@ -1397,14 +1437,15 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     return HS;
   }
   function hSets(){
-    if(HB)return HB;var h=hLoad(),sp=function(v){var S=new Set(v?String(v).split(','):[]);S.delete('');return S};
+    var h=hLoad();if(HB)return HB;var sp=function(v){var S=new Set(v?String(v).split(','):[]);S.delete('');return S};
     HB={n:sp(h.bn),t:sp(h.bt),k:sp(h.bk)};return HB;
   }
   function hWrite(){
     var h=hLoad(),B=hSets();
     h.bn=Array.from(B.n).join(',');h.bt=Array.from(B.t).join(',');h.bk=Array.from(B.k).join(',');
+    if(!HU)return;
     for(var tries=0;tries<8;tries++){
-      try{localStorage.setItem(HK,JSON.stringify(h));return}catch(e){
+      try{localStorage.setItem(HK+'-'+HU,JSON.stringify(h));return}catch(e){
         // storage full: drop old per-file notes and recent lists first; the block lists stay (they also live in the account)
         var ks=Object.keys(h.f).sort(function(a,b){return(h.f[a].u||0)-(h.f[b].u||0)});
         if(ks.length>20){ks.slice(0,Math.ceil(ks.length/2)).forEach(function(k){delete h.f[k]});continue}
@@ -1426,6 +1467,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     try{
       var r=await T.sb.from('user_data').select('meta_history').eq('user_id',u.id).maybeSingle();
       if(r.error){if(/meta_history|column/i.test(r.error.message||''))hNoCol=true;return}
+      if(hUid()!==u.id)return;   // the account changed while we were waiting
       var cloud=r.data&&r.data.meta_history;hMerge(cloud);hWrite();
       var h=hLoad(),out={v:2,bn:h.bn,bt:h.bt,bk:h.bk,n:h.n.slice(-300)};
       if(!cloud||cloud.bn!==out.bn||cloud.bt!==out.bt||cloud.bk!==out.bk)await T.saveData({meta_history:out});
@@ -1719,10 +1761,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var dl=btn('Download file + CSV','p',function(){dlOne(it,dl)});
     var rg=btn('Regenerate','',function(){
       if(running)return;
-      var old=it.newName;
-      if(it.data[plat]&&old&&autoRn()&&!it._ownName){(it.hist=it.hist||[]).push(old);it.newName=null}
-      var pr=runAll([it]);
-      if(pr&&pr.then)pr.then(function(){if(!it.newName&&old){it.newName=old;try{body(it)}catch(e){}}});
+      runAll([it],it.data[plat]?'one':'');
     });
     var rm=btn('Remove','dg',function(){if(it.busy){return}it.removed=true;try{if(it.url)URL.revokeObjectURL(it.url)}catch(e){}items=items.filter(function(x){return x!==it});d.remove();counters()});
     acts.appendChild(dl);acts.appendChild(rg);acts.appendChild(rm);side.appendChild(bd);side.appendChild(acts);
@@ -1737,10 +1776,11 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   function head(it){
     var s=stateOf(it);it.el.setAttribute('data-s',s);
     it.q.bd.textContent={ready:'Ready',processing:'Processing',success:'Done',failed:'Failed'}[s];
-    it.q.note.textContent=it.note||it.nameErr||fmtWarn(it,plat)||'';
+    it.q.note.textContent=it.note||it.nameErr||(it.data[plat]&&it.err[plat]?'Not updated: '+it.err[plat]:'')||fmtWarn(it,plat)||'';
     it.q.nn.textContent=it.newName?'New name: '+outName(it):'';
     it.q.rg.textContent=it.data[plat]?'Regenerate':'Generate';it.q.rg.disabled=running||!!it.vecErr;it.q.rm.disabled=it.busy;
     it.q.dl.hidden=!it.data[plat];it.q.dl.disabled=it.busy;
+    var nb=it.q.body.querySelector('.mnew');if(nb)nb.disabled=running||it.busy;   // drawn while a run was on: switch it back on
   }
 
   /* ---- editable fields ---- */
@@ -1757,13 +1797,14 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var again=btn(it.newName?'New name':'Create name','mcp',function(){renameOne(it)}),cp=btn('Copy','mcp',null);
     var row=mk('div','mnr'),inp=mk('input','mi'),ext=mk('span','mext',it.ext);
     inp.type='text';inp.value=it.newName||'';inp.placeholder=baseOf(it.name);inp.setAttribute('aria-label','File name');
-    inp.addEventListener('input',function(){it.newName=inp.value;it.q.nn.textContent=inp.value.trim()?'New name: '+outName(it):''});
-    inp.addEventListener('blur',function(){var v=slug(inp.value),was=it._ownName;it.newName=v||null;inp.value=v;
+    var was=slug(it.newName);
+    inp.addEventListener('focus',function(){was=slug(it.newName)});
+    inp.addEventListener('input',function(){it.newName=inp.value;it._ownName=!!inp.value.trim();it.q.nn.textContent=inp.value.trim()?'New name: '+outName(it):''});
+    inp.addEventListener('blur',function(){var v=slug(inp.value);it.newName=v||null;inp.value=v;if(!v)it._ownName=false;
       it.nameErr=(v&&v!==was&&(seenName(v)||items.some(function(x){return x!==it&&slug(x.newName)===v})))?'This name was already used before. Every name is used only once: press New name or type a different one.':'';
       head(it)});
-    it._ownName=slug(it.newName);
     cp.onclick=function(){copyText(outName(it),cp)};
-    again.disabled=running||it.busy;
+    again.classList.add('mnew');again.disabled=running||it.busy;
     r.appendChild(again);r.appendChild(cp);h.appendChild(lab);h.appendChild(r);
     row.appendChild(inp);row.appendChild(ext);w.appendChild(h);w.appendChild(row);return w;
   }
@@ -1841,7 +1882,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     snap:function(){
       var f={};WS_CHK.forEach(function(id){var e=$(id);if(e)f[id]=!!e.checked});WS_VAL.forEach(function(id){var e=$(id);if(e)f[id]=e.value});
       return{plat:plat,tool:$('tools').getAttribute('data-tool'),form:f,items:items.filter(function(x){return !x.removed}).map(function(it){
-        return{file:it.file,name:it.name,data:it.data,err:it.err,newName:it.newName||null,hist:it.hist||null,note:it.note||'',nameErr:it.nameErr||'',fp:it.fp||null,own:!!it._ownName}})};
+        return{file:it.file,name:it.name,data:it.data,err:it.err,newName:it.newName||null,hist:it.hist||null,note:it.note||'',nameErr:it.nameErr||'',fp:it.fp||null,typed:!!it._ownName}})};
     },
     restore:function(s){
       if(!s||items.length)return;
@@ -1857,7 +1898,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
         if(items.length===n)return;
         var it=items[items.length-1];
         it.data=r.data||{};it.err=r.err||{};it.newName=r.newName||null;if(r.hist)it.hist=r.hist;
-        it.note=r.note||'';it.nameErr=r.nameErr||'';if(r.fp)it.fp=r.fp;if(r.own)it._ownName=true;
+        it.note=r.note||'';it.nameErr=r.nameErr||'';if(r.fp)it.fp=r.fp;// older saved sessions marked AI names as typed too ("own"): a name the history does not know was typed by hand
+        if(r.typed||(r.own&&r.newName&&((hLoad().f[r.fp]||{}).n||[]).indexOf(slug(r.newName))<0))it._ownName=true;
       });
       items.forEach(function(it){body(it);head(it)});counters();banner('');
     },
@@ -1992,12 +2034,14 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   try{localStorage.removeItem('rz-autorn')}catch(e){}
     function baseOf(n){return n.replace(/\.[^.]+$/,'')}
   function slug(v){return String(v||'').toLowerCase().replace(/\.(png|jpe?g|mp4|mov|eps|ai|svg)$/i,'').replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,120)}
-  function outName(it){return(slug(it.newName)||baseOf(it.name))+it.ext}
+  function maxName(it,pk){return pk==='adobe'?30-it.ext.length:0}   // longest name (without extension) for that platform, 0 = no limit
+  function outName(it,pk){var b=slug(it.newName)||baseOf(it.name),m=maxName(it,pk||plat);return(m?C.fitName(b,m):b)+it.ext}
   function prevMeta(it){var a=items.filter(function(x){return x!==it&&x.newName}).map(function(x){return x.newName}).concat(it.hist||[]),g=hLoad().n.slice(-30);g.forEach(function(x){if(a.indexOf(x)<0)a.unshift(x)});return a}
-  async function ensureName(it,force){
+  async function ensureName(it,force,pk){
     if(it.newName||(!force&&!autoRn()))return;
     try{
       await ensureFp(it);
+      it.maxName=maxName(it,pk||plat);
       it.newName=await C.nameLoop(it,function(){return prevMeta(it)},function(t,fr){
         return C.callAI({sys:C.SYS,text:t,frames:fr,signal:ctrlM.signal,isStopped:function(){return stopM},onNote:function(n){it.note=n;head(it)}});
       },seenName);
@@ -2009,7 +2053,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     if(!C.keys().length){banner('Add an API key first.','error');var a=$('apiBtn');if(a)a.click();return}
     C.resetRun();running=true;stopM=false;ctrlM=new AbortController();it.busy=true;head(it);counters();
     var old=it.newName;if(old)(it.hist=it.hist||[]).push(old);it.newName=null;
-    try{await ensureName(it,true);if(!it.newName){it.newName=old;banner(it.nameErr||'Could not create a new name.','error')}}
+    try{await ensureName(it,true);if(it.newName)it._ownName=false;if(!it.newName){it.newName=old;banner(it.nameErr||'Could not create a new name.','error')}}
     catch(e){it.newName=old;if(!e.stop)banner(e.message||'Could not create a new name.','error')}
     finally{it.busy=false;it.note='';running=false;stopM=false;body(it);counters()}
   }
@@ -2032,7 +2076,9 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     await ensureFp(it);
     var past=hPast(it,pk),angle=past.length?ANGLES[(past.length+Math.floor(Math.random()*ANGLES.length))%ANGLES.length]:'';
     if(!it.frames)it.frames=await C.frames(it);
+    var mx=maxName(it,pk);
     var p=PL[pk],n=kwN[pk],wantName=autoRn()&&!it.newName,sys=systemPrompt(pk,n,wantName),fb='',extra=($('mNote').value||'').trim(),best=null,softName=null;
+    if(wantName&&mx)sys=sys.replace('6 to 8 lowercase English words','2 to 4 short lowercase English words (at most '+mx+' characters in total, hyphens included)');
     var others=items.filter(function(x){return x!==it&&!x.removed&&x.data[pk]});
     var pastO=past.map(function(e){var o={keywords:e.k.split('|'),_past:1};o[p.title?'title':'description']=e.t;var q={data:{}};q.data[pk]=o;return q});
     var twin=items.some(function(x){return x!==it&&!x.removed&&x.file.size===it.file.size&&(x.name===it.name||x.file.lastModified===it.file.lastModified)});
@@ -2064,7 +2110,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       if(o&&o.error&&!o.title&&!o.description&&!o.keywords)throw new Error('This file could not be analyzed reliably: '+String(o.error).slice(0,160));
       var nameFb='';
       if(wantName&&!it.newName&&o&&o.filename){
-        var nm=C.repair(C.clean(String(o.filename))),ck=C.checkName(nm,it.bg,prevMeta(it),seenName);
+        var nm=C.repair(C.clean(String(o.filename)));if(mx)nm=C.fitName(nm,mx);
+        var ck=C.checkName(nm,it.bg,prevMeta(it),seenName,mx);
         if(!ck)it.newName=nm;
         else{if(!ck.hard&&!softName)softName=nm;nameFb=' The filename "'+nm+'" was rejected: '+ck.msg+'.'}
       }
@@ -2093,7 +2140,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
 
   /* ---- run ---- */
-  async function runAll(list){
+  // regen: the files get a new AI name too (a name you typed yourself is kept); if that fails, the old name comes back
+  async function runAll(list,regen){
     if(running)return;
     if(!H.classList.contains('rz-in')){if(window.RZAuth)RZAuth.open('up','Create an account or log in to use the tools.');return}
     var ks=C.keys();
@@ -2103,37 +2151,41 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     banner('');C.resetRun();running=true;stopM=false;ctrlM=new AbortController();
     todo.forEach(function(it){delete it.err[pk]});counters();
     // Up to 3 files at once, one per ready key. Names are still made one by one so they stay unique.
-    var workers=Math.max(1,Math.min(3,ks.length,todo.length)),idx=0,stopAll=false,naming=Promise.resolve();
-    function nameInTurn(it){var p=naming.then(function(){if(!stopAll&&!stopM)return ensureName(it,false)});naming=p.catch(function(){});return p}
+    var workers=Math.max(1,Math.min(3,ks.length,todo.length)),idx=0,stopAll=false,naming=Promise.resolve(),okN=0,failN=0;
+    function nameInTurn(it){var p=naming.then(function(){if(!stopAll&&!stopM)return ensureName(it,false,pk)});naming=p.catch(function(){});return p}
     async function worker(){
       while(!stopAll&&!stopM){
         var it=todo[idx++];if(!it)return;if(it.removed)continue;
+        var old=it.newName;
+        if(regen&&old&&autoRn()&&!it._ownName){(it.hist=it.hist||[]).push(old);it.newName=null}
+        if(!it._ownName)it.nameErr='';
         it.busy=true;it.note='';head(it);counters();
         try{
           var d=await makeOne(it,pk);it.data[pk]=d;delete it.err[pk];
           await nameInTurn(it);
+          if(!stopM){if(!it._ownName&&it.nameErr)failN++;else okN++}
         }catch(e){
+          it.newName=old;
+          if(!e.stop)failN++;
           if(e.stop){/* stopped by user */}
           else if(e.fatal){it.err[pk]=e.message;stopAll=true;banner(e.message,'error')}
           else it.err[pk]=e.message||'Something went wrong. Press Generate again.';
-        }finally{it.busy=false;it.note='';if(pk===plat)body(it);head(it);counters()}
+        }finally{if(!it.newName&&old)it.newName=old;it.busy=false;it.note='';if(pk===plat)body(it);head(it);counters()}
       }
     }
-    try{await Promise.all(Array.from({length:workers},worker))}finally{running=false;stopM=false;counters()}
-    var ok=todo.filter(function(x){return x.data[pk]}).length;
-    if(!stopAll&&ok&&window.tgShowNotice)window.tgShowNotice();
+    var stopped=false;
+    try{await Promise.all(Array.from({length:workers},worker))}finally{stopped=stopM;running=false;stopM=false;counters()}
+    items.forEach(function(it){head(it)});
+    // the "done" popup only when every file of this run succeeded
+    if(failN&&!stopAll&&!stopped)banner(failN+' of '+(okN+failN)+' file'+(okN+failN===1?'':'s')+' could not be '+(regen?'regenerated':'generated completely')+'. See the note on each file.','error');
+    else if(!stopAll&&!stopped&&okN&&window.tgShowNotice)window.tgShowNotice();
   }
   $('mGen').addEventListener('click',function(){runAll()});
   $('mRegen').addEventListener('click',function(){
     if(running)return;
     var list=items.filter(function(x){return !x.vecErr&&!x.removed});
     if(!list.length)return;
-    list.forEach(function(it){
-      it._old=it.newName;
-      if(it.data[plat]&&it.newName&&autoRn()&&!it._ownName){(it.hist=it.hist||[]).push(it.newName);it.newName=null}
-    });
-    var pr=runAll(list);
-    if(pr&&pr.then)pr.then(function(){list.forEach(function(it){if(!it.newName&&it._old){it.newName=it._old;try{body(it)}catch(e){}}delete it._old})});
+    runAll(list,'all');
   });
   $('mStop').addEventListener('click',function(){stopM=true;try{ctrlM.abort()}catch(e){}});
 
@@ -2162,33 +2214,173 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   function seg(m,payload){return cat([new Uint8Array([0xff,m]),be(payload.length+2,2),payload])}
   function startsAt(u,p,str){for(var i=0;i<str.length;i++)if(u[p+i]!==str.charCodeAt(i))return false;return true}
+  /* JPG: everything already in the file stays. Only title, description, keywords (and categories) are replaced. */
+  var XMPNS='http://ns.adobe.com/xap/1.0/\0';
+  function jpgXmp(old,v,noLimit){   // also used for PNG, which has no 64 KB limit
+    if(!old)return xmp(v);
+    var x=new TextDecoder('utf-8').decode(old).replace(/\u0000+$/,''),end=x.lastIndexOf('</rdf:RDF>');
+    if(end<0)return null;   // a packet we cannot read safely: the file is then saved unchanged
+    x=x.replace(/\sdc:(title|description|subject)\s*=\s*("[^"]*"|'[^']*')/g,'');
+    if(v.cat.length){
+      x=x.replace(/<photoshop:SupplementalCategories(\s[^>]*)?\/>|<photoshop:SupplementalCategories(\s[^>]*)?>[\s\S]*?<\/photoshop:SupplementalCategories>/g,'');
+      end=x.lastIndexOf('</rdf:RDF>');
+      x=x.slice(0,end)+'<rdf:Description rdf:about="" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/"><photoshop:SupplementalCategories><rdf:Bag>'+v.cat.map(function(c){return '<rdf:li>'+xe(c)+'</rdf:li>'}).join('')+'</rdf:Bag></photoshop:SupplementalCategories></rdf:Description>'+x.slice(end);
+    }
+    if(!/<\?xpacket end=['"][wr]['"]\?>\s*$/.test(x))x=x.replace(/\s+$/,'')+'<?xpacket end="w"?>';
+    var out=vxBuild(x,v);
+    if(!noLimit&&out&&out.length>65504)out=vxBuild(x,v,65504);   // one JPG segment holds 64 KB
+    return out;
+  }
+  // Photoshop "8BIM" blocks (clipping paths, resolution, IPTC ...)
+  function psBlocks(d){
+    var p=0,out=[];
+    while(p+12<=d.length){
+      if(!/^(8BIM|MeSa|PHUT|AgHg|DCSR)$/.test(String.fromCharCode(d[p],d[p+1],d[p+2],d[p+3])))break;
+      var nl=d[p+6]+1;if(nl%2)nl++;
+      var q=p+6+nl;if(q+4>d.length)return null;
+      var len=d[q]*16777216+(d[q+1]<<16)+(d[q+2]<<8)+d[q+3],e=q+4+len;
+      if(e>d.length)return null;
+      var raw=d.subarray(p,Math.min(d.length,e+len%2));
+      if(len%2&&e===d.length)raw=cat([raw,new Uint8Array(1)]);
+      out.push({id:(d[p+4]<<8)|d[p+5],raw:raw,data:d.subarray(q+4,e)});
+      p=e+len%2;
+    }
+    for(;p<d.length;p++)if(d[p])return null;
+    return out;
+  }
+  function iptcMerge(old,v){
+    var p=0,recs=[],utf=false,charset=false;
+    while(p<old.length){
+      if(old[p]!==0x1c){for(;p<old.length;p++)if(old[p])return null;break}
+      var n=(old[p+3]<<8)|old[p+4];
+      if(p+5+n>old.length||n&0x8000)return null;
+      var r={r:old[p+1],d:old[p+2],v:old.subarray(p+5,p+5+n)};p+=5+n;
+      if(r.r===1&&r.d===90){charset=true;utf=r.v.length===3&&r.v[0]===0x1b&&r.v[1]===0x25&&r.v[2]===0x47;continue}
+      recs.push(r);
+    }
+    if(charset&&!utf)return null;
+    var keep=recs.filter(function(r){return !(r.r===2&&(r.d===0||r.d===5||r.d===120||r.d===25||(r.d===20&&v.cat.length)))});
+    if(!utf)keep.forEach(function(r){   // older text in a one-byte code page is converted, so it stays readable
+      if(r.r!==2||r.d>=200)return;
+      try{new TextDecoder('utf-8',{fatal:true}).decode(r.v)}catch(e){r.v=u8(new TextDecoder('windows-1252').decode(r.v))}
+    });
+    var out=[];
+    function ds(rec,num,b){out.push(cat([new Uint8Array([0x1c,rec,num]),be(b.length,2),b]))}
+    keep.forEach(function(r){if(r.r===1)ds(1,r.d,r.v)});
+    ds(1,90,new Uint8Array([0x1b,0x25,0x47]));
+    var ver=recs.filter(function(r){return r.r===2&&r.d===0})[0];ds(2,0,ver?ver.v:new Uint8Array([0,4]));
+    keep.forEach(function(r){if(r.r===2)ds(2,r.d,r.v)});
+    ds(2,5,u8(v.t));ds(2,120,u8(v.ds));v.kw.forEach(function(k){ds(2,25,u8(k))});v.cat.forEach(function(c){ds(2,20,u8(c))});
+    keep.forEach(function(r){if(r.r>2)ds(r.r,r.d,r.v)});
+    return cat(out);
+  }
+  // returns the new APP13 segments, or null when the old block cannot be merged safely
+  function jpgPhotoshop(old,v){
+    var blocks=old.length?psBlocks(old):[];
+    if(!blocks)return null;
+    var iim=blocks.filter(function(b){return b.id===0x0404})[0];
+    var data=iptcMerge(iim?iim.data:new Uint8Array(0),v);
+    if(!data)return null;
+    var res=cat([u8('8BIM'),new Uint8Array([4,4,0,0]),be(data.length,4),data,new Uint8Array(data.length%2)]),parts=[],put=false;
+    blocks.forEach(function(b){
+      if(b.id===0x0425)return;   // checksum of the old IPTC block: it would no longer match
+      if(b.id===0x0404){if(!put){parts.push(res);put=true}return}
+      parts.push(b.raw);
+    });
+    if(!put)parts.push(res);
+    var all=cat(parts),segs=[];
+    for(var i=0;i<all.length;i+=65519)segs.push(seg(0xed,cat([u8('Photoshop 3.0\0'),all.subarray(i,i+65519)])));
+    return segs;
+  }
   function jpegEmbed(buf,v){
     var u=new Uint8Array(buf);if(u[0]!==0xff||u[1]!==0xd8)return null;
-    var p=2,keep=[],lead=true,lastLead=0;
+    var p=2,list=[],oldX=null,oldP=[],atX=-1,atP=-1,head=0,lead=true;
     while(p+4<u.length&&u[p]===0xff&&u[p+1]!==0xda){
-      var m=u[p+1],e=p+2+((u[p+2]<<8)|u[p+3]),isX=m===0xe1&&startsAt(u,p+4,'http://ns.adobe.com/xap/1.0/'),isP=m===0xed&&startsAt(u,p+4,'Photoshop 3.0');
-      if(!isX&&!isP){var isL=m===0xe0||(m===0xe1&&startsAt(u,p+4,'Exif'));if(lead&&!isL)lead=false;keep.push({b:u.subarray(p,e),lead:lead&&isL})}
-      p=e;
-    }
-    var head=[],rest=[];keep.forEach(function(k){(k.lead?head:rest).push(k.b)});
-    var x=cat([u8('http://ns.adobe.com/xap/1.0/\0'),xmp(v)]);
-    return [u.subarray(0,2)].concat(head,[seg(0xe1,x),seg(0xed,iptc(v))],rest,[u.subarray(p)]);
-  }
-  var CRC=null;
-  function crc(b){if(!CRC){CRC=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;CRC[n]=c>>>0}}var c=0xffffffff;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xffffffff)>>>0}
-  function pngEmbed(buf,v){
-    var u=new Uint8Array(buf);if(!startsAt(u,1,'PNG'))return null;
-    var p=8,out=[u.subarray(0,8)],done=false;
-    while(p+12<=u.length){
-      var len=((u[p]<<24)|(u[p+1]<<16)|(u[p+2]<<8)|u[p+3])>>>0,e=p+12+len,type=String.fromCharCode(u[p+4],u[p+5],u[p+6],u[p+7]);
-      if(type==='iTXt'&&startsAt(u,p+8,'XML:com.adobe.xmp')){p=e;continue}
-      out.push(u.subarray(p,e));
-      if(type==='IHDR'&&!done){
-        var d=cat([u8('XML:com.adobe.xmp\0'),new Uint8Array([0,0,0,0]),xmp(v)]),t=u8('iTXt');
-        out.push(be(d.length,4),t,d,be(crc(cat([t,d])),4));done=true;
+      var m=u[p+1],e=p+2+((u[p+2]<<8)|u[p+3]);
+      if(m===0xe1&&!oldX&&startsAt(u,p+4,XMPNS)){oldX=u.subarray(p+4+XMPNS.length,e);atX=list.length}
+      else if(m===0xed&&startsAt(u,p+4,'Photoshop 3.0\0')){oldP.push(u.subarray(p+18,e));if(atP<0)atP=list.length}
+      else{
+        if(lead&&(m===0xe0||(m===0xe1&&startsAt(u,p+4,'Exif'))))head=list.length+1;else lead=false;
+        list.push(u.subarray(p,e));
       }
       p=e;
     }
+    var x=jpgXmp(oldX,v),ps=jpgPhotoshop(oldP.length?cat(oldP):new Uint8Array(0),v);
+    if(!x||!ps||x.length+XMPNS.length>65533)return null;
+    var xs=seg(0xe1,cat([u8(XMPNS),x]));
+    var ax=atX<0?head:atX,ap=atP<0?ax:atP,out=[u.subarray(0,2)];
+    for(var i=0;i<=list.length;i++){
+      if(i===ax)out.push(xs);
+      if(i===ap)Array.prototype.push.apply(out,ps);
+      if(i<list.length)out.push(list[i]);
+    }
+    out.push(u.subarray(p));
+    return out;
+  }
+  var CRC=null;
+  function crc(b){if(!CRC){CRC=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;CRC[n]=c>>>0}}var c=0xffffffff;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xffffffff)>>>0}
+  async function pngEmbed(buf,v){
+    var u=new Uint8Array(buf);if(!startsAt(u,1,'PNG'))return null;
+    var p=8,chunks=[],found=[],ihdr=-1,KEY='XML:com.adobe.xmp\0';
+    while(p+12<=u.length){
+      var len=((u[p]<<24)|(u[p+1]<<16)|(u[p+2]<<8)|u[p+3])>>>0,e=p+12+len,type=String.fromCharCode(u[p+4],u[p+5],u[p+6],u[p+7]);
+      if(e>u.length)return null;   // cut-off file: leave it as it is
+      if(type==='iTXt'&&startsAt(u,p+8,KEY))found.push({i:chunks.length,d:u.subarray(p+8+KEY.length,p+8+len)});
+      if(type==='IHDR')ihdr=chunks.length;
+      chunks.push(u.subarray(p,e));p=e;
+    }
+    if(ihdr<0||found.length>1)return null;
+    var old=null;
+    if(found.length){
+      var d0=found[0].d,z=d0[0],q=d0.indexOf(0,2);if(q<0)return null;   // flags, language\0, translated name\0, text
+      q=d0.indexOf(0,q+1);if(q<0)return null;
+      old=d0.subarray(q+1);
+      if(z===1){try{old=await vxInflate(old)}catch(err){return null}}
+    }
+    var x=jpgXmp(old,v,true);if(!x)return null;
+    var d=cat([u8(KEY),new Uint8Array([0,0,0,0]),x]),t=u8('iTXt'),ch=cat([be(d.length,4),t,d,be(crc(cat([t,d])),4)]);
+    if(found.length)chunks[found[0].i]=ch;else chunks.splice(ihdr+1,0,ch);
+    return [u.subarray(0,8)].concat(chunks,[u.subarray(p)]);
+  }
+  /* SVG: only the drawing's own title, desc and dc:title/description/subject are replaced.
+     Creator, rights, licence, other metadata and the titles of shapes inside the drawing stay. null = leave the file alone. */
+  function svgEmbed(tx,v){
+    var enc=/^\uFEFF?<\?xml[^>]*encoding\s*=\s*["']([^"']+)["']/i.exec(tx);
+    if(enc&&!/^utf-?8$/i.test(enc[1]))return null;
+    var re=/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<!DOCTYPE(?:[^\[>]|\[[\s\S]*?\])*>|<(\/?)([^\s\/>!?]+)((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>/g;
+    var m,stack=[],edits=[],rootEnd=-1,rdfAt=-1,metaAt=-1;
+    var OWN=/^dc:(title|description|subject)$/,HOLDER=/(^|:)(Description|Work)$/;
+    while((m=re.exec(tx))){
+      var name=m[2];if(name===undefined)continue;
+      if(m[1]){
+        var n=stack.pop();if(!n||n.name!==name)return null;
+        if(n.drop)edits.push({s:n.start,e:re.lastIndex,t:''});
+        if(n.meta&&name==='rdf:RDF'&&rdfAt<0)rdfAt=m.index;
+        if(n.rootMeta&&metaAt<0)metaAt=m.index;
+        continue;
+      }
+      var depth=stack.length,par=stack[depth-1],local=name.replace(/^svg:/,''),self=!!m[4];
+      if(!depth){if(rootEnd>-1||local!=='svg'||self)return null;rootEnd=re.lastIndex}
+      var node={name:name,start:m.index,rootMeta:depth===1&&local==='metadata'};
+      node.meta=node.rootMeta||!!(par&&par.meta);
+      node.drop=(depth===1&&(local==='title'||local==='desc'))||(node.rootMeta&&self)||!!(node.meta&&OWN.test(name)&&par&&HOLDER.test(par.name));
+      if(node.meta&&HOLDER.test(name)){
+        var tag=m[0].replace(/\sdc:(title|description|subject)\s*=\s*("[^"]*"|'[^']*')/g,'');
+        if(tag!==m[0])edits.push({s:m.index,e:re.lastIndex,t:tag});
+      }
+      if(self){if(node.drop)edits.push({s:m.index,e:re.lastIndex,t:''})}else stack.push(node);
+    }
+    if(rootEnd<0||stack.length)return null;
+    var RDF='http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+    var props='<rdf:Description xmlns:rdf="'+RDF+'" xmlns:dc="http://purl.org/dc/elements/1.1/" rdf:about=""><dc:title>'+vxXe(v.t)+'</dc:title><dc:description>'+vxXe(v.ds)+'</dc:description><dc:subject><rdf:Bag>'+v.kw.map(function(k){return '<rdf:li>'+vxXe(k)+'</rdf:li>'}).join('')+'</rdf:Bag></dc:subject></rdf:Description>';
+    var rdf='<rdf:RDF xmlns:rdf="'+RDF+'">'+props+'</rdf:RDF>',head='<title>'+vxXe(v.t)+'</title><desc>'+vxXe(v.ds)+'</desc>';
+    if(rdfAt>-1)edits.push({s:rdfAt,e:rdfAt,t:props});
+    else if(metaAt>-1)edits.push({s:metaAt,e:metaAt,t:rdf});
+    else head+='<metadata>'+rdf+'</metadata>';
+    edits.push({s:rootEnd,e:rootEnd,t:head});
+    edits.sort(function(a,b){return a.s-b.s||a.e-b.e});
+    var out='',pos=0;edits.forEach(function(x){out+=tx.slice(pos,x.s)+x.t;pos=x.e});out+=tx.slice(pos);
+    if(new DOMParser().parseFromString(out.replace(/^\uFEFF/,''),'application/xml').getElementsByTagName('parsererror').length)return null;
     return out;
   }
   // Walks the top-level boxes (atoms) of an MP4 / MOV file. True only if they end exactly at the end of the file.
@@ -2339,14 +2531,9 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var v=dOf(it,pk),ext=it.ext.toLowerCase();
     if(it.vector&&ext==='.svg'){
       try{
-        var tx=await it.file.text();
-        if(!/<svg[\s>]/i.test(tx))return it.file;
-        var ex=function(z){return String(z).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
-        var cl=tx.replace(/<title[\s>][\s\S]*?<\/title>/gi,'').replace(/<desc[\s>][\s\S]*?<\/desc>/gi,'').replace(/<metadata[\s>][\s\S]*?<\/metadata>/gi,'');
-        var mt='<title>'+ex(v.t)+'</title><desc>'+ex(v.ds)+'</desc><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description rdf:about=""><dc:title>'+ex(v.t)+'</dc:title><dc:description>'+ex(v.ds)+'</dc:description><dc:subject><rdf:Bag>'+v.kw.map(function(k){return '<rdf:li>'+ex(k)+'</rdf:li>'}).join('')+'</rdf:Bag></dc:subject></rdf:Description></rdf:RDF></metadata>';
-        var out2=cl.replace(/(<svg[^>]*>)/i,function(m0){return m0+mt});
-        if(out2===cl)return it.file;
-        return new Blob([out2],{type:'image/svg+xml'});
+        // strict UTF-8 (byte order mark kept): a file in another encoding is not rewritten
+        var out2=svgEmbed(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await it.file.arrayBuffer()),v);
+        return out2?new Blob([out2],{type:'image/svg+xml'}):it.file;
       }catch(e){return it.file}
     }
     if(it.vector&&(ext==='.eps'||ext==='.ai')){
@@ -2366,7 +2553,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var x=xmp(v),box=cat([be(x.length+24,4),u8('uuid'),new Uint8Array([0xbe,0x7a,0xcf,0xcb,0x97,0xa9,0x42,0xe8,0x9c,0x71,0x99,0x94,0x91,0xe3,0xaf,0xac]),x]);
       return new Blob([it.file,box],{type:mime});
     }
-    var buf=await it.file.arrayBuffer(),out=ext==='.png'?pngEmbed(buf,v):jpegEmbed(buf,v);
+    var buf=await it.file.arrayBuffer(),out=ext==='.png'?await pngEmbed(buf,v):jpegEmbed(buf,v);
     return out?new Blob(out,{type:ext==='.png'?'image/png':'image/jpeg'}):it.file;
   }
   function saveBlob(blob,name){
@@ -2378,7 +2565,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var used={},map=new Map();
     list.forEach(function(x){
       var nm=outName(x),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
-      while(used[nm.toLowerCase()]){nm=b0+'-'+(++k2)+e0}
+      while(used[nm.toLowerCase()]){var sf='-'+(++k2),mx=maxName(x,plat);nm=(mx?C.fitName(b0,30-e0.length-sf.length):b0)+sf+e0}
       used[nm.toLowerCase()]=1;map.set(x,nm);
     });
     return map;
@@ -2398,7 +2585,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var ctext=csv(pk,list,true,names),fresh=(pk+'|'+ctext)!==lastCsv;
       if(fresh){saveBlob(new Blob([ctext],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');lastCsv=pk+'|'+ctext}
       var more=!fresh?' The CSV was already saved earlier, so it was not downloaded again.':list.length>1?' The CSV has the metadata of all '+list.length+' files in this batch.':' The CSV has the same data.';
-      banner(it.vector?(bl!==it.file?'Saved '+on+' with title, description and keywords written inside.'+more:'Saved '+on+'. This file could not take the metadata safely, so it is your original, only renamed. Upload the CSV with it: the CSV holds its metadata under this same file name.'+(fresh?(list.length>1?' The CSV also lists all '+list.length+' files in this batch.':''):' The CSV was already saved earlier.')):(it.video?'Saved '+on+'. If the video could not take the metadata safely it is your original, only renamed. The CSV always has the full metadata.'+(fresh?(list.length>1?' It lists all '+list.length+' files in this batch.':''):' The CSV was already saved earlier.'):'Saved '+on+' with title, description and keywords written inside.'+more),'ok');
+      var kept=bl===it.file;   // the original bytes: nothing was written into the file
+      banner(kept?'Saved '+on+'. The metadata could NOT be written into this file, so it is your original, only renamed. Upload the CSV with it: the CSV holds its metadata under this same file name.'+(fresh?(list.length>1?' The CSV also lists all '+list.length+' files in this batch.':''):' The CSV was already saved earlier.'):'Saved '+on+' with title, description and keywords written inside.'+more,kept?'info':'ok');
     }
     catch(e){banner('Could not prepare this file. Try again.','error')}
     b.textContent=t;b.disabled=false;
@@ -2421,8 +2609,8 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     b.disabled=true;var done=[];
     for(var i=0;i<list.length;i++){
       b.textContent='Downloading '+(i+1)+' of '+list.length+'…';
-      var nm=outName(list[i]),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
-      while(used[nm.toLowerCase()]){nm=b0+'-'+(++k2)+e0}
+      var nm=outName(list[i],pk),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
+      while(used[nm.toLowerCase()]){var sf='-'+(++k2),mx=maxName(list[i],pk);nm=(mx?C.fitName(b0,30-e0.length-sf.length):b0)+sf+e0}
       used[nm.toLowerCase()]=1;
       try{var bl=await embed(list[i],pk);saveBlob(bl,nm);hFinal(list[i]);okN++;list[i]._dlName=nm;done.push(list[i]);if(bl===list[i].file)plain.push(nm)}catch(e){bad.push(list[i].name)}
       if(i<list.length-1)await sleep(700);
@@ -2449,7 +2637,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   function csv(pk,list,useDl,names){
     var sep=pk==='freepik'?';':',',rows=[];
-    function nm(it){return names&&names.get(it)?names.get(it):(useDl&&it._dlName?it._dlName:outName(it))}
+    function nm(it){return names&&names.get(it)?names.get(it):(useDl&&it._dlName?it._dlName:outName(it,pk))}
     if(pk==='adobe'){
       rows.push(['Filename','Title','Keywords','Category','Releases']);
       list.forEach(function(it){var d=it.data.adobe,c=d.categories&&d.categories[0];rows.push([nm(it),adobeText(d.title),d.keywords.join(', '),c?ADOBE_CATS.indexOf(c)+1:'',''])});
@@ -2987,7 +3175,7 @@ a.addEventListener('click',function(e){e.preventDefault();var p=[].filter.call(d
 })();
 </script>
 <script src="supabase-2.119.2.js"></script>
-<script src="auth.js?v=20261212-1"></script>
+<script src="auth.js?v=20261224-2"></script>
 <a class="fab fab-wa" href="https://wa.me/8801824703687" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span class="fabdot" aria-hidden="true"></span><span class="fabi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.3 8.4c0 3.3 3 6.3 6.3 6.3l.9-1.3-1.9-1-.9.7c-1-.4-2-1.4-2.4-2.4l.7-.9-1-1.9z" fill="currentColor" stroke-width="1"/></svg></span></a>
 </body>
 </html>

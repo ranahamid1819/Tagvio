@@ -55,6 +55,7 @@ async function refresh(manual) {
   var b = $('adRefresh'); if (manual && b) { b.disabled = true; b.classList.add('spin'); }
   try {
     var r = await T.sb.rpc('admin_stats', { tz: TZ });
+    if (!T.isAdmin()) return;
     if (r.error) throw r.error;
     stats(r.data); lastStats = r.data;
     await loadUsers(true);
@@ -149,6 +150,7 @@ async function loadUsers(quiet) {
   var r;
   try { r = await T.sb.rpc('admin_users', { p_search: st.search, p_sort: st.sort, p_desc: st.desc, p_limit: st.size, p_offset: st.page * st.size }); }
   catch (ex) { r = { error: ex }; }
+  if (!T.isAdmin() || !$('adURows')) return;
   $('adURows').classList.remove('dim');
   if (r.error) { m.hidden = false; m.textContent = T.errMsg(r.error); return; }
   m.hidden = true; st.rows = r.data || []; st.total = st.rows.length ? +st.rows[0].total : 0;
@@ -211,15 +213,24 @@ async function userAction(e) {
 async function csv() {
   var b = $('adCsv'), t = b.innerHTML; b.disabled = true; b.textContent = 'Preparing…';
   try {
-    var all = [], off = 0, PG = 1000;
-    for (;;) {   // the server returns at most 1000 rows per request, so read page by page
+    var all = [], seen = {}, off = 0, PG = 1000, total = 0;
+    for (;;) {   // page by page until every user is read; no fixed upper limit
       var pr = await T.sb.rpc('admin_users', { p_search: st.search, p_sort: st.sort, p_desc: st.desc, p_limit: PG, p_offset: off });
       if (pr.error) throw pr.error;
-      var part = pr.data || []; all = all.concat(part); off += PG;
-      if (part.length < PG || all.length >= 50000) break;
+      var part = pr.data || []; if (!part.length || !T.isAdmin()) break;
+      total = +part[0].total || total;
+      var added = 0;
+      part.forEach(function (u) { if (!seen[u.id]) { seen[u.id] = 1; all.push(u); added++; } });
+      off += part.length;   // the server may send fewer rows than asked for
+      if (!added || (total && off >= total)) break;
+      b.textContent = 'Preparing… ' + all.length;
     }
+    var short = total > all.length;
+    if (!T.isAdmin()) return;
     var r = { data: all };
-    try { await countries(all.map(function (u) { return u.id; })); } catch (x) {}
+    var ids = all.map(function (u) { return u.id; });
+    try { for (var i = 0; i < ids.length; i += 1000) await countries(ids.slice(i, i + 1000)); } catch (x) {}
+    if (!T.isAdmin()) return;
     var q = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var iso = function (d) { return d ? new Date(d).toISOString().replace('T', ' ').slice(0, 16) : ''; };
     var rows = [['Name', 'Email', 'Provider', 'Plan', 'Joined', 'Country', 'Last login', 'Last visit', 'Status']].concat((r.data || []).map(function (u) {
@@ -227,9 +238,11 @@ async function csv() {
     }));
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(function (x) { return x.map(q).join(','); }).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'tagvio-users-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click();
+    a.download = 'tagvio-users-' + new Date().toISOString().slice(0, 10) + (short ? '-INCOMPLETE' : '') + '.csv'; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    T.toast((r.data || []).length + ' users saved to CSV.');
+    var note = short ? 'INCOMPLETE export: only ' + all.length + ' of ' + total + ' users were saved. The list may have changed while it was read. Try again.' : all.length + ' users saved to CSV.';
+    T.toast(note);
+    if (short && $('adUMsg')) { $('adUMsg').hidden = false; $('adUMsg').textContent = note; }
   } catch (e) { T.toast('CSV failed: ' + T.errMsg(e)); }
   b.innerHTML = t; b.disabled = false;
 }
@@ -244,6 +257,11 @@ function show() {
   build(); refresh();
   if (!timer) timer = setInterval(function () { if (location.hash === '#admin' && document.visibilityState === 'visible') refresh(); }, 60000);
 }
-window.addEventListener('tg:auth', function (e) { if (location.hash === '#admin') { if (e.detail.admin) show(); else denied(); } });
+window.addEventListener('tg:auth', function (e) {
+  if (e.detail.admin) { if (location.hash === '#admin') show(); return; }
+  // logged out or not an admin: remove every private number and email, whichever page is open
+  st.rows = []; st.total = 0; st.search = ''; st.page = 0; lastStats = null; ctry = {}; ctryAsked = {};
+  if (built || location.hash === '#admin') denied();
+});
 window.TGAdmin = { show: show };
 })();
