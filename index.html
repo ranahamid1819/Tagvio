@@ -422,7 +422,7 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}c
   <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your keys stay in your browser only. Tagvio never sends them to its servers.</p></details>
   <details><summary>Do I need to add my keys again after I log out?</summary><p>No. “Remember my keys on this device” is on by default, so your keys come back when you log in again on this device. Turn it off in API Keys if you want your keys removed when you log out. Your keys are never sent to Tagvio's servers, so on a new device you add them once.</p></details>
   <details><summary>Why add more than one key?</summary><p>More keys mean faster work and fewer stops from free limits. You can save up to 5, and Tagvio switches between them by itself.</p></details>
-  <details><summary>What do the names look like?</summary><p>6 to 8 simple words joined by hyphens, like <b>rough-grey-concrete-grain-texture-background</b>.</p></details>
+  <details><summary>What do the names look like?</summary><p>30 to 40 characters of simple words joined by hyphens, like <b>rough-grey-concrete-grain-texture-background</b>.</p></details>
   <details><summary>I do not like a name. What can I do?</summary><p>Press New name to get a different one, or type your own.</p></details>
   <details><summary>Is Tagvio part of Adobe Stock, Shutterstock or Freepik?</summary><p>No. Tagvio is an independent free tool made for contributors. Read our <a href="#privacy">Privacy</a> and <a href="#terms">Terms</a> pages for the details.</p></details>
   <details><summary>Does it change my original files?</summary><p>No. You download new copies with the new names. Your original files stay as they are.</p></details>
@@ -489,7 +489,7 @@ var $=function(i){return document.getElementById(i)};
 var items=[],running=false,stopFlag=false,ctrl=null,think0=true,seq=0;
 var model='gemini-3.5-flash-lite',upQ=[],upActive=0;
 var keys=[],MAXKEYS=5;   // {k, state:'ok'|'dead'|'invalid', until:ms, last:ms}
-var MAXLEN=80;
+
 
 var SMALL={},BAD={};
 'a an the of on with in over across through and'.split(' ').forEach(function(w){SMALL[w]=1});
@@ -500,7 +500,7 @@ var SYS=`ROLE
 You are a stock-asset file-naming engine for microstock marketplaces (Adobe Stock, Shutterstock, Freepik, iStock). Contributors upload every kind of stock content: photos of people, animals, food, places, objects and business scenes, as well as illustrations, shadow overlays, light projections, textures, graphics, typography and video clips. Name each file for what it really shows; never assume an asset type that is not visible.
 
 TASK
-Each request contains ONE image (or up to three frames from ONE video, in time order) plus three text fields:
+Each request contains ONE image (or contact sheets of frames from ONE video, in time order) plus three text fields:
 MODE: new or another
 PREVIOUS_NAMES: filenames already used, one per line (may be "(empty)")
 BACKGROUND: a fact measured by code from the real pixels of the file
@@ -535,7 +535,7 @@ STRUCTURES (guide, not template: reorder or trim freely)
 HARD FORMAT RULES
 - English only, all lowercase letters a to z.
 - Words separated by a single hyphen. No spaces, no double hyphen, no hyphen at the start or end.
-- Exactly 6 to 8 words. The name must contain 5 to 7 hyphens. Never give fewer than 6 words: if the draft is short, add the most specific visible details (material, light, setting, color, use) until it has at least 6. Every small word (a, of, on, with, across, through) counts as a word. No joined words like sun-lit; each word stands alone.
+- The whole name must be 30 to 40 characters, hyphens included (usually 4 to 7 words). If the draft is short, add the most specific visible details; if long, keep only the strongest buyer keywords. This limit beats any word count shown in examples.
 - The name must not start or end with a small word (a, an, the, of, on, with, in, over, across, through, and).
 - If a draft has more than 8 words, remove the least important words (usually color, mood, or small words) until it has 8 or fewer.
 - No digits and no number words (one, two, three).
@@ -578,7 +578,7 @@ QUALITY BOOST (applies on top of every rule above)
 - Two names for similar assets must differ in meaning too, not only in word order.
 
 FINAL CHECKLIST (silent, before every answer)
-- 6 to 8 words? 5 to 7 hyphens?
+- 30 to 40 characters including hyphens?
 - Only a to z and single hyphens? No digits, no repeated word, no forbidden word?
 - Does not start or end with a small word?
 - Truthfully matches what is visible, and matches BACKGROUND?
@@ -778,7 +778,7 @@ function repair(n){
   while(w.length>4&&SMALL[w[w.length-1]])w.pop();
   return w.join('-');
 }
-// Adobe Stock's CSV allows 30 characters for a file name, extension included: cut at a word boundary.
+// Cut a long name at a word boundary.
 function fitName(n,max){
   if(n.length<=max)return n;
   var c=n.slice(0,max+1),i=Math.max(c.lastIndexOf('-'),c.lastIndexOf('_'),c.lastIndexOf(' '));
@@ -786,12 +786,11 @@ function fitName(n,max){
   do{prev=r;r=r.replace(/[-_ .]+$/,'').replace(/-(a|an|the|of|on|with|in|over|across|through|and)$/,'')}while(r!==prev);
   return r||n.slice(0,max);
 }
-// max: only set for Adobe Stock, where a short name (2 to 5 words) replaces the 6 to 8 word rule
+// File names: 30 to 40 characters, extension not counted.
 function checkName(n,bg,o,seen,max){
   var H=function(m){return{hard:true,msg:m}};
-  if(max){if(!/^[a-z]+(-[a-z]+){1,4}$/.test(n))return H('needs 2–5 short words using only a–z and single hyphens')}
-  else if(!/^[a-z]+(-[a-z]+){5,7}$/.test(n))return H('needs 6–8 words using only a–z and single hyphens');
-  if(n.length>(max||MAXLEN))return H('longer than '+(max||MAXLEN)+' characters');
+  if(!/^[a-z]+(-[a-z]+){2,7}$/.test(n))return H('needs 3 to 8 words using only a–z and single hyphens');
+  if(n.length<30||n.length>40)return H('must be 30 to 40 characters long, hyphens included (it has '+n.length+')');
   var w=n.split('-');
   if(SMALL[w[0]]||SMALL[w[w.length-1]])return H('starts or ends with a small word');
   var b=w.filter(function(x){return BAD[x]})[0];if(b)return H('contains the forbidden word "'+b+'"');
@@ -867,19 +866,34 @@ async function frames(item){
     }finally{if(bm.close)bm.close()}
   }
   item.bg='video';
-  var ps=[.15,.5,.85];
   async function grab(v){
-    var d=v.duration||1,out=[];
-    for(var k=0;k<ps.length;k++){
-      var t=Math.min(d*ps[k],Math.max(d-.1,0));
-      if(Math.abs(v.currentTime-t)>.05){
-        await new Promise(function(ok){
-          var done=false,tm=setTimeout(fin,30000);   // large videos can seek slowly
-          function fin(){if(done)return;done=true;clearTimeout(tm);v.removeEventListener('seeked',fin);ok()}
+    var d=v.duration||1,N=24,shots=[],prev=null,tiny=document.createElement('canvas');tiny.width=32;tiny.height=18;
+    var tx=tiny.getContext('2d',{willReadFrequently:true});
+    for(var k=0;k<N;k++){
+      var t=Math.min(d*(.02+.96*k/(N-1)),Math.max(d-.1,0));
+      if(Math.abs(v.currentTime-t)>.02){
+        await new Promise(function(ok,no){
+          var tm=setTimeout(function(){v.removeEventListener('seeked',fin);no(new Error('The video took too long to load.'))},30000);
+          function fin(){clearTimeout(tm);v.removeEventListener('seeked',fin);ok()}
           v.addEventListener('seeked',fin);v.currentTime=t;
         });
       }
-      out.push(jpeg(v,v.videoWidth,v.videoHeight,1024,false));
+      var c=document.createElement('canvas');c.width=512;c.height=Math.max(1,Math.round(512*v.videoHeight/v.videoWidth));
+      c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+      tx.drawImage(c,0,0,32,18);var px=tx.getImageData(0,0,32,18).data,diff=0;
+      if(prev)for(var j=0;j<px.length;j+=4)diff+=Math.abs(px[j]-prev[j])+Math.abs(px[j+1]-prev[j+1])+Math.abs(px[j+2]-prev[j+2]);
+      prev=px;shots.push({k:k,c:c,diff:diff});
+    }
+    // 6 or 12 frames: half evenly spread, the rest where the scene changes most
+    var want=d<=10?6:12,pick={};
+    for(var e=0;e<want/2;e++)pick[Math.round(e*(N-1)/(want/2-1))]=1;
+    shots.slice().sort(function(x,y){return y.diff-x.diff}).forEach(function(x){if(Object.keys(pick).length<want)pick[x.k]=1});
+    var sel=shots.filter(function(x){return pick[x.k]}),out=[];
+    for(var p=0;p<sel.length;p+=6){
+      var w=sel[0].c.width,h=sel[0].c.height,g=document.createElement('canvas');g.width=w*2;g.height=h*3;
+      var gx=g.getContext('2d');
+      sel.slice(p,p+6).forEach(function(x,i){gx.drawImage(x.c,(i%2)*w,Math.floor(i/2)*h)});
+      out.push(jpeg(g,g.width,g.height,1536,false));
     }
     return out;
   }
@@ -1129,11 +1143,6 @@ async function askOne(kk,o){
     // Groq's Qwen 3.8: no thinking text, and a small request (the free plan allows 8000 tokens a minute, about 2048 per picture).
     if(pv==='groq'&&mdl==='qwen/qwen3.8-27b'){
       body.reasoning_effort='none';body.max_tokens=o.json?1000:200;
-      if(o.frames.length>2){   // video: send the first and last of the three frames
-        content.splice(2,1);
-        body.messages[0].content=o.sys.replace('you get 3 frames','you get 2 frames');
-        content[0].text=o.text.replace('video, 3 frames','video, 2 frames');
-      }
     }
   }
   try{res=await tfetch(url,{method:'POST',headers:headers,body:JSON.stringify(body)},90000,o.signal)}
@@ -1220,7 +1229,7 @@ async function nameLoop(item,used,ask,seen){
   var fb='',prev='',soft=null,lastHard='',max=item.maxName||0;
   for(var i=0;i<5;i++){
     var u=used().slice(-40),mode=((item.hist&&item.hist.length)||i>0)?'another':'new';
-    var t='MODE: '+mode+'\nPREVIOUS_NAMES:\n'+(u.join('\n')||'(empty)')+'\nBACKGROUND: '+item.bg+'\n(Asset: '+(isVideoName(item.ext)?'video, 3 frames in time order':(isVector(item.name||item.ext)?'vector illustration from an EPS, AI or SVG file, seen through its preview':'single image'))+')'+'\nLook closely at every detail first (subject, material, light, colours, mood, motion), then name only what is clearly visible.'+(fb?'\nYour answer "'+prev+'" was rejected because '+fb+'. Reply with a corrected filename only.':'')+(max?'\nHARD LIMIT for this file: at most '+max+' characters in total, hyphens included. Use 2 to 4 short words. This replaces the 6 to 8 words rule.':'');
+    var t='MODE: '+mode+'\nPREVIOUS_NAMES:\n'+(u.join('\n')||'(empty)')+'\nBACKGROUND: '+item.bg+'\n(Asset: '+(isVideoName(item.ext)?'video, contact sheets of frames sampled across the whole clip (read left to right, top to bottom, then the next sheet; the grid is not part of the content; describe the whole clip)':(isVector(item.name||item.ext)?'vector illustration from an EPS, AI or SVG file, seen through its preview':'single image'))+')'+'\nLook closely at every detail first (subject, material, light, colours, mood, motion), then name only what is clearly visible.'+(fb?'\nYour answer "'+prev+'" was rejected because '+fb+'. Reply with a corrected filename only.':'')+(max?'\nHARD LIMIT for this file: at most '+max+' characters in total, hyphens included. Use 2 to 4 short words. This replaces the 6 to 8 words rule.':'');
     var n=repair(clean(await ask(t,item.frames)));
     if(max&&/^[a-z-]+$/.test(n))n=fitName(n,max);
     if(n==='send-image-again')throw new Error('The file looks unreadable or blank. Try another file.');
@@ -1691,7 +1700,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   function limChanged(f){useLim(plat);saveLim();drawLim(f);syncSl();$('mLimits').textContent=PL[plat].limits+' You can edit every field before exporting.';items.forEach(function(it){body(it)})}
   $('mLim').addEventListener('click',function(e){
     var bt=e.target.closest('button[data-f]');if(!bt||running)return;
-    var f=bt.dataset.f;LIM[plat][f]+=(+bt.dataset.d);
+    var f=bt.dataset.f;var rg=BOUND[plat][f.charAt(0)];LIM[plat][f]=Math.min(rg[1],Math.max(rg[0],LIM[plat][f]+10*bt.dataset.d));
     if(f==='wmin'&&LIM[plat].wmin>LIM[plat].wmax)LIM[plat].wmax=LIM[plat].wmin;
     if(f==='wmax'&&LIM[plat].wmax<LIM[plat].wmin)LIM[plat].wmin=LIM[plat].wmax;
     if(f==='kmin'&&LIM[plat].kmin>LIM[plat].kmax)LIM[plat].kmax=LIM[plat].kmin;
@@ -1950,7 +1959,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     }else json+='}';
     if(withName){
       json='{"filename":"...",'+json.slice(1);
-      f.push('filename: a search-friendly file name WITHOUT extension. 6 to 8 lowercase English words (letters a to z only) joined by single hyphens, the main buyer search term in the first 2 to 3 words. No digits, no repeated word, no brand, place or people names, no filler words (beautiful, amazing, stunning, best, premium, perfect, nice, aesthetic), no format words (png, jpg, eps, svg, mov, mp4, vector, hd), no sequence words (copy, new, version, final, set, pack). Never start or end with a, an, the, of, on, with, in, over, across, through or and. Use the word transparent only if BACKGROUND says transparent. It must be clearly different from every name already used.');
+      f.push('filename: a search-friendly file name WITHOUT extension. 4 to 7 relevant lowercase English words, 30 to 40 characters in total (letters a to z only) joined by single hyphens, the main buyer search term in the first 2 to 3 words. No digits, no repeated word, no brand, place or people names, no filler words (beautiful, amazing, stunning, best, premium, perfect, nice, aesthetic), no format words (png, jpg, eps, svg, mov, mp4, vector, hd), no sequence words (copy, new, version, final, set, pack). Never start or end with a, an, the, of, on, with, in, over, across, through or and. Use the word transparent only if BACKGROUND says transparent. It must be clearly different from every name already used.');
     }
     f.push(p.free?'This is general-purpose metadata for any website or marketplace: make it the best possible description of the asset.':'Write for '+p.name+' only and follow its own rules. Do not copy wording from other marketplaces.');
     f.push('Sales boost (stay 100% accurate, never add anything that is not visible): buyers search with short, common phrases, so the keywords must cover (1) the literal subject in its most common singular form, (2) its broader category, (3) up to 4 concepts or uses the asset clearly supports (only ones directly and obviously supported by what is visible, for example background, copy space, wallpaper; skip any concept you would have to guess), and (4) true composition words (top view, flat lay, close-up, macro, wide angle, isolated, copy space, horizontal or vertical, nobody or no people when there are no people, the number of people when people are visible). Use American English spelling. In the first 10 keywords never place two keywords that mean the same thing; each one must open a different search.');
@@ -2034,11 +2043,12 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   try{localStorage.removeItem('rz-autorn')}catch(e){}
     function baseOf(n){return n.replace(/\.[^.]+$/,'')}
   function slug(v){return String(v||'').toLowerCase().replace(/\.(png|jpe?g|mp4|mov|eps|ai|svg)$/i,'').replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,120)}
-  function maxName(it,pk){return pk==='adobe'?30-it.ext.length:0}   // longest name (without extension) for that platform, 0 = no limit
+  function maxName(it,pk){return 40}   // longest name (without extension) for that platform, 0 = no limit
   function outName(it,pk){var b=slug(it.newName)||baseOf(it.name),m=maxName(it,pk||plat);return(m?C.fitName(b,m):b)+it.ext}
   function prevMeta(it){var a=items.filter(function(x){return x!==it&&x.newName}).map(function(x){return x.newName}).concat(it.hist||[]),g=hLoad().n.slice(-30);g.forEach(function(x){if(a.indexOf(x)<0)a.unshift(x)});return a}
   async function ensureName(it,force,pk){
-    if(it.newName||(!force&&!autoRn()))return;
+    if(it.newName){if(!it._ownName){await ensureFp(it);hName(it);hSave()}return}
+    if(!force&&!autoRn())return;
     try{
       await ensureFp(it);
       it.maxName=maxName(it,pk||plat);
@@ -2077,14 +2087,14 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var past=hPast(it,pk),angle=past.length?ANGLES[(past.length+Math.floor(Math.random()*ANGLES.length))%ANGLES.length]:'';
     if(!it.frames)it.frames=await C.frames(it);
     var mx=maxName(it,pk);
-    var p=PL[pk],n=kwN[pk],wantName=autoRn()&&!it.newName,sys=systemPrompt(pk,n,wantName),fb='',extra=($('mNote').value||'').trim(),best=null,softName=null;
-    if(wantName&&mx)sys=sys.replace('6 to 8 lowercase English words','2 to 4 short lowercase English words (at most '+mx+' characters in total, hyphens included)');
+    var p=PL[pk],n=kwN[pk],wantName=(autoRn()||it._force)&&!it.newName,sys=systemPrompt(pk,n,wantName),fb='',extra=($('mNote').value||'').trim(),best=null,softName=null;
+
     var others=items.filter(function(x){return x!==it&&!x.removed&&x.data[pk]});
     var pastO=past.map(function(e){var o={keywords:e.k.split('|'),_past:1};o[p.title?'title':'description']=e.t;var q={data:{}};q.data[pk]=o;return q});
     var twin=items.some(function(x){return x!==it&&!x.removed&&x.file.size===it.file.size&&(x.name===it.name||x.file.lastModified===it.file.lastModified)});
     var fld=p.title?'Titles':'Descriptions',TRIES=5;
     for(var i=0;i<TRIES;i++){
-      var t='Asset: '+(it.video?'video, 3 frames in time order':(it.vector?'vector illustration from an '+it.vec.kind+' file, seen through the preview ('+it.vec.source+'). Describe the artwork itself'+(pk==='adobe'?'. Do not use the words vector, illustration or video in the title or the keywords (Adobe Stock sets the content type from the file)':'; vector and illustration are fitting keywords when they match'):'single image'))+'.';
+      var t='Asset: '+(it.video?'video, contact sheets of frames sampled across the whole clip (read left to right, top to bottom, then the next sheet; the grid is not part of the content; describe the whole clip)':(it.vector?'vector illustration from an '+it.vec.kind+' file, seen through the preview ('+it.vec.source+'). Describe the artwork itself'+(pk==='adobe'?'. Do not use the words vector, illustration or video in the title or the keywords (Adobe Stock sets the content type from the file)':'; vector and illustration are fitting keywords when they match'):'single image'))+'.';
       if(it.vector&&it.vec.info)t+='\nFacts read from the file (use only if they match the artwork): '+it.vec.info+'.';
       if(it.bg)t+='\nBACKGROUND (measured from the real pixels, always correct): '+it.bg+'.'+bgHint(it.bg);
       t+=bgPolicy();
@@ -2152,12 +2162,12 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     todo.forEach(function(it){delete it.err[pk]});counters();
     // Up to 3 files at once, one per ready key. Names are still made one by one so they stay unique.
     var workers=Math.max(1,Math.min(3,ks.length,todo.length)),idx=0,stopAll=false,naming=Promise.resolve(),okN=0,failN=0;
-    function nameInTurn(it){var p=naming.then(function(){if(!stopAll&&!stopM)return ensureName(it,false,pk)});naming=p.catch(function(){});return p}
+    function nameInTurn(it){var p=naming.then(function(){if(!stopAll&&!stopM)return ensureName(it,!!regen,pk)});naming=p.catch(function(){});return p}
     async function worker(){
       while(!stopAll&&!stopM){
         var it=todo[idx++];if(!it)return;if(it.removed)continue;
         var old=it.newName;
-        if(regen&&old&&autoRn()&&!it._ownName){(it.hist=it.hist||[]).push(old);it.newName=null}
+        it._force=!!regen;if(regen){if(old)(it.hist=it.hist||[]).push(old);it.newName=null;it._ownName=false;it._dlName=null}
         if(!it._ownName)it.nameErr='';
         it.busy=true;it.note='';head(it);counters();
         try{
@@ -2565,7 +2575,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var used={},map=new Map();
     list.forEach(function(x){
       var nm=outName(x),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
-      while(used[nm.toLowerCase()]){var sf='-'+(++k2),mx=maxName(x,plat);nm=(mx?C.fitName(b0,30-e0.length-sf.length):b0)+sf+e0}
+      while(used[nm.toLowerCase()]){var sf='-'+(++k2),mx=maxName(x,plat);nm=(mx?b0.slice(0,mx-sf.length).replace(/-+$/,''):b0)+sf+e0}
       used[nm.toLowerCase()]=1;map.set(x,nm);
     });
     return map;
@@ -2588,7 +2598,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var kept=bl===it.file;   // the original bytes: nothing was written into the file
       banner(kept?'Saved '+on+'. The metadata could NOT be written into this file, so it is your original, only renamed. Upload the CSV with it: the CSV holds its metadata under this same file name.'+(fresh?(list.length>1?' The CSV also lists all '+list.length+' files in this batch.':''):' The CSV was already saved earlier.'):'Saved '+on+' with title, description and keywords written inside.'+more,kept?'info':'ok');
     }
-    catch(e){banner('Could not prepare this file. Try again.','error')}
+    catch(e){console.error('Download',it.name,e);report([],[it.name],[])}
     b.textContent=t;b.disabled=false;
   }
   // Warnings about the final file names / formats; shown after Download Files + CSV
@@ -2610,21 +2620,37 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     for(var i=0;i<list.length;i++){
       b.textContent='Downloading '+(i+1)+' of '+list.length+'…';
       var nm=outName(list[i],pk),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
-      while(used[nm.toLowerCase()]){var sf='-'+(++k2),mx=maxName(list[i],pk);nm=(mx?C.fitName(b0,30-e0.length-sf.length):b0)+sf+e0}
+      while(used[nm.toLowerCase()]){var sf='-'+(++k2),mx=maxName(list[i],pk);nm=(mx?b0.slice(0,mx-sf.length).replace(/-+$/,''):b0)+sf+e0}
       used[nm.toLowerCase()]=1;
-      try{var bl=await embed(list[i],pk);saveBlob(bl,nm);hFinal(list[i]);okN++;list[i]._dlName=nm;done.push(list[i]);if(bl===list[i].file)plain.push(nm)}catch(e){bad.push(list[i].name)}
+      try{var bl=await embed(list[i],pk);saveBlob(bl,nm);hFinal(list[i]);okN++;list[i]._dlName=nm;done.push(list[i]);if(bl===list[i].file)plain.push(nm)}catch(e){console.error('Download',list[i].name,e);bad.push(list[i].name)}
       if(i<list.length-1)await sleep(700);
     }
-    var csvNote='';
+    var csvOk=false;
     if(done.length){
       await sleep(700);
-      try{saveBlob(new Blob([csv(pk,done,true)],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');csvNote=' The CSV was saved too, with exactly these file names. Upload the files to '+PL[pk].name+' first, then upload the CSV: it fills in '+(pk==='shutter'||pk==='adobe'?'categories and ':'')+'the video details.'}catch(e){}
+      try{saveBlob(new Blob([csv(pk,done,true)],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');csvOk=true}catch(e){console.error('CSV',e)}
     }
     b.innerHTML=t;b.disabled=false;
-    var cw=done.length?csvWarn(done,pk):'';
-    var pn=plain.length?' '+plain.length+' file'+(plain.length===1?' was':'s were')+' saved unchanged because '+(plain.length===1?'it':'they')+' could not take the metadata safely ('+plain.slice(0,5).join(', ')+(plain.length>5?', …':'')+'). Their metadata is in the CSV.':'';
-    banner(okN+' file'+(okN===1?'':'s')+' downloaded separately'+(bad.length?' · could not prepare: '+bad.join(', '):'')+'.'+csvNote+pn+cw+' If your browser asks, allow this site to download multiple files.',(bad.length||cw||pn)?'info':'ok');
+    var cw=done.length?csvWarn(done,pk):'';if(cw)console.warn(cw.trim());
+    items.forEach(function(x){if(list.indexOf(x)<0)bad.push(x.name)});
+    var notes=[];
+    if(done.length&&!csvOk)notes.push('The CSV file could not be saved.');
+    if(plain.length)notes.push(plain.length+' file(s) kept their original data; their metadata is in the CSV.');
+    if(cw)notes.push('Before uploading:'+cw);
+    report(done.map(function(x){return x._dlName}),bad,notes);
   });
+  function report(ok,bad,notes){
+    var d=document.createElement('dialog'),total=ok.length+bad.length;
+    d.style.cssText='width:min(440px,92vw);max-height:82vh;overflow:auto;border:1px solid #8884;border-radius:16px;padding:22px;background:Canvas;color:CanvasText;color-scheme:light dark';
+    function el(tag,text,css){var e=document.createElement(tag);e.textContent=text;if(css)e.style.cssText=css;d.appendChild(e);return e}
+    el('h3',!bad.length?'Download Completed':(ok.length?'Partially Completed':'Download Failed'),'margin:0 0 10px;color:'+(!bad.length?'#16a34a':(ok.length?'#d97706':'#dc2626')));
+    el('p','Total Files: '+total+'  ·  Downloaded: '+ok.length+'  ·  Failed: '+bad.length,'font-weight:600;margin:0 0 12px');
+    ok.forEach(function(n){el('div','✓ '+n,'padding:4px 0;word-break:break-all')});
+    bad.forEach(function(n){el('div','✕ '+n,'padding:4px 0;word-break:break-all;color:#dc2626')});
+    notes.forEach(function(n){el('p',n,'font-size:.85rem;opacity:.75')});
+    el('button','Close','margin-top:14px;padding:9px 22px;border-radius:9px;cursor:pointer').onclick=function(){d.close()};
+    d.addEventListener('close',function(){d.remove()});document.body.appendChild(d);d.showModal();
+  }
 
   /* ---- CSV export ---- */
   function q(v,sep){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return(v.indexOf(sep)>-1||/["\r\n]/.test(v))?'"'+v.replace(/"/g,'""')+'"':v}
