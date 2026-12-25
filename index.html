@@ -1402,6 +1402,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   var BOUND={general:{w:[3,25],c:[20,200],k:[10,50]},adobe:{w:[8,10],c:[40,70],k:[25,30]},shutter:{w:[14,18],c:[80,150],k:[28,32]},freepik:{w:[7,10],c:[35,100],k:[24,28]}};
   var DEF={};ORDER.forEach(function(k){var b=BOUND[k];DEF[k]={wmin:b.w[0],wmax:b.w[1],cmax:b.c[1],kmin:b.k[0],kmax:b.k[1]}});
   var LIM=JSON.parse(JSON.stringify(DEF));
+  function RNG(k){var b=BOUND[k],r=function(x){return[Math.max(1,x[0]-10),x[1]+10]};return{w:r(b.w),c:[b.c[1]-10,b.c[1]+10],k:r(b.k)}}
   try{var sv=JSON.parse(localStorage.getItem('tg-limits')||'null');if(sv)ORDER.forEach(function(k){if(sv[k])for(var f in DEF[k])if(typeof sv[k][f]==='number')LIM[k][f]=sv[k][f]})}catch(e){}
   var PIC={
     general:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.5 4.5 2.5 6.5 7 7-4.5.5-6.5 2.5-7 7-.5-4.5-2.5-6.5-7-7 4.5-.5 6.5-2.5 7-7z" fill="currentColor" stroke="none"/><path d="M19 15v4M17 17h4" stroke-width="1.8"/></svg>',
@@ -1524,7 +1525,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   /* ---- workspace controls: length sliders + options ---- */
   var tl={general:200,adobe:70,shutter:150,freepik:100};
   function clampLim(k){
-    var b=BOUND[k],L=LIM[k],cl=function(v,a,z){v=Math.round(+v);if(isNaN(v))v=a;return Math.max(a,Math.min(z,v))};
+    var b=RNG(k),L=LIM[k],cl=function(v,a,z){v=Math.round(+v);if(isNaN(v))v=a;return Math.max(a,Math.min(z,v))};
     L.wmin=cl(L.wmin,b.w[0],b.w[1]);L.wmax=cl(L.wmax,b.w[0],b.w[1]);if(L.wmin>L.wmax)L.wmax=L.wmin;
     L.kmin=cl(L.kmin,b.k[0],b.k[1]);L.kmax=cl(L.kmax,b.k[0],b.k[1]);if(L.kmin>L.kmax)L.kmax=L.kmin;
     L.cmax=cl(L.cmax,b.c[0],b.c[1]);
@@ -1535,7 +1536,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   function saveLim(){try{localStorage.setItem('tg-limits',JSON.stringify(LIM))}catch(e){}}
   ORDER.forEach(useLim);
-  function TL(pk){var p=PL[pk],tf=p.title||p.desc;return Math.min(tl[pk],tf[0])}
+  function TL(pk){var p=PL[pk],tf=p.title||p.desc;return tl[pk]}
   function getOpt(){
     function on(k){return $('o'+k).checked}
     function v(k){return on(k)?$('v'+k).value.trim():''}
@@ -1647,7 +1648,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
   function stopErr(){var e=new Error('Stopped');e.stop=true;return e}
   function fatal(m){var e=new Error(m);e.fatal=true;return e}
-  function banner(msg,type){var b=$('mBanner');if(!msg){b.hidden=true;return}b.className='bn '+(type||'info');b.textContent=msg;b.hidden=false}
+  function banner(msg,type){var b=$('mBanner');b.style.whiteSpace='';if(!msg){b.hidden=true;return}b.className='bn '+(type||'info');b.textContent=msg;b.hidden=false}
   function copyText(t,btn){
     var done=function(ok){if(!btn)return;var o=btn.getAttribute('data-l')||btn.textContent;btn.setAttribute('data-l',o);btn.textContent=ok?'Copied':'Copy failed';setTimeout(function(){btn.textContent=o},1500)};
     function fb(){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,a.value.length);var ok=document.execCommand('copy');document.body.removeChild(a);return ok}catch(e){return false}}
@@ -1681,7 +1682,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   var LIMIC={w:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M9 19h6"/><path d="M12 5v14"/></svg>',c:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg>',k:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>'};
   function drawLim(flash){
-    var k=plat,b=BOUND[k],L=LIM[k],p=PL[k],box=$('mLim'),lbl=p.title?'Title':'Description';
+    var k=plat,b=RNG(k),def=BOUND[k],L=LIM[k],p=PL[k],box=$('mLim'),lbl=p.title?'Title':'Description';
     $('mLimTitle').textContent='Metadata settings';
     function step(f,a,z,name){
       var v=L[f];
@@ -1690,9 +1691,9 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     function bar(lo,hi,a,z){var span=Math.max(1,z-a),l=(lo-a)/span*100,w=Math.max(4,(hi-lo)/span*100);if(l+w>100)l=100-w;return '<span class="mlbar" aria-hidden="true"><i style="left:'+l.toFixed(1)+'%;width:'+w.toFixed(1)+'%"></i></span>'}
     function row(ic,title,rule,ctrls,br){return '<div class="mlr"><span class="mll"><span class="mli">'+ic+'</span><span class="mlt">'+title+'</span><small>'+rule+'</small></span><span class="mlv">'+ctrls+'</span>'+br+'</div>'}
     box.innerHTML=
-      row(LIMIC.w,lbl+' words','Rule '+b.w[0]+'–'+b.w[1],step('wmin',b.w[0],b.w[1],'minimum '+lbl.toLowerCase()+' words')+'<em>to</em>'+step('wmax',b.w[0],b.w[1],'maximum '+lbl.toLowerCase()+' words'),bar(L.wmin,L.wmax,b.w[0],b.w[1]))+
-      row(LIMIC.c,lbl+' characters','Rule max '+b.c[1],'<em>up to</em>'+step('cmax',b.c[0],b.c[1],'maximum '+lbl.toLowerCase()+' characters'),bar(b.c[0],L.cmax,b.c[0],b.c[1]))+
-      row(LIMIC.k,'Keywords','Rule '+b.k[0]+'–'+b.k[1],step('kmin',b.k[0],b.k[1],'minimum keywords')+'<em>to</em>'+step('kmax',b.k[0],b.k[1],'maximum keywords'),bar(L.kmin,L.kmax,b.k[0],b.k[1]));
+      row(LIMIC.w,lbl+' words','Rule '+def.w[0]+'–'+def.w[1],step('wmin',b.w[0],b.w[1],'minimum '+lbl.toLowerCase()+' words')+'<em>to</em>'+step('wmax',b.w[0],b.w[1],'maximum '+lbl.toLowerCase()+' words'),bar(L.wmin,L.wmax,b.w[0],b.w[1]))+
+      row(LIMIC.c,lbl+' characters','Rule max '+def.c[1],'<em>up to</em>'+step('cmax',b.c[0],b.c[1],'maximum '+lbl.toLowerCase()+' characters'),bar(b.c[0],L.cmax,b.c[0],b.c[1]))+
+      row(LIMIC.k,'Keywords','Rule '+def.k[0]+'–'+def.k[1],step('kmin',b.k[0],b.k[1],'minimum keywords')+'<em>to</em>'+step('kmax',b.k[0],b.k[1],'maximum keywords'),bar(L.kmin,L.kmax,b.k[0],b.k[1]));
     if(p.free){box.innerHTML='<div class="mlfree"><b>No limits</b><span>The AI chooses the best title length and the right number of keywords for each file.</span></div>';$('mLimReset').hidden=true;$('mLimBox').classList.remove('custom');return}
     var same=JSON.stringify(L)===JSON.stringify(DEF[k]);$('mLimReset').hidden=same;
     $('mLimBox').classList.toggle('custom',!same);
@@ -1700,7 +1701,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   function limChanged(f){useLim(plat);saveLim();drawLim(f);syncSl();$('mLimits').textContent=PL[plat].limits+' You can edit every field before exporting.';items.forEach(function(it){body(it)})}
   $('mLim').addEventListener('click',function(e){
     var bt=e.target.closest('button[data-f]');if(!bt||running)return;
-    var f=bt.dataset.f;var rg=BOUND[plat][f.charAt(0)];LIM[plat][f]=Math.min(rg[1],Math.max(rg[0],LIM[plat][f]+10*bt.dataset.d));
+    var f=bt.dataset.f;var rg=RNG(plat)[f.charAt(0)];LIM[plat][f]=Math.min(rg[1],Math.max(rg[0],LIM[plat][f]+(+bt.dataset.d)));
     if(f==='wmin'&&LIM[plat].wmin>LIM[plat].wmax)LIM[plat].wmax=LIM[plat].wmin;
     if(f==='wmax'&&LIM[plat].wmax<LIM[plat].wmin)LIM[plat].wmin=LIM[plat].wmax;
     if(f==='kmin'&&LIM[plat].kmin>LIM[plat].kmax)LIM[plat].kmax=LIM[plat].kmin;
@@ -1866,7 +1867,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var msg=it.err[plat]?it.err[plat]:('No '+p.name+' metadata yet. Press Generate Metadata.');
       b.appendChild(mk('div','mt-empty'+(it.err[plat]?' er':''),msg));return;
     }
-    if(p.fields.indexOf('title')>-1)b.appendChild(fieldText(it,d,'title','Title',p.title[0],false));
+    if(p.fields.indexOf('title')>-1)b.appendChild(fieldText(it,d,'title','Title',TL(plat),false));
     if(p.fields.indexOf('description')>-1)b.appendChild(fieldText(it,d,'description','Description',p.desc[0],true));
     b.appendChild(fieldKw(it,d,p));
     if(p.fields.indexOf('category')>-1)b.appendChild(fieldCat(d,p));
@@ -1992,7 +1993,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     }
     var f=p.fields.indexOf('title')>-1?'title':'description',src=str(o[f]).replace(/[.。]+$/,'');
     if(!src)return{msg:'The '+f+' was empty.'};
-    d[f]=mainTxt(src,pk,(p.title||p.desc)[0]);
+    d[f]=mainTxt(src,pk,TL(pk));
     chk(f,d[f],TL(pk),p.minc);
     var arr=Array.isArray(o.keywords)?o.keywords:String(o.keywords||'').split(','),seen={};
     d.keywords=arr.map(function(k){return str(k).toLowerCase().replace(/^[#\-\s]+|[,.;]+$/g,'')}).filter(function(k){if(k.length<2||k.length>40||seen[k])return false;seen[k]=1;return true});
@@ -2595,10 +2596,9 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var ctext=csv(pk,list,true,names),fresh=(pk+'|'+ctext)!==lastCsv;
       if(fresh){saveBlob(new Blob([ctext],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');lastCsv=pk+'|'+ctext}
       var more=!fresh?' The CSV was already saved earlier, so it was not downloaded again.':list.length>1?' The CSV has the metadata of all '+list.length+' files in this batch.':' The CSV has the same data.';
-      var kept=bl===it.file;   // the original bytes: nothing was written into the file
-      banner(kept?'Saved '+on+'. The metadata could NOT be written into this file, so it is your original, only renamed. Upload the CSV with it: the CSV holds its metadata under this same file name.'+(fresh?(list.length>1?' The CSV also lists all '+list.length+' files in this batch.':''):' The CSV was already saved earlier.'):'Saved '+on+' with title, description and keywords written inside.'+more,kept?'info':'ok');
+      report([on],[]);
     }
-    catch(e){console.error('Download',it.name,e);report([],[it.name],[])}
+    catch(e){console.error('Download',it.name,e);report([],[it.name])}
     b.textContent=t;b.disabled=false;
   }
   // Warnings about the final file names / formats; shown after Download Files + CSV
@@ -2633,23 +2633,16 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     b.innerHTML=t;b.disabled=false;
     var cw=done.length?csvWarn(done,pk):'';if(cw)console.warn(cw.trim());
     items.forEach(function(x){if(list.indexOf(x)<0)bad.push(x.name)});
-    var notes=[];
-    if(done.length&&!csvOk)notes.push('The CSV file could not be saved.');
-    if(plain.length)notes.push(plain.length+' file(s) kept their original data; their metadata is in the CSV.');
-    if(cw)notes.push('Before uploading:'+cw);
-    report(done.map(function(x){return x._dlName}),bad,notes);
+    report(done.map(function(x){return x._dlName}),bad,done.length>0&&!csvOk);
   });
-  function report(ok,bad,notes){
-    var d=document.createElement('dialog'),total=ok.length+bad.length;
-    d.style.cssText='width:min(440px,92vw);max-height:82vh;overflow:auto;border:1px solid #8884;border-radius:16px;padding:22px;background:Canvas;color:CanvasText;color-scheme:light dark';
-    function el(tag,text,css){var e=document.createElement(tag);e.textContent=text;if(css)e.style.cssText=css;d.appendChild(e);return e}
-    el('h3',!bad.length?'Download Completed':(ok.length?'Partially Completed':'Download Failed'),'margin:0 0 10px;color:'+(!bad.length?'#16a34a':(ok.length?'#d97706':'#dc2626')));
-    el('p','Total Files: '+total+'  ·  Downloaded: '+ok.length+'  ·  Failed: '+bad.length,'font-weight:600;margin:0 0 12px');
-    ok.forEach(function(n){el('div','✓ '+n,'padding:4px 0;word-break:break-all')});
-    bad.forEach(function(n){el('div','✕ '+n,'padding:4px 0;word-break:break-all;color:#dc2626')});
-    notes.forEach(function(n){el('p',n,'font-size:.85rem;opacity:.75')});
-    el('button','Close','margin-top:14px;padding:9px 22px;border-radius:9px;cursor:pointer').onclick=function(){d.close()};
-    d.addEventListener('close',function(){d.remove()});document.body.appendChild(d);d.showModal();
+  // short status in the page's own banner: counts per file type, no popup, no file list
+  function report(ok,bad,csvFailed){
+    var types={},total=ok.length+bad.length;
+    function add(n,i){var x=(/\.([^.]+)$/.exec(n)||['','file'])[1].toUpperCase();(types[x]=types[x]||[0,0])[i]++}
+    ok.forEach(function(n){add(n,0)});bad.forEach(function(n){add(n,1)});
+    var state=!ok.length?'Download Failed':(bad.length||csvFailed?'Partially Completed':'Download Completed');
+    banner(state+'\nTotal Files: '+total+'  ·  Downloaded: '+ok.length+'  ·  Failed: '+bad.length+'\nFile Types: '+Object.keys(types).map(function(x){return x+' '+types[x][0]+' downloaded'+(types[x][1]?', '+types[x][1]+' failed':'')}).join('  ·  ')+(csvFailed?'\nCSV: Failed':''),!ok.length?'error':(state==='Download Completed'?'ok':'info'));
+    $('mBanner').style.whiteSpace='pre-line';
   }
 
   /* ---- CSV export ---- */
