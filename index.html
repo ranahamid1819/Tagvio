@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://tagvio.online/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Rana Hamid">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.ftcdn.net https://*.adobe.com https://*.supabase.co https://*.googleusercontent.com; media-src 'self' blob:; frame-src https://accounts.google.com https://challenges.cloudflare.com; connect-src 'self' https://api.apify.com https://stock.adobe.io https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.x.ai https://api.openai.com https://*.supabase.co wss://*.supabase.co https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XmDlbFsnR8mSBLKAq3vLBqhaUiCvA2uM0O5Omgx0qA8=' 'sha256-woDdrB8tabWCI8t7pK7fNJTGRD7eoWDhW9r2aB2wmoU=' 'sha256-KwUAfq1UU67mlFeQjiuHpIg4CDzFp7AMEVYW5tEr9as=' 'sha256-8UkE+fvUkaSOcLjeweZXZdRlCzpLpEK1bEjHJDDjmcU=' 'sha256-7zIMtSwYcCJ16aBK0yoQ/1yoOAHbO8BlOtl09jpASqM=' 'sha256-4xJL6Qq14pRWnKf8xab8N4wDcWM5U3J7DJumTLXOElg=' 'sha256-y2KsTUxni2khgGYraQCRIQeGonj8yKoPrDdq+xJZg1Y=' 'sha256-ptkOs0FKJnZPlnarzjTrXnGPu7qX19o9fw4fSkk+MRs=' 'sha256-AvNlJ5kV1TxVugt48GhSTEsJOfTauuEwWxLK8jza65Q=' 'sha256-8uUTJPyH7lk+dPWHd46MTfhyCBYFHeQBRnY7sNtH4nw=' 'sha256-ITbwKYub75uJWh43WpC3NU6jzF3k9dEHCIMtDMKvXGk=' 'sha256-X9VlhTLRdTdvfHWBwSdAO9ITIu7Br2BC72E58RdDh4g=' 'sha256-q5wqE9rNVblPsoSQZ2ClapLH7rKC07Ucx7g2RigWHjw=' 'sha256-nhJk6ihyVDQYIw0fj1MmRXYVRTxdt0ELzztuPubLlPg=' https://accounts.google.com/gsi/client https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.ftcdn.net https://*.adobe.com https://*.supabase.co https://*.googleusercontent.com; media-src 'self' blob:; frame-src https://accounts.google.com https://challenges.cloudflare.com; connect-src 'self' https://api.apify.com https://stock.adobe.io https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.x.ai https://api.openai.com https://*.supabase.co wss://*.supabase.co https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'none'; script-src-attr 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tagvio">
@@ -31,8 +31,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script>/* ===== SITE VERSION: change only this number when you update the site ===== */window.TG_VERSION="2.2";
-/* API keys stay only in the visitor's browser. The "Remember my keys on this device" switch is ON for every new login session: ON = after logout the keys stay on this device (hidden) and come back at the next login; if the user turns it OFF, logout removes them, and it is ON again after the next login. */
-window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}catch(e){return true}};</script>
+/* API keys are saved in the account (encrypted on the server) and held only in memory on this page. */
+</script>
 <script>document.documentElement.className+=" spa";try{if(localStorage.getItem("tg-auth"))document.documentElement.className+=" rz-in"}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tagvio","url":"https://tagvio.online/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","description":"Free AI tool that writes file names, titles, keywords and categories for Adobe Stock, Shutterstock and Freepik contributors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rana Hamid"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,7 +117,7 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}c
     <h1 class="ztitle">Name and tag every stock file <span class="zgrad">the way buyers search.</span></h1>
     <p class="zsub zlines"><span>Rename hundreds of JPG, PNG, SVG, MP4, MOV, EPS and AI files in one go, with clean keyword-first names.</span><span>Get titles, keywords and categories for Adobe Stock, Shutterstock and Freepik.</span><span>Edit anything, then download every file with its new name together with a ready-to-upload CSV.</span></p>
     <div class="zcta"><a class="btn p" href="#tools" id="startFree" data-tool="meta">Start for free</a><a class="btn" href="#tools" data-tool="stock">Adobe Stock Finder</a></div>
-    <div class="znote ztrust"><ul aria-label="Why you can trust Tagvio"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.5a2 2 0 0 0 .2.9l1.1 2.1a1 1 0 0 1-.9 1.5H3.6a1 1 0 0 1-.9-1.5l1.1-2.1a2 2 0 0 0 .2-.9V7a2 2 0 0 1 2-2z"/><path d="M20 16H4"/></svg><span>Files stay on your device</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Free, no card needed</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><span>CSV in each platform's format</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".6" fill="currentColor"/></svg><span>Your own AI key, kept in your browser</span></li></ul></div>
+    <div class="znote ztrust"><ul aria-label="Why you can trust Tagvio"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.5a2 2 0 0 0 .2.9l1.1 2.1a1 1 0 0 1-.9 1.5H3.6a1 1 0 0 1-.9-1.5l1.1-2.1a2 2 0 0 0 .2-.9V7a2 2 0 0 1 2-2z"/><path d="M20 16H4"/></svg><span>Files stay on your device</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Free, no card needed</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><span>CSV in each platform's format</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".6" fill="currentColor"/></svg><span>Your own AI key, encrypted in your account</span></li></ul></div>
 
     <div class="rn" aria-label="Example of a renamed and tagged file">
       <div class="rn-r"><span class="rn-k">Before</span><code class="rn-o">IMG_4821.jpg</code></div>
@@ -180,7 +180,6 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}c
   </div>
   <div class="msg" id="keyMsg" role="status" hidden></div>
   <div class="klist" id="klist"></div>
-  <label class="mtg" style="margin-top:12px"><span>Remember my keys on this device</span><input type="checkbox" id="keepKeys" checked autocomplete="off"><i></i></label>
   <div class="mt" id="gModelWrap"><label for="model">Gemini model</label>
     <select id="model">
       <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite (recommended)</option>
@@ -371,7 +370,6 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}c
   </div>
   <div class="msg" id="fzKeyMsg" role="status" hidden></div>
   <div class="klist" id="fzKlist"></div>
-  <label class="mtg" style="margin-top:12px"><span>Remember my keys on this device</span><input type="checkbox" id="fzKeepKeys" checked autocomplete="off"><i></i></label>
 </section>
 <div class="zdf"><button class="btn p" id="fzKeyDone" type="button">Done</button></div>
 </dialog>
@@ -419,8 +417,8 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}c
   <details><summary>Do I need to pay?</summary><p>No, Tagvio is free. You only need an API key. Gemini, Groq and OpenRouter give free keys. OpenAI is paid.</p></details>
   <details><summary>Where do I get a free API key?</summary><p>Get one from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> (the easiest), <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> or <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a>. Then open Tools, press API Keys and paste it. You only do this once.</p></details>
   <details><summary>Which files can I upload?</summary><p>JPG, PNG, SVG, MP4, MOV, EPS and AI, many at once. For EPS and AI, save the file with a preview in Illustrator. SVG files are read directly. Each marketplace accepts its own formats (for example Adobe Stock takes AI, EPS and SVG vectors, while Shutterstock takes EPS vectors), and Tagvio tells you when a file type is not accepted by the platform you selected.</p></details>
-  <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your keys stay in your browser only. Tagvio never sends them to its servers.</p></details>
-  <details><summary>Do I need to add my keys again after I log out?</summary><p>No. “Remember my keys on this device” is on by default, so your keys come back when you log in again on this device. Turn it off in API Keys if you want your keys removed when you log out. Your keys are never sent to Tagvio's servers, so on a new device you add them once.</p></details>
+  <details><summary>Are my files safe?</summary><p>Yes. Your files stay on your device. Only a small copy of each image is sent to the AI so it can see it. Your API keys are saved encrypted in your Tagvio account, so you can use them on your other devices.</p></details>
+  <details><summary>Do I need to add my keys again after I log out?</summary><p>No. Your keys are saved encrypted in your account. Log in with the same account on any computer, phone or browser and they are there. Logging out removes them from that browser, not from your account. To delete a key, use Remove in API Keys.</p></details>
   <details><summary>Why add more than one key?</summary><p>More keys mean faster work and fewer stops from free limits. You can save up to 5, and Tagvio switches between them by itself.</p></details>
   <details><summary>What do the names look like?</summary><p>30 to 40 characters of simple words joined by hyphens, like <b>rough-grey-concrete-grain-texture-background</b>.</p></details>
   <details><summary>I do not like a name. What can I do?</summary><p>Press New name to get a different one, or type your own.</p></details>
@@ -433,13 +431,13 @@ window.TGKeep=function(){try{return localStorage.getItem('tg-keep-keys')!=='0'}c
   <p class="sub">Short and clear: what happens to your files and data on Tagvio. Last updated: 2 December 2026.</p>
   <div class="card lg">
     <h3>Your files</h3>
-    <p>Tagvio runs in your browser. Your original files are never uploaded to a Tagvio server, because Tagvio has no server. Renaming, CSV export and writing metadata into JPG and PNG files all happen on your own device.</p>
+    <p>Tagvio runs in your browser. Your original files are never uploaded to a Tagvio server. Renaming, CSV export and writing metadata into JPG and PNG files all happen on your own device.</p>
     <h3>What goes to the AI service</h3>
     <p>To write metadata, a resized copy of each image (or three frames of a video) is sent directly from your browser to the AI service you choose: Google Gemini, Groq, OpenRouter, xAI or OpenAI. That service handles it under its own privacy policy. Tagvio never sees these requests.</p>
     <h3>Adobe Stock Finder</h3>
     <p>When you use Adobe Stock Finder, the keyword or contributor ID you type is sent directly from your browser to Apify, using your own Apify API key. Apify handles it under its own privacy policy. Tagvio never sees these requests. Your recent results are kept in your browser for 7 days. If you are logged in, scans you save are also stored in your account so you can open them on another device.</p>
     <h3>Your API keys and settings</h3>
-    <p>Your API keys, limits and preferences are saved in your browser's local storage only. Your AI and Apify API keys are never sent to Tagvio's servers, so you add them once on each device you use. “Remember my keys on this device” is on by default. After you log out your keys are hidden but stay on this device for your account, and come back when you log in again. If you turn it off, your keys are removed when you log out. You can delete your keys any time from API Keys, or by clearing your browser data.</p>
+    <p>Your AI and Apify API keys are saved in your Tagvio account. They are sent over HTTPS to our database provider, Supabase, and stored there encrypted. When you log in, they are sent back to your browser, which uses them to call the AI services and Apify directly. They are kept only in the page's memory and are cleared when you log out or your session ends. API keys that an older version left in this browser are not used or synced; you can save a backup or delete them in API Keys, and after you have seen that notice they are deleted 30 days later. A login you add for account switching is remembered only in the current tab, for at most 8 hours. Because the server holds the encryption secret, the site operator is technically able to decrypt them. Delete a key any time with Remove in API Keys; deleting your account deletes its keys. Your limits and preferences are saved in your browser's local storage.</p>
     <h3>Your account</h3>
     <p>To use the tools you create an account with your email and password or with Google. We store your name, email, profile photo (if you add one), your country (taken from your connection or device time zone, only visible to site admins), when you joined and when you last logged in and visited. Accounts are stored with Supabase. You can change your name and photo any time in your account menu, and ask us to delete your account by <a href="https://wa.me/8801824703687" target="_blank" rel="noopener noreferrer">WhatsApp message</a>.</p>
     <h3>Cookies and visit statistics</h3>
@@ -633,24 +631,9 @@ function guessProv(k){
   if(/^AIza/.test(k))return'gemini';if(/^sk-/.test(k))return'openai';return null;
 }
 
-/* ---------- API keys (saved in this browser, many keys, automatic rotation) ---------- */
+/* ---------- API keys (saved in the account, many keys, automatic rotation) ---------- */
 var ICON_OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 var ICON_I='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>';
-function loadKeys(){
-  var arr=[];
-  try{arr=JSON.parse(localStorage.getItem('rz-keys')||'[]');if(!Array.isArray(arr))arr=[]}catch(e){arr=[]}
-  try{var old=localStorage.getItem('rz-key');if(old)arr.push(old)}catch(e){}
-  var seen={};keys=[];
-  arr.forEach(function(x){
-    var k=typeof x==='string'?x:(x&&x.k),pv=typeof x==='string'?(guessProv(x)||'gemini'):(x&&x.p);
-    if(typeof k!=='string'||!k||seen[k]||!PROV[pv]||keys.length>=MAXKEYS)return;
-    seen[k]=1;keys.push({k:k,p:pv,state:'ok',until:0,last:0});
-  });
-}
-function saveKeys(){
-  var list=keys.map(function(x){return{p:x.p,k:x.k}});   // API keys are saved in this browser only, never sent to Tagvio's servers
-  try{localStorage.setItem('rz-keys',JSON.stringify(list));localStorage.removeItem('rz-key');return true}catch(e){return false}
-}
 function mask(k){return k.length>10?k.slice(0,4)+' •••• '+k.slice(-4):'••••'}
 function keyStatus(x){
   var now=Date.now();
@@ -661,9 +644,13 @@ function keyStatus(x){
   if(x.until>now)return['Cooling '+Math.ceil((x.until-now)/1000)+'s','wa'];
   return['Active','ok'];
 }
-var kSig='';
+var kSig='',unreadableAI=[];
+function keysReady(){var s=window.TG&&TG.keyState?TG.keyState():'ok';return s!=='loading'&&s!=='failed'}
+function keysWait(){var f=TG.keyState()==='failed';if(f)TG.syncKeys();return f?'Your saved keys could not be loaded. Trying again; check your connection, then retry.':'Your saved keys are still loading. Try again in a moment.'}
+window.TGKeysReady=keysReady;window.TGKeysWait=keysWait;
+window.addEventListener('tg:keys-state',function(){kSig='';paintKeys()});
 function paintKeys(){
-  var st=keys.map(keyStatus),sig=st.map(function(s){return s.join(':')}).join('|')+'#'+keys.length;
+  var st=keys.map(keyStatus),sig=st.map(function(s){return s.join(':')}).join('|')+'#'+keys.length+'#'+unreadableAI.length+(window.TG&&TG.keyState?TG.keyState():'');
   if(sig===kSig)return;kSig=sig;
   var L=$('klist');L.textContent='';
   keys.forEach(function(x,i){
@@ -686,15 +673,22 @@ function paintKeys(){
     };
     var b=document.createElement('button');b.type='button';b.className='btn sm dg';b.textContent='Remove';
     b.onclick=function(){
-      var j=keys.indexOf(x);if(j>-1)keys.splice(j,1);
-      var ok=saveKeys();kSig='';paintKeys();
-      setKeyMsg(keys.length?'Key removed.':'Key removed. Add a key to start.','info');
-      if(!ok)setKeyMsg('Key removed for this session, but this browser blocked saving.','info');
+      b.disabled=true;
+      TG.removeApiKey(x.id,'ai',x.k).then(function(){setKeyMsg(keys.length?'Key removed.':'Key removed. Add a key to start.','info')},
+        function(e){b.disabled=false;setKeyMsg(e.message||'Could not remove the key. Try again.','er')});
     };
     r.appendChild(n);r.appendChild(v);r.appendChild(p);r.appendChild(sh);r.appendChild(cp);r.appendChild(b);L.appendChild(r);
   });
   var usable=keys.filter(function(x){return x.state==='ok'}),pill=$('kPill');
-  if(!keys.length){pill.className='pill';pill.textContent='No key'}
+  var ks=window.TG&&TG.keyState?TG.keyState():'idle';
+  unreadableAI.forEach(function(u){
+    var r=document.createElement('div');r.className='kr';
+    var t=document.createElement('span');t.className='kv';t.textContent='A saved '+((PROV[u.provider]||{}).short||'AI')+' key can no longer be read. Add it again.';
+    var b=document.createElement('button');b.type='button';b.className='btn sm dg';b.textContent='Remove';
+    b.onclick=function(){b.disabled=true;TG.removeApiKey(u.id).catch(function(e){b.disabled=false;setKeyMsg(e.message,'er')})};
+    r.appendChild(t);r.appendChild(b);L.appendChild(r);
+  });
+  if(!keys.length){pill.className='pill';pill.textContent=ks==='loading'?'Loading keys…':ks==='failed'?'Keys not synced':'No key'}
   else if(!usable.length){pill.className='pill er';pill.textContent='No usable key'}
   else{pill.className='pill ok';pill.textContent=usable.length+(usable.length>1?' keys active':' key active')}
 }
@@ -756,12 +750,13 @@ async function addKey(raw){
   var v=await verifyKey(pv,raw);
   adding=false;$('saveKey').disabled=false;$('saveKey').textContent='Save';
   if(v==='invalid'){setKeyMsg(PROV[pv].name+' rejected this key, so it was not saved. Check it and try again.','er');return false}
-  keys.push({k:raw,p:pv,state:'ok',until:0,last:0});
-  var ok=saveKeys();
-  $('key').value='';kSig='';paintKeys();
+  adding=true;$('saveKey').disabled=true;
+  try{await TG.addApiKey('ai',pv,raw)}
+  catch(e){setKeyMsg(e.message||'Could not save the key to your account. Check your connection and try again.','er');return false}
+  finally{adding=false;$('saveKey').disabled=false}
+  $('key').value='';
   var tail=(moved?' This looks like a '+PROV[pv].name+' key, so it was saved for '+PROV[pv].name+'.':'')+(v==='unknown'?' (Could not verify it right now.)':'')+(v==='denied'?' But '+PROV[pv].name+' answered the check with a permission error (the key itself was not rejected): '+lastVerify.slice(0,160):'');
-  if(ok)setKeyMsg('Saved. '+PROV[pv].name+' key is active.'+tail,'ok');
-  else setKeyMsg('Key added for this session, but this browser blocks saving, so you may need to paste it again next time.','info');
+  setKeyMsg('Saved to your account. '+PROV[pv].name+' key is active.'+tail,'ok');
   return true;
 }
 
@@ -1253,14 +1248,10 @@ try{var sm=localStorage.getItem('rz-model');if(sm){$('model').value=sm;if($('mod
 model=$('model').value;
 $('model').addEventListener('change',function(){model=this.value;try{localStorage.setItem('rz-model',model)}catch(e){}keys.forEach(function(x){if(x.p==='gemini'&&x.state==='model')x.state='ok'});kSig='';paintKeys()});
 
-/* keys belong to the logged-in session: no session = no keys visible. After logout they are kept aside on this device for that account only (see the "Remember my keys on this device" switch). */
-function wipeKeys(){try{localStorage.removeItem('rz-keys');localStorage.removeItem('rz-key')}catch(e){}}
-function stashPut(uid,list){if(!uid)return;try{if(list&&list.length)localStorage.setItem('rz-keys-u-'+uid,JSON.stringify(list));else localStorage.removeItem('rz-keys-u-'+uid)}catch(e){}}
-function stashGet(uid){try{return uid?(JSON.parse(localStorage.getItem('rz-keys-u-'+uid)||'[]')||[]):[]}catch(e){return[]}}
+/* keys belong to the logged-in session: no session = no keys in memory. They stay saved in the account. */
 window.RZCore={vectorPreview:vectorPreview,isVector:isVector,isVideoName:isVideoName,tfetch:tfetch,callAI:callAI,nameLoop:nameLoop,checkName:checkName,fitName:fitName,clean:clean,repair:repair,resetRun:resetRun,SYS:SYS,keys:function(){return keys},paintKeys:function(){kSig='';paintKeys()},frames:frames,gapMs:gapMs,fmt:fmt};
 window.RZClearKeys=function(uid){
-  if(window.TGKeep())stashPut(uid,keys.map(function(x){return{p:x.p,k:x.k}}));
-  wipeKeys();keys=[];kSig='';
+  keys=[];unreadableAI=[];kSig='';
   try{$('key').value='';var d=$('keyDlg');if(d&&d.open)d.close()}catch(e){}
   try{paintKeys();setKeyMsg('','info')}catch(e){}
 };
@@ -1276,40 +1267,17 @@ window.RZClearKeys=function(uid){
   });
   syncProv();
 })();
-/* "Remember my keys on this device" switch: ON by default. Turning it off (this session only) also deletes any keys already kept aside for logged-out accounts. It is set back to ON at the next login. */
-(function(){
-  var cbs=[$('keepKeys'),$('fzKeepKeys')].filter(Boolean);if(!cbs.length)return;
-  function paint(on){cbs.forEach(function(c){c.checked=on})}
-  var on=true;try{on=localStorage.getItem('tg-keep-keys')!=='0'}catch(e){}
-  paint(on);
-  cbs.forEach(function(cb){cb.addEventListener('change',function(){
-    paint(cb.checked);
-    try{
-      if(cb.checked)localStorage.removeItem('tg-keep-keys');
-      else{
-        localStorage.setItem('tg-keep-keys','0');
-        var del=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('rz-keys-u-')===0||k.indexOf('tg-apify-keys-u-')===0))del.push(k)}
-        del.forEach(function(k){localStorage.removeItem(k)});
-      }
-    }catch(e){}
-  })});
-  window.TGKeepReset=function(){try{localStorage.removeItem('tg-keep-keys')}catch(e){}paint(true)};
-})();
-loadKeys();paintKeys();
-/* API keys live in this browser only. Older versions also stored them in the account: on login they are moved to this device once and then deleted from the account. */
-window.addEventListener('tg:cloud',function(e){
-  var d=e.detail||{};
-  function norm(a){var out=[],seen={};(Array.isArray(a)?a:[]).forEach(function(x){if(x&&typeof x.k==='string'&&x.k&&PROV[x.p]&&!seen[x.k]&&out.length<MAXKEYS){seen[x.k]=1;out.push({p:x.p,k:x.k})}});return out}
-  function plain(){return keys.map(function(x){return{p:x.p,k:x.k}})}
-  if(d.replace&&d.prev&&window.TGKeep())stashPut(d.prev,plain());   // another account used this browser before: keep its keys aside for that account
-  var legacy=norm(d.aiKeys);
-  var list=norm((d.replace?[]:plain()).concat(stashGet(d.uid),legacy));
-  var old={};if(!d.replace)keys.forEach(function(x){old[x.k]=x});
-  keys=list.map(function(x){return old[x.k]||{k:x.k,p:x.p,state:'ok',until:0,last:0}});
-  var saved=false;try{localStorage.setItem('rz-keys',JSON.stringify(list));localStorage.removeItem('rz-key');saved=true}catch(err){}
-  if(saved){stashPut(d.uid,[]);if(Array.isArray(d.aiKeys)&&d.aiKeys.length&&window.TG&&TG.saveData)TG.saveData({ai_keys:[]})}   // the copy in the account is removed only after it is safe on this device
+paintKeys();
+/* keys arrive from the account (auth.js) */
+window.addEventListener('tg:keys',function(e){
+  var d=e.detail||{},old={};keys.forEach(function(x){old[x.k]=x});
+  keys=(d.keys||[]).filter(function(x){return x.kind==='ai'&&PROV[x.provider]}).slice(0,MAXKEYS).map(function(x){
+    var o=old[x.key];if(o&&o.p===x.provider){o.id=x.id;return o}
+    return{k:x.key,p:x.provider,id:x.id,state:'ok',until:0,last:0}});
+  unreadableAI=(d.unreadable||[]).filter(function(u){return u.kind==='ai'});
   kSig='';paintKeys();
-  setKeyMsg('','info');
+  if(d.synced===false)setKeyMsg('Could not sync your keys with your account right now. Keys already on this device still work.','er');
+  else if($('keyMsg').textContent.indexOf('Could not sync')>-1)setKeyMsg('','info');
 });
 setInterval(paintKeys,1000);
 
@@ -2061,6 +2029,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
   }
   async function renameOne(it){
     if(running||it.busy)return;
+    if(!C.keys().length&&!window.TGKeysReady()){banner(window.TGKeysWait(),'error');return}
     if(!C.keys().length){banner('Add an API key first.','error');var a=$('apiBtn');if(a)a.click();return}
     C.resetRun();running=true;stopM=false;ctrlM=new AbortController();it.busy=true;head(it);counters();
     var old=it.newName;if(old)(it.hist=it.hist||[]).push(old);it.newName=null;
@@ -2156,6 +2125,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     if(running)return;
     if(!H.classList.contains('rz-in')){if(window.RZAuth)RZAuth.open('up','Create an account or log in to use the tools.');return}
     var ks=C.keys();
+    if(!ks.length&&!window.TGKeysReady()){banner(window.TGKeysWait(),'error');return}
     if(!ks.length){banner('Add an API key first.','error');var a=$('apiBtn');if(a)a.click();return}
     var pk=plat,todo=(list||items.filter(function(x){return !x.data[pk]&&!x.vecErr})).filter(function(x){return !x.vecErr}).slice();
     if(!todo.length){banner(items.some(function(x){return x.vecErr})&&!items.some(function(x){return !x.vecErr&&!x.data[pk]})?'There is nothing to generate: the files that are left could not be read.':'Every file already has '+PL[pk].name+' metadata. Use Regenerate on a file to redo it.','info');return}
@@ -2567,6 +2537,35 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     var buf=await it.file.arrayBuffer(),out=ext==='.png'?await pngEmbed(buf,v):jpegEmbed(buf,v);
     return out?new Blob(out,{type:ext==='.png'?'image/png':'image/jpeg'}):it.file;
   }
+  // Read the finished file back and make sure the title and keywords really are inside it.
+  async function embedded(it,pk,blob){
+    if(!blob||blob===it.file)return false;
+    try{
+      var v=dOf(it,pk),BIG=60*1048576,EDGE=8*1048576,parts=blob.size>BIG?[blob.slice(0,EDGE),blob.slice(blob.size-EDGE)]:[blob];
+      function clean(s){return String(s==null?'':s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/\s+/g,' ').trim()}
+      function matches(xml){
+        var doc=new DOMParser().parseFromString(xml,'application/xml');
+        if(doc.getElementsByTagName('parsererror').length)return false;
+        function values(tag){var out=[],n=doc.getElementsByTagNameNS('http://purl.org/dc/elements/1.1/',tag);
+          for(var i=0;i<n.length;i++){var li=n[i].getElementsByTagNameNS('http://www.w3.org/1999/02/22-rdf-syntax-ns#','li');
+            if(li.length)for(var j=0;j<li.length;j++)out.push(clean(li[j].textContent));else out.push(clean(n[i].textContent))}
+          return out}
+        var titles=values('title'),words=values('subject');
+        return (!clean(v.t)||titles.indexOf(clean(v.t))>-1)&&v.kw.every(function(k){return !clean(k)||words.indexOf(clean(k))>-1});
+      }
+      if(it.ext.toLowerCase()==='.svg')return matches((await blob.text()).replace(/^\uFEFF/,''));
+      for(var i=0;i<parts.length;i++){
+        var bytes=new Uint8Array(await parts[i].arrayBuffer()),s=new TextDecoder('latin1').decode(bytes),at=0;
+        while((at=s.indexOf('<x:xmpmeta',at))>-1){
+          // this decoder gives exactly one character per byte, so the offsets are byte offsets
+          var end=s.indexOf('</x:xmpmeta>',at);if(end<0)break;end+=12;
+          if(matches(new TextDecoder('utf-8').decode(bytes.subarray(at,end))))return true;
+          at=end;
+        }
+      }
+    }catch(e){console.error('Metadata check',it.name,e)}
+    return false;
+  }
   function saveBlob(blob,name){
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.rel='noopener';
     document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},60000);
@@ -2590,13 +2589,13 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var list=items.filter(function(x){return x.data[pk]&&!x.vecErr});
       if(list.indexOf(it)<0)list.push(it);
       var names=batchNames(list),on=names.get(it);
-      var bl=await embed(it,pk);saveBlob(bl,on);it._dlName=on;
+      var bl=await embed(it,pk),inside=await embedded(it,pk,bl);saveBlob(bl,on);it._dlName=on;
       list.forEach(function(x){hFinal(x)});
       await sleep(500);
-      var ctext=csv(pk,list,true,names),fresh=(pk+'|'+ctext)!==lastCsv;
-      if(fresh){saveBlob(new Blob([ctext],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');lastCsv=pk+'|'+ctext}
-      var more=!fresh?' The CSV was already saved earlier, so it was not downloaded again.':list.length>1?' The CSV has the metadata of all '+list.length+' files in this batch.':' The CSV has the same data.';
-      report([on],[]);
+      var csvBad=false;
+      try{var ctext=csv(pk,list,true,names),fresh=(pk+'|'+ctext)!==lastCsv;
+      if(fresh){saveBlob(new Blob([ctext],{type:'text/csv;charset=utf-8'}),PL[pk].name.toLowerCase().replace(/\s+/g,'-')+'-metadata.csv');lastCsv=pk+'|'+ctext}}catch(e){console.error('CSV',e);csvBad=true}
+      report([on],[],csvBad,inside?[]:[on],0);
     }
     catch(e){console.error('Download',it.name,e);report([],[it.name])}
     b.textContent=t;b.disabled=false;
@@ -2622,7 +2621,7 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
       var nm=outName(list[i],pk),dot=nm.lastIndexOf('.'),b0=dot>0?nm.slice(0,dot):nm,e0=dot>0?nm.slice(dot):'',k2=1;
       while(used[nm.toLowerCase()]){var sf='-'+(++k2),mx=maxName(list[i],pk);nm=(mx?b0.slice(0,mx-sf.length).replace(/-+$/,''):b0)+sf+e0}
       used[nm.toLowerCase()]=1;
-      try{var bl=await embed(list[i],pk);saveBlob(bl,nm);hFinal(list[i]);okN++;list[i]._dlName=nm;done.push(list[i]);if(bl===list[i].file)plain.push(nm)}catch(e){console.error('Download',list[i].name,e);bad.push(list[i].name)}
+      try{var bl=await embed(list[i],pk),inside=await embedded(list[i],pk,bl);saveBlob(bl,nm);hFinal(list[i]);okN++;list[i]._dlName=nm;done.push(list[i]);if(!inside)plain.push(nm)}catch(e){console.error('Download',list[i].name,e);bad.push(list[i].name)}
       if(i<list.length-1)await sleep(700);
     }
     var csvOk=false;
@@ -2632,16 +2631,21 @@ document.getElementById("zViewX").addEventListener("click",function(){zv.close()
     }
     b.innerHTML=t;b.disabled=false;
     var cw=done.length?csvWarn(done,pk):'';if(cw)console.warn(cw.trim());
-    items.forEach(function(x){if(list.indexOf(x)<0)bad.push(x.name)});
-    report(done.map(function(x){return x._dlName}),bad,done.length>0&&!csvOk);
+    var skipped=items.filter(function(x){return list.indexOf(x)<0}).length;
+    report(done.map(function(x){return x._dlName}),bad,done.length>0&&!csvOk,plain,skipped);
   });
   // short status in the page's own banner: counts per file type, no popup, no file list
-  function report(ok,bad,csvFailed){
-    var types={},total=ok.length+bad.length;
-    function add(n,i){var x=(/\.([^.]+)$/.exec(n)||['','file'])[1].toUpperCase();(types[x]=types[x]||[0,0])[i]++}
-    ok.forEach(function(n){add(n,0)});bad.forEach(function(n){add(n,1)});
-    var state=!ok.length?'Download Failed':(bad.length||csvFailed?'Partially Completed':'Download Completed');
-    banner(state+'\nTotal Files: '+total+'  ·  Downloaded: '+ok.length+'  ·  Failed: '+bad.length+'\nFile Types: '+Object.keys(types).map(function(x){return x+' '+types[x][0]+' downloaded'+(types[x][1]?', '+types[x][1]+' failed':'')}).join('  ·  ')+(csvFailed?'\nCSV: Failed':''),!ok.length?'error':(state==='Download Completed'?'ok':'info'));
+  // The browser does not tell a page whether a file reached the disk, so this never claims "completed".
+  function report(ok,bad,csvFailed,plain,skipped){
+    function names(a){return a.slice(0,8).join(', ')+(a.length>8?' and '+(a.length-8)+' more':'')}
+    var warned=bad.length||csvFailed||plain.length;
+    var text=(!ok.length?'Download Failed':warned?'Download started, with warnings':'Download started')
+      +'\nSent to your browser: '+ok.length+'  ·  Metadata inside: '+(ok.length-plain.length)+'  ·  Without metadata: '+plain.length+'  ·  Failed: '+bad.length+(skipped?'  ·  Not ready (skipped): '+skipped:'');
+    if(plain.length)text+='\nWARNING: metadata could not be embedded in these files. They were saved without the new metadata (the CSV has it): '+names(plain);
+    if(bad.length)text+='\nFailed: '+names(bad);
+    if(csvFailed)text+='\nCSV: Failed';
+    if(ok.length)text+='\nCheck your downloads folder to confirm the files arrived.';
+    banner(text,(!ok.length||plain.length)?'error':warned?'info':'ok');
     $('mBanner').style.whiteSpace='pre-line';
   }
 
@@ -2733,16 +2737,14 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     return /generative ai|ai[- ]generated|generated (with|by|using) ai|\bgenai\b|created with ai|made with ai/.test(t)}
 
   /* ---------- API keys ---------- */
-  var KEYS=(function(){var k=LS.get(KEYS_LS);return Array.isArray(k)?k.filter(Boolean):[]})();
+  var KEYS=[],KEY_IDS={},BAD=[];   // filled from the account, held in memory only
   var mask=function(k){return k.length>10?k.slice(0,4)+' •••• '+k.slice(-4):'••••'};
-  var shown={};   // Apify keys are saved in this browser only, never sent to Tagvio's servers
-  function stashPutA(uid,list){if(!uid)return;if(list&&list.length)LS.set(KEYS_LS+'-u-'+uid,list);else LS.del(KEYS_LS+'-u-'+uid)}
-  function stashGetA(uid){var v=uid?LS.get(KEYS_LS+'-u-'+uid):null;return Array.isArray(v)?v:[]}
-  function pill(el){var n=KEYS.length;el.textContent=n?n+(n===1?' key active':' keys active'):'No key';el.className='pill '+(n?'ok':'wa')}
+  var shown={};
+  function pill(el){var n=KEYS.length,s=window.TG&&TG.keyState?TG.keyState():'idle';el.textContent=n?n+(n===1?' key active':' keys active'):s==='loading'?'Loading keys…':s==='failed'?'Keys not synced':'No key';el.className='pill '+(n?'ok':'wa')}
   function keyUI(){pill($('fzKeyPill'));pill($('fzKPill'))}
   function kmsg(t,kind){var m=$('fzKeyMsg');if(!t){m.hidden=true;return}m.hidden=false;m.className='msg'+(kind?' '+kind:'');m.textContent=t}
   function klist(){
-    $('fzKlist').innerHTML=KEYS.map(function(k,i){return '<div class="kr"><span class="kn">Apify '+(i+1)+'</span><span class="kv'+(shown[i]?' open':'')+'">'+esc(shown[i]?k:mask(k))+'</span><span class="pill ok">Active</span><button class="btn sm" type="button" data-ks="'+i+'">'+(shown[i]?'Hide':'Show')+'</button><button class="btn sm" type="button" data-kc="'+i+'">Copy</button><button class="btn sm dg" type="button" data-kr="'+i+'">Remove</button></div>'}).join('');
+    $('fzKlist').innerHTML=KEYS.map(function(k,i){return '<div class="kr"><span class="kn">Apify '+(i+1)+'</span><span class="kv'+(shown[i]?' open':'')+'">'+esc(shown[i]?k:mask(k))+'</span><span class="pill ok">Active</span><button class="btn sm" type="button" data-ks="'+i+'">'+(shown[i]?'Hide':'Show')+'</button><button class="btn sm" type="button" data-kc="'+i+'">Copy</button><button class="btn sm dg" type="button" data-kr="'+i+'">Remove</button></div>'}).join('')+BAD.map(function(u,i){return '<div class="kr"><span class="kv">A saved Apify key can no longer be read. Add it again.</span><button class="btn sm dg" type="button" data-kb="'+i+'">Remove</button></div>'}).join('');
   }
   function copy(t,btn){
     var done=function(){if(!btn)return;var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1300)};
@@ -2751,10 +2753,12 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   }
   $('fzKlist').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.kb!=null){b.disabled=true;window.TG.removeApiKey(BAD[+b.dataset.kb].id).then(function(){klist()},function(x){b.disabled=false;kmsg(x.message,'error')});return}
     if(b.dataset.ks!=null){var i=+b.dataset.ks;shown[i]=!shown[i];klist();return}
     if(b.dataset.kc!=null){copy(KEYS[+b.dataset.kc],b);return}
-    if(b.dataset.kr!=null){KEYS.splice(+b.dataset.kr,1);shown={};LS.set(KEYS_LS,KEYS);keyUI();klist();kmsg('API key removed.','error');idle()}
+    if(b.dataset.kr!=null){b.disabled=true;window.TG.removeApiKey(KEY_IDS[KEYS[+b.dataset.kr]],'apify',KEYS[+b.dataset.kr]).then(function(){shown={};klist();kmsg('API key removed.','error')},function(x){b.disabled=false;kmsg(x.message||'Could not remove the key. Try again.','error')})}
   });
+  document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.hasAttribute('data-hide-on-error'))t.remove()},true);
   var H=document.documentElement;
   function loggedIn(){return H.classList.contains('rz-in')}
   function needLogin(){if(window.RZAuth&&RZAuth.open)RZAuth.open('up','Create an account or log in to use the tools and API keys.')}
@@ -2772,8 +2776,10 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     if(!v)return kmsg('Paste your API key first.','error');
     if(KEYS.indexOf(v)>-1)return kmsg('This key is already saved.','error');
     if(KEYS.length>=MAX_KEYS)return kmsg('You can save up to '+MAX_KEYS+' keys.','error');
-    KEYS.push(v);var ok=LS.set(KEYS_LS,KEYS);$('fzKey').value='';keyUI();klist();
-    kmsg(ok?'API key saved.':'This browser cannot keep the key, so it works only until you reload.',ok?'ok':'er');msg('');idle();
+    if(v.length<8||/\s/.test(v))return kmsg('That does not look like a valid API key.','error');
+    var btn=this;btn.disabled=true;
+    window.TG.addApiKey('apify','',v).then(function(){btn.disabled=false;$('fzKey').value='';klist();kmsg('API key saved to your account.','ok');msg('')},
+      function(x){btn.disabled=false;kmsg(x.message||'Could not save the key. Try again.','error')});
   });
 
   /* ---------- saved scans ---------- */
@@ -2786,9 +2792,9 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   var mode='search',st={items:[],label:'',id:'',shown:PAGE,busy:false};
   function msg(t,kind){var m=$('fzMsg');if(!t){m.hidden=true;return}m.hidden=false;m.className='bn'+(kind?' '+kind:'');m.textContent=t}
   function idle(){
-    var noKey=!KEYS.length,has=st.items.length;
+    var waiting=!KEYS.length&&!window.TGKeysReady(),noKey=!KEYS.length&&!waiting,has=st.items.length;
     $('fzEmptyK').hidden=!noKey;
-    $('fzEmptyT').textContent=noKey?'Add your Apify API key to start scanning':mode==='portfolio'?'Paste a contributor ID or portfolio link':'Search to see what buyers download';
+    $('fzEmptyT').textContent=waiting?(window.TG.keyState()==='failed'?'Your saved keys could not be loaded':'Loading your saved keys…'):noKey?'Add your Apify API key to start scanning':mode==='portfolio'?'Paste a contributor ID or portfolio link':'Search to see what buyers download';
     $('fzEmptyP').textContent=noKey?'Scans run on your own free Apify account.':'Every file shows its downloads, upload date, owner and AI label.';
     if(mode!=='saved')$('fzEmpty').hidden=!!has;
   }
@@ -2827,6 +2833,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     st.items=noStats(v.items);st.label=v.label;st.id=v.id||'';st.shown=PAGE;
     setModeQuiet(st.id?'portfolio':'search');$('fzForm').hidden=false;$('fzQ').value=v.id||v.q||'';
     draw();
+    if(!KEYS.length&&!window.TGKeysReady()){msg(window.TGKeysWait(),'error');return}
     if(!KEYS.length){msg('Saved files are shown without download counts. Add your Apify API key to load current numbers.','error');return}
     var n=v.n||+$('fzNum').value,q=v.q||'';
     if(!st.id&&!q){msg('This old saved scan cannot be refreshed. Run a new scan.','error');return}
@@ -2843,6 +2850,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     if(st.busy)return;
     if(!loggedIn()){needLogin();return}
     var q=$('fzQ').value.trim();
+    if(!KEYS.length&&!window.TGKeysReady()){msg(window.TGKeysWait(),'error');return}
     if(!KEYS.length){msg('Add your Apify API key first.','error');openKeys();return}
     var id=parseId(q);
     if(mode==='portfolio'&&!id){msg('Enter a contributor ID or profile link.','error');return}
@@ -2915,7 +2923,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   function card(f,i){
     var link=f.u||linkOf({},f.id,f.ti,f.ty);
     return '<article class="fz-card">'+
-      '<div class="fz-th">'+(f.th?'<img loading="lazy" src="'+esc(f.th)+'" alt="'+esc(f.ti)+'" onerror="this.remove()">':'')+
+      '<div class="fz-th">'+(f.th?'<img loading="lazy" src="'+esc(f.th)+'" alt="'+esc(f.ti)+'" data-hide-on-error>':'')+
         '<span class="fz-rk">#'+(i+1)+'</span><span class="fz-tags">'+(f.ai?'<i class="ai">Generative AI</i>':'<i class="non">Non-AI</i>')+(TL[f.ty]?'<i>'+TL[f.ty]+'</i>':'')+'</span></div>'+
       '<div class="fz-bd"><p class="fz-tt" title="'+esc(f.ti)+'">'+esc(f.ti||'Untitled')+'</p>'+
         '<div class="fz-nums"><div><small>Downloads</small><b>'+(f.dl==null?'–':fmt(f.dl))+'</b></div><div class="fz-upd" title="'+esc(agoYM(f.da))+'"><small>Uploaded</small><b>'+esc(day(f.da))+'</b><span>'+esc(agoYM(f.da))+'</span></div></div>'+
@@ -2970,21 +2978,22 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   /* keys belong to the logged-in session: logging out removes the Apify keys and saved scans too */
   var prevClear=window.RZClearKeys;
   window.RZClearKeys=function(uid){
-    if(window.TGKeep()&&uid)stashPutA(uid,KEYS);
     try{if(prevClear)prevClear(uid)}catch(e){}
-    KEYS=[];shown={};LS.del(KEYS_LS);savedList().forEach(function(s){LS.del(s.k)});
+    KEYS=[];KEY_IDS={};BAD=[];shown={};$('fzKlist').innerHTML='';$('fzKey').value='';savedList().forEach(function(s){LS.del(s.k)});
     try{closeKeys()}catch(e){}
     st.items=[];clearView();keyUI();idle();msg('');
   };
-  /* Saved scans are kept in the account. Apify keys live in this browser only (older versions also stored them in the account: moved here once, then deleted there). */
+  /* keys arrive from the account (auth.js) */
+  window.addEventListener('tg:keys',function(e){
+    var d=e.detail||{};KEYS=[];KEY_IDS={};shown={};BAD=(d.unreadable||[]).filter(function(u){return u.kind==='apify'});
+    (d.keys||[]).forEach(function(x){if(x.kind==='apify'&&KEYS.length<MAX_KEYS){KEYS.push(x.key);KEY_IDS[x.key]=x.id}});
+    keyUI();try{if($('fzKeyDlg').open)klist()}catch(err){}idle();
+  });
+  window.addEventListener('tg:keys-state',function(){keyUI();idle()});
+  /* saved scans are kept in the account */
   window.addEventListener('tg:cloud',function(e){
     var d=e.detail||{},T=window.TG;if(!T)return;
-    if(d.replace){if(d.prev&&window.TGKeep())stashPutA(d.prev,KEYS);KEYS=[];LS.del(KEYS_LS);savedList().forEach(function(s){LS.del(s.k)});st.items=[];clearView();msg('')}
-    var legacy=[];(Array.isArray(d.apifyKeys)?d.apifyKeys:[]).forEach(function(k){if(typeof k==='string'&&k&&legacy.indexOf(k)<0)legacy.push(k)});
-    var list=[];[KEYS,stashGetA(d.uid),legacy].forEach(function(src){src.forEach(function(k){if(typeof k==='string'&&k&&list.indexOf(k)<0)list.push(k)})});
-    list=list.slice(0,MAX_KEYS);KEYS=list;shown={};
-    if(LS.set(KEYS_LS,KEYS)){stashPutA(d.uid,[]);if(Array.isArray(d.apifyKeys)&&d.apifyKeys.length)T.saveData({apify_keys:[]})}   // the copy in the account is removed only after it is safe on this device
-    keyUI();try{if($('fzKeyDlg').open)klist()}catch(err){}idle();
+    if(d.replace){savedList().forEach(function(s){LS.del(s.k)});st.items=[];clearView();msg('')}
     var now=Date.now(),keep={},want=[],gone=[];
     (d.scans||[]).forEach(function(m){
       if(!m||typeof m.scan_key!=='string'||m.scan_key.indexOf(CACHE)!==0)return;
@@ -3181,7 +3190,6 @@ a.addEventListener('click',function(e){e.preventDefault();var p=[].filter.call(d
     var d=e.detail||{};
     if(d.replace||d.fresh){
       if(d.replace){wipe();fresh();if(uid)applyOptions()}
-      if(window.TGKeepReset)TGKeepReset();
     }
   });
   /* explicit logout (auth.js calls RZClearKeys): remove uploaded files, and set the switch back to ON for the next login */
@@ -3189,12 +3197,11 @@ a.addEventListener('click',function(e){e.preventDefault();var p=[].filter.call(d
   window.RZClearKeys=function(id){
     try{if(prev)prev(id)}catch(err){}
     uid=null;ready=false;wipe();fresh();
-    if(window.TGKeepReset)TGKeepReset();
   };
 })();
 </script>
 <script src="supabase-2.119.2.js"></script>
-<script src="auth.js?v=20261224-2"></script>
+<script src="auth.js?v=20261226-3"></script>
 <a class="fab fab-wa" href="https://wa.me/8801824703687" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><span class="fabdot" aria-hidden="true"></span><span class="fabi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.3 8.4c0 3.3 3 6.3 6.3 6.3l.9-1.3-1.9-1-.9.7c-1-.4-2-1.4-2.4-2.4l.7-.9-1-1.9z" fill="currentColor" stroke-width="1"/></svg></span></a>
 </body>
 </html>

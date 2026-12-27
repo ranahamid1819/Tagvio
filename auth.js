@@ -93,14 +93,69 @@ function errMsg(e) {
 }
 
 /* ---------- saved accounts (for Switch account) ---------- */
-function accounts() { try { var a = JSON.parse(ls(ACC_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-function setAccounts(a) { ls(ACC_KEY, JSON.stringify(a.slice(0, 5))); }
+var TOK_KEY = 'tg-acct-tokens', TOK_MAX = 8 * 3600 * 1000;   // saved logins live in this tab only, for at most 8 hours
+function tokens() {
+  var t = {}; try { t = JSON.parse(sessionStorage.getItem(TOK_KEY) || '{}') || {}; } catch (e) {}
+  var expired = [];
+  Object.keys(t).forEach(function (id) { if (!t[id] || Date.now() - t[id].at > TOK_MAX) { if (t[id]) expired.push({ id: id, rt: t[id].rt }); delete t[id]; } });
+  if (expired.length) {   // drop it now and end that login on the server too
+    try { sessionStorage.setItem(TOK_KEY, JSON.stringify(t)); } catch (e) {}
+    setTimeout(function () { if (sb) revoke(expired); }, 0);
+  }
+  return t;
+}
+setInterval(tokens, 5 * 60 * 1000);
+function accounts() {
+  try {
+    var a = JSON.parse(ls(ACC_KEY) || '[]'), t = tokens(); if (!Array.isArray(a)) return [];
+    a.forEach(function (x) { x.rt = t[x.id] ? t[x.id].rt : ''; });
+    return a;
+  } catch (e) { return []; }
+}
+function setAccounts(a) {
+  var t = {};
+  a = a.slice(0, 5).map(function (x) {
+    var m = {}; Object.keys(x).forEach(function (k) { if (k !== 'rt') m[k] = x[k]; });
+    if (x.rt) t[x.id] = { rt: x.rt, at: x.at || Date.now() };
+    return m;
+  });
+  ls(ACC_KEY, a.length ? JSON.stringify(a) : null);
+  try { if (Object.keys(t).length) sessionStorage.setItem(TOK_KEY, JSON.stringify(t)); else sessionStorage.removeItem(TOK_KEY); } catch (e) {}
+}
+// tokens that older versions left in localStorage: take them out now and revoke them once the client is ready
+var oldTokens = (function () {
+  try {
+    var a = JSON.parse(ls(ACC_KEY) || '[]'); if (!Array.isArray(a)) return [];
+    var out = a.filter(function (x) { return x && x.rt; }).map(function (x) { return { id: x.id, rt: x.rt }; });
+    if (out.length) { a.forEach(function (x) { delete x.rt; }); ls(ACC_KEY, JSON.stringify(a)); }
+    return out;
+  } catch (e) { return []; }
+})();
+var tmpN = 0;
+function tempClient() {
+  return window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'tg-tmp-' + (++tmpN) }
+  });
+}
+// end saved sessions on the server, not only in this browser
+function revoke(list) {
+  return Promise.all(list.filter(function (x) { return x && x.rt && !(user && x.id === user.id); }).map(async function (x) {
+    try {
+      var c = tempClient(), r = await c.auth.refreshSession({ refresh_token: x.rt });
+      if (!r.error && r.data && r.data.session) await c.auth.signOut({ scope: 'local' });
+    } catch (e) {}
+  }));
+}
 function saveAccount(s) {
   if (!s || !s.user) return; var u = s.user, a = accounts().filter(function (x) { return x.id !== u.id; });
   a.unshift({ id: u.id, email: u.email, name: nameOf(profile && profile.id === u.id ? profile : null, u), avatar: (profile && profile.id === u.id ? profile.avatar_url : (u.user_metadata && (u.user_metadata.avatar_url || u.user_metadata.picture))) || '', provider: provOf(u, profile && profile.id === u.id ? profile : null), rt: admin ? '' : s.refresh_token, at: Date.now() });   // admin accounts: no saved token, so an admin must log in again to switch back
   setAccounts(a);
 }
-function forgetAccount(id) { setAccounts(accounts().filter(function (x) { return x.id !== id; })); }
+function forgetAccount(id) {
+  var gone = accounts().filter(function (x) { return x.id === id; });
+  setAccounts(accounts().filter(function (x) { return x.id !== id; }));
+  if (sb) revoke(gone);
+}
 
 /* ---------- one-time cleanup of the old browser-only accounts ---------- */
 (function () {
@@ -398,9 +453,16 @@ function menuClick(e) {
 async function switchTo(id) {
   var a = accounts().filter(function (x) { return x.id === id; })[0]; if (!a || !sb) return;
   if (user && a.id === user.id) return;
+  if (!a.rt) { pendingEmail = a.email; openDialog('in', 'The saved login for ' + a.email + ' has expired. Please log in again.'); if (f.Email) f.Email.value = a.email; return; }
   if (dlg && dlg.open) setBusy(true);
-  var r = await sb.auth.refreshSession({ refresh_token: a.rt });
+  // try the saved login in a separate client, so a failure cannot end the current session
+  var r;
+  try {
+    r = await tempClient().auth.refreshSession({ refresh_token: a.rt });
+    if (!r.error && r.data && r.data.session) r = await sb.auth.setSession({ access_token: r.data.session.access_token, refresh_token: r.data.session.refresh_token });
+  } catch (e) { r = { error: { name: 'AuthRetryableFetchError' } }; }
   if (dlg && dlg.open) setBusy(false);
+  if (r.error && r.error.name === 'AuthRetryableFetchError') { toast('No connection. Try switching again.'); return; }
   if (r.error || !r.data || !r.data.session) {
     var acc = accounts(); acc.forEach(function (x) { if (x.id === id) delete x.rt; }); setAccounts(acc.filter(function (x) { return x.id !== id; }));
     pendingEmail = a.email; f.Email && (f.Email.value = a.email);
@@ -413,11 +475,215 @@ async function switchTo(id) {
 async function logout() {
   if (!sb) return; var id = user && user.id;
   try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+  settleLegacy(); resetKeys();
+  var others = accounts();
   setAccounts([]);   // logging out ends every login saved in this browser (the current account and the ones added for switching)
   try { if (window.RZClearKeys) window.RZClearKeys(id); } catch (e) {}
   cloudUid = null; ls(OWN_KEY, null);
   toast('You are logged out.');
+  await revoke(others);
 }
+
+/* =====================================================================
+   API keys: saved in the account (encrypted on the server), held only in memory here
+   ===================================================================== */
+var keySeq = 0, keyAt = 0, keySynced = null, keyState = 'idle', keyBusy = null, keyNoted = {}, keyRetries = 0, keyTimer = 0;
+/* Old plain-text keys left in this browser. Nothing in localStorage proves who a key belongs to, so they are NEVER
+   used, imported or synced. The person can save a backup or delete them; typing a key into API Keys proves possession. */
+var LEG = 'tg-legacy-keys', LEG_DAYS = 30;
+function lsJson(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function lsSave(k, list) { try { if (list.length) localStorage.setItem(k, JSON.stringify(list)); else localStorage.removeItem(k); return true; } catch (e) { return false; } }
+function keyOf(x) { return typeof x === 'string' ? x.trim() : (x && typeof x.k === 'string' ? x.k.trim() : ''); }
+// Collect every old location into one place. "hint" only limits who is offered the backup; it is not proof of ownership.
+function settleLegacy() {
+  var owner = ls(OWN_KEY), names = [], found = [], used = [];
+  try { for (var i = 0; i < localStorage.length; i++) names.push(localStorage.key(i)); } catch (e) { return; }
+  function take(kind, x, hint) {
+    var key = keyOf(x); if (key) found.push({ kind: kind, provider: kind === 'ai' ? ((x && x.p) || guessAi(key)) : '', key: key, hint: hint });
+  }
+  names.forEach(function (n) {
+    var m;
+    if (n === 'rz-key') { var one = null; try { one = localStorage.getItem(n); } catch (e) {} take('ai', one, owner || null); }
+    else if (n === 'rz-keys') lsJson(n).forEach(function (x) { take('ai', x, owner || null); });
+    else if (n === 'tg-apify-keys') lsJson(n).forEach(function (x) { take('apify', x, owner || null); });
+    else if ((m = /^rz-keys-u-(.+)$/.exec(n))) lsJson(n).forEach(function (x) { take('ai', x, m[1]); });
+    else if ((m = /^tg-apify-keys-u-(.+)$/.exec(n))) lsJson(n).forEach(function (x) { take('apify', x, m[1]); });
+    else if (n === 'tg-unowned-keys') lsJson(n).forEach(function (x) { if (x) take(x.kind === 'apify' ? 'apify' : 'ai', x.item, null); });
+    else return;
+    used.push(n);
+  });
+  var seen = {}, all = lsJson(LEG).concat(found).filter(function (e) {
+    if (!e || !e.key || (e.due && e.due < Date.now())) return false;   // notice period over
+    var id = e.kind + ' ' + e.hint + ' ' + e.key; if (seen[id]) return false; seen[id] = 1; return true;
+  });
+  if (lsSave(LEG, all)) used.forEach(function (n) { try { localStorage.removeItem(n); } catch (e) {} });   // only after the copy is written
+}
+function legMine() { var uid = user && user.id; return uid ? lsJson(LEG).filter(function (e) { return !e.hint || e.hint === uid; }) : []; }
+function legDrop(match) { lsSave(LEG, lsJson(LEG).filter(function (e) { return !match(e); })); renderLegacy(); }
+function legSeen() {   // the person has been shown the notice: start the clock
+  var uid = user && user.id; if (!uid) return;
+  lsSave(LEG, lsJson(LEG).map(function (e) { if ((!e.hint || e.hint === uid) && !e.due) e.due = Date.now() + LEG_DAYS * 86400000; return e; }));
+  renderLegacy();
+}
+function legBackup() {
+  var text = 'Tagvio: old API keys from this browser. Keep this file private and delete it after use.\r\n\r\n' +
+    legMine().map(function (e) { return (e.kind === 'apify' ? 'Apify' : e.provider) + ': ' + e.key; }).join('\r\n') + '\r\n';
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+  a.download = 'tagvio-old-api-keys.txt'; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
+}
+function renderLegacy() {
+  var list = legMine();
+  ['klist', 'fzKlist'].forEach(function (id) {
+    var at = document.getElementById(id); if (!at) return;
+    var box = document.getElementById(id + 'Old'); if (box) box.remove();
+    if (!list.length) return;
+    box = document.createElement('div'); box.id = id + 'Old'; box.setAttribute('role', 'note'); box.style.cssText = 'margin:10px 0;font-size:13px';
+    var p = document.createElement('p'), due = Math.min.apply(null, list.map(function (e) { return e.due || Infinity; }));
+    p.textContent = 'This browser still holds ' + list.length + ' old API key(s). Tagvio cannot confirm whose they are, so they are not used or synced. ' +
+      'If they are yours, save a backup and add each key here.' + (due < Infinity ? ' They will be deleted from this browser on ' + new Date(due).toLocaleDateString() + '.' : '');
+    box.appendChild(p);
+    [['Save backup file', legBackup], ['Delete old keys', function () {
+      if (confirm('Delete the old keys from this browser? Save a backup first if you still need them.')) legDrop(function (e) { return !e.hint || e.hint === (user && user.id); });
+    }]].forEach(function (b) {
+      var el = document.createElement('button'); el.type = 'button'; el.className = 'btn sm'; el.textContent = b[0]; el.style.marginRight = '8px'; el.onclick = b[1]; box.appendChild(el);
+    });
+    at.parentNode.insertBefore(box, at);
+  });
+}
+document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#apiBtn,#fzKeyBtn')) legSeen(); });
+function guessAi(k) { return /^sk-or-/.test(k) ? 'openrouter' : /^gsk_/.test(k) ? 'groq' : /^xai-/.test(k) ? 'xai' : /^sk-/.test(k) ? 'openai' : 'gemini'; }
+function keyItems(ai, apify) {
+  var out = [], seen = {};
+  function push(kind, provider, key) {
+    if (!key || seen[kind + key]) return;
+    seen[kind + key] = 1; out.push({ kind: kind, provider: provider, key: key });
+  }
+  ai.forEach(function (x) { push('ai', (x && x.p) || guessAi(keyOf(x)), keyOf(x)); });
+  apify.forEach(function (x) { push('apify', '', keyOf(x)); });
+  return out;
+}
+function setKeyState(s) { keyState = s; window.dispatchEvent(new CustomEvent('tg:keys-state', { detail: { state: s } })); }
+function publishKeys(uid, keys, unreadable, synced) {
+  setKeyState(synced ? 'ok' : 'failed');
+  window.dispatchEvent(new CustomEvent('tg:keys', { detail: { uid: uid, keys: keys, unreadable: unreadable || [], synced: synced } }));
+}
+function resetKeys() { setTimeout(renderLegacy, 0); keySynced = null; keyNoted = {}; keyRetries = 0; keyBusy = null; clearTimeout(keyTimer); setKeyState('idle'); }
+function note(id, text) { if (keyNoted[id]) return; keyNoted[id] = 1; toast(text); }
+function keyError(kind, text) { var e = new Error(text); e.kind = kind; return e; }
+async function classify(err) {
+  var res = err && err.context, status = res && res.status, code = '';
+  if (status) { try { code = (await res.clone().json()).code || ''; } catch (e) {} }
+  if (!status) return keyError('network', 'No connection to the server. Check your internet and try again.');
+  if (status === 401) return keyError('unauthorized', 'Your session has expired. Please log in again.');
+  if (status === 403 && code === 'blocked') return keyError('blocked', 'This account is blocked.');
+  if (status === 429) return keyError('rate', 'Too many requests. Wait a minute, then try again.');
+  if (status === 404 || code === 'not_configured') return keyError('setup', 'Key storage is not set up on the server yet.');
+  return keyError('server', 'The server could not reach your saved keys. Try again shortly.');
+}
+async function invokeKeys(body) {
+  try { return await sb.functions.invoke('api-keys', { body: body }); } catch (e) { return { error: e }; }
+}
+async function keyCall(body) {
+  var uid = user && user.id, seq = ++keySeq;
+  if (!sb || !uid) throw keyError('unauthorized', 'Please log in first.');
+  var r = await invokeKeys(body);
+  if (r.error) {
+    var err = await classify(r.error);
+    if (err.kind === 'unauthorized') {   // refresh the session once, then retry
+      var f = await sb.auth.refreshSession();
+      if (!f.error && f.data && f.data.session) { r = await invokeKeys(body); err = r.error ? await classify(r.error) : null; }
+      else if (f.error && f.error.name === 'AuthRetryableFetchError') err = keyError('network', 'No connection to the server. Check your internet and try again.');
+      else { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} }
+    }
+    if (err && err.kind === 'blocked') { toast(err.message); try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} }
+    if (err) throw err;
+  }
+  if (!r.data || !Array.isArray(r.data.keys)) throw keyError('server', 'The server sent an unexpected answer.');
+  if (!user || user.id !== uid) throw keyError('changed', 'The account changed. Please try again.');
+  keySynced = uid; keyAt = Date.now();
+  var stored = {}; r.data.keys.forEach(function (k) { stored[k.kind + ' ' + k.key] = 1; });
+  legDrop(function (e) { return (!e.hint || e.hint === uid) && !!stored[e.kind + ' ' + e.key]; });
+  if (seq === keySeq) publishKeys(uid, r.data.keys, r.data.unreadable, true);
+  if ((r.data.unreadable || []).length) note('unreadable', r.data.unreadable.length + ' saved key(s) can no longer be read. Add them again in API Keys.');
+  return r.data;
+}
+// Remove old unencrypted copies, but only the keys for which drop(kind, key) is true. Returns false if a copy could not be cleared.
+async function cleanOld(uid, drop) {
+  try {
+    var q = await sb.from('user_data').select('ai_keys,apify_keys').eq('user_id', uid).maybeSingle();
+    if (q.error) return false;
+    var patch = {};
+    [['ai_keys', 'ai'], ['apify_keys', 'apify']].forEach(function (p) {
+      var cur = q.data && Array.isArray(q.data[p[0]]) ? q.data[p[0]] : [];
+      var rest = cur.filter(function (x) { return !drop(p[1], keyOf(x)); });
+      if (rest.length !== cur.length) patch[p[0]] = rest;
+    });
+    if (Object.keys(patch).length) {
+      var w = await sb.from('user_data').update(patch).eq('user_id', uid).select('user_id');
+      if (w.error || !w.data || !w.data.length) return false;
+    }
+  } catch (e) { return false; }
+  return true;
+}
+function cleanupFailed(uid) {
+  note('cleanup', 'Your keys are saved, but an old unencrypted copy could not be removed yet. It will be tried again.');
+  if (keyRetries++ < 3) { clearTimeout(keyTimer); keyTimer = setTimeout(function () { if (user && user.id === uid) syncKeys(); }, 60000); }
+}
+function syncKeys() {
+  if (!keyBusy) keyBusy = doSync().finally(function () { keyBusy = null; });
+  return keyBusy;
+}
+async function doSync() {
+  setTimeout(function () { renderLegacy(); if (legMine().length) note('old', 'Old API keys are stored in this browser. Open API Keys to save a backup or delete them.'); }, 0);
+  var uid = user && user.id; if (!sb || !uid) return;
+  keyAt = Date.now();
+  if (keySynced !== uid) setKeyState('loading');
+  var old = null;
+  try { var q = await sb.from('user_data').select('ai_keys,apify_keys').eq('user_id', uid).maybeSingle(); old = q.error ? null : q.data; } catch (e) {}
+  if (!user || user.id !== uid) return;
+  // only the account's own database row (protected by RLS) is imported; keys lying in the browser never are
+  var items = keyItems((old && Array.isArray(old.ai_keys)) ? old.ai_keys : [], (old && Array.isArray(old.apify_keys)) ? old.apify_keys : []);
+  var batch = items.slice(0, 40);
+  try {
+    var d = await keyCall(batch.length ? { op: 'import', items: batch } : { op: 'list' });
+    // a copy may go only when the server has confirmed that key (read back from the database, or removed earlier by the user)
+    var have = {}, done = {}, kept = 0;
+    d.keys.forEach(function (k) { have[k.kind + ' ' + k.key] = 1; });
+    batch.forEach(function (x, i) {
+      var s = (d.results || [])[i];
+      if (s === 'deleted' || ((s === 'stored' || s === 'exists') && have[x.kind + ' ' + x.key])) done[x.kind + ' ' + x.key] = 1; else kept++;
+    });
+    if (Object.keys(done).length && !(await cleanOld(uid, function (kind, key) { return !!done[kind + ' ' + key]; }))) cleanupFailed(uid);
+    if (kept) note('kept', kept + ' old key(s) could not be imported (limit is 5 of each type, or the key is not valid). They are still kept in your account\'s old storage.');
+  } catch (e) {
+    // not reachable: keys already in the account's old column keep working for this visit
+    if (user && user.id === uid && keySynced !== uid) {
+      if (e.kind === 'unauthorized' || e.kind === 'blocked') setKeyState('idle');
+      else publishKeys(uid, items.map(function (x) { return { id: null, kind: x.kind, provider: x.provider, key: x.key }; }), [], false);
+      note('sync', e.message || 'Your saved keys could not be loaded.');
+    }
+  }
+}
+async function addApiKey(kind, provider, key) {
+  var d = await keyCall({ op: 'add', items: [{ kind: kind, provider: provider, key: key }] });
+  var s = (d.results || [])[0];
+  if (s === 'limit') throw keyError('limit', 'You can save up to 5 keys. Remove one to add another.');
+  if (s !== 'stored' && s !== 'exists') throw keyError('invalid', 'That key was not accepted.');
+  // typing a key proves you hold it, so a set-aside copy of it can go
+  legDrop(function (e) { return e.kind === kind && e.key === key; });
+}
+async function removeApiKey(id, kind, key) {
+  if (!id) throw keyError('network', 'Your keys are not synced yet. Reload the page and try again.');
+  var uid = user && user.id;
+  await keyCall({ op: 'remove', id: id });
+  if (key) legDrop(function (e) { return (!e.hint || e.hint === uid) && e.kind === kind && e.key === key; });
+  if (key && !(await cleanOld(uid, function (k, v) { return k === kind && v === key; }))) cleanupFailed(uid);
+}
+// pick up keys added or removed on another device
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible' && user && Date.now() - keyAt > 30000) syncKeys();
+});
 
 /* =====================================================================
    Edit profile (name + photo)
@@ -522,7 +788,7 @@ async function onAuth(ev, s) {
       var isNew = user.id !== lastUid;
       lastUid = user.id;
       try { await Promise.all([loadProfile(), checkAdmin()]); } catch (e) { admin = false; }
-      if (isNew) { pullCloud(); signupCountry(); saveCountry(); }
+      if (isNew) { resetKeys(); syncKeys(); pullCloud(); signupCountry(); saveCountry(); }
       if (justSignedIn && (ev === 'SIGNED_IN' || ev === 'TOKEN_REFRESHED' || ev === 'INITIAL_SESSION')) {
         justSignedIn = false;
         toast(profile && profile.prev_login ? 'Welcome back, ' + nameOf(profile, user).split(' ')[0] + '!' : 'Welcome to ' + C.SITE_NAME + '!');
@@ -532,7 +798,14 @@ async function onAuth(ev, s) {
     }
     saveAccount(s);
   } else {
+    var gone = lastUid;
     lastUid = null; profile = null; admin = false; cloudUid = null; H.classList.remove('rz-in');
+    if (gone) {   // wipe keys and private data from this page
+      settleLegacy(); resetKeys();
+      var saved = accounts().filter(function (x) { return x.id !== gone; });
+      setAccounts([]); revoke(saved);   // a session that ended by itself also ends the saved logins of this tab
+      try { if (window.RZClearKeys) window.RZClearKeys(gone); } catch (e) {}
+    }
   }
   renderAcct();
   joinPresence();
@@ -555,7 +828,8 @@ function isolate(id) {
       if (!localStorage.getItem(k)) { try { localStorage.setItem(k, old); } catch (e) { localStorage.setItem('tg-history', old); } }
     }
   } catch (e) {}
-  if (own && own !== id && window.RZClearKeys) { try { window.RZClearKeys(own); } catch (e) {} }
+  settleLegacy();   // before the owner changes
+  if (own && own !== id) { resetKeys(); if (window.RZClearKeys) { try { window.RZClearKeys(own); } catch (e) {} } }
   ls(OWN_KEY, id); tabUid = id;
   return true;
 }
@@ -575,7 +849,7 @@ async function pullCloud() {
     cloudUid = uid;
     window.dispatchEvent(new CustomEvent('tg:cloud', { detail: {
       uid: uid, fresh: !a.data, replace: !!owner && owner !== uid, prev: owner || null,
-      aiKeys: a.data ? a.data.ai_keys : null, apifyKeys: a.data ? a.data.apify_keys : null, scans: b.data || []
+      scans: b.data || []
     } }));
     ls(OWN_KEY, uid);
   } catch (e) { console.warn('[Tagvio] saved account data could not load:', (e && e.message) || e); }
@@ -728,10 +1002,11 @@ window.RZAuth = {
 window.TG = {
   get sb() { return sb; }, config: C, vid: vid, esc: esc, fmtDate: fmtDate, fmtDateTime: fmtDateTime, ago: ago, avatar: avatar, initials: initials, toast: toast, errMsg: errMsg, loadScript: loadScript,
   user: function () { return user; }, profile: function () { return profile; }, isAdmin: function () { return admin; }, presence: function () { return presence; },
-  cloudOn: cloudOn, saveData: saveData, scanSave: scanSave, scanDel: scanDel, scanGet: scanGet
+  cloudOn: cloudOn, saveData: saveData, addApiKey: addApiKey, removeApiKey: removeApiKey, syncKeys: syncKeys, keyState: function () { return keyState; }, scanSave: scanSave, scanDel: scanDel, scanGet: scanGet
 };
 
 function start() {
+  settleLegacy();
   var ok = C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase && window.supabase.createClient;
   if (!ok) {
     if (C.SUPABASE_URL && !window.supabase) console.warn('[Tagvio] supabase-js did not load.');
@@ -744,7 +1019,9 @@ function start() {
   });
   // run the handler outside the auth callback (supabase-js advice), one event at a time
   var q = Promise.resolve();
-  sb.auth.onAuthStateChange(function (ev, s) { q = q.then(function () { return onAuth(ev, s); }).catch(function (e) { console.error(e); }); });
+  sb.auth.onAuthStateChange(function (ev, s) {
+    q = q.then(function () { return onAuth(ev, s); }).then(function () { if (oldTokens.length) revoke(oldTokens.splice(0)); }).catch(function (e) { console.error(e); });
+  });
   renderAcct();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
