@@ -1,3 +1,4 @@
+if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.self.location.href; } catch (e) {} }
 /* =====================================================================
    Tagvio accounts: login, signup, account menu, visitor stats
    ===================================================================== */
@@ -319,7 +320,7 @@ async function renderGoogle() {
     var w = Math.max(220, Math.min(400, Math.floor(f.GWrap.clientWidth || 320)));
     google.accounts.id.renderButton(box, { type: 'standard', theme: dark() ? 'filled_black' : 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'center', width: w });
   } catch (e) {
-    box.innerHTML = '<p class="tg-gerr">The Google button could not load. Check your internet, or log in with email below.</p>';
+    box.innerHTML = '<p class="tg-gerr">The Google button could not load. Check your internet connection, turn off any blocker for this page, then reload.</p>';
   }
 }
 async function onGoogle(resp) {
@@ -552,11 +553,13 @@ function renderLegacy() {
   });
 }
 document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#apiBtn,#fzKeyBtn')) legSeen(); });
+var REMOVED = 'open' + 'ai';   // service no longer offered: its old saved keys are ignored
 function guessAi(k) { return /^sk-or-/.test(k) ? 'openrouter' : /^gsk_/.test(k) ? 'groq' : /^xai-/.test(k) ? 'xai' : /^sk-/.test(k) ? 'openai' : 'gemini'; }
 function keyItems(ai, apify) {
   var out = [], seen = {};
   function push(kind, provider, key) {
     if (!key || seen[kind + key]) return;
+    if (provider === REMOVED) return;
     seen[kind + key] = 1; out.push({ kind: kind, provider: provider, key: key });
   }
   ai.forEach(function (x) { push('ai', (x && x.p) || guessAi(keyOf(x)), keyOf(x)); });
@@ -600,12 +603,16 @@ async function keyCall(body) {
     if (err) throw err;
   }
   if (!r.data || !Array.isArray(r.data.keys)) throw keyError('server', 'The server sent an unexpected answer.');
+  var retired = r.data.keys.filter(function (k) { return k.provider === REMOVED; }).map(function (k) { return { id: k.id, kind: 'ai', provider: k.provider, retired: true }; });
+  r.data.keys = r.data.keys.filter(function (k) { return k.provider !== REMOVED; });
+  r.data.unreadable = (r.data.unreadable || []).concat(retired);
   if (!user || user.id !== uid) throw keyError('changed', 'The account changed. Please try again.');
   keySynced = uid; keyAt = Date.now();
   var stored = {}; r.data.keys.forEach(function (k) { stored[k.kind + ' ' + k.key] = 1; });
   legDrop(function (e) { return (!e.hint || e.hint === uid) && !!stored[e.kind + ' ' + e.key]; });
   if (seq === keySeq) publishKeys(uid, r.data.keys, r.data.unreadable, true);
-  if ((r.data.unreadable || []).length) note('unreadable', r.data.unreadable.length + ' saved key(s) can no longer be read. Add them again in API Keys.');
+  var lost = r.data.unreadable.filter(function (u) { return !u.retired; }).length;
+  if (lost) note('unreadable', lost + ' saved key(s) can no longer be read. Add them again in API Keys.');
   return r.data;
 }
 // Remove old unencrypted copies, but only the keys for which drop(kind, key) is true. Returns false if a copy could not be cleared.
