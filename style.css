@@ -1831,7 +1831,7 @@ html body .nav a.act svg{background:var(--ac)!important;color:var(--on-ac)!impor
 #panePrompt{display:none;min-width:0}
 #tools[data-tool="prompt"] #panePrompt{display:block;animation:zup .35s var(--ease,ease)}
 #tools[data-tool="prompt"] #dockMeta{display:none}
-#tools[data-tool="prompt"] main.wrap{max-width:760px}
+@media (max-width:1023px){#tools[data-tool="prompt"] main.wrap{max-width:760px}}
 .ip{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:22px}
 .ip>*{min-width:0}
 .ip-head h2{margin:0 0 4px}.ip-head p{margin:0;color:var(--mut)}
@@ -1862,3 +1862,14 @@ html body .nav a.act svg{background:var(--ac)!important;color:var(--on-ac)!impor
 .ip-size i.ip-shape{display:block;border:2px solid currentColor;border-radius:4px}
 .ip-shape.a{width:30px;height:30px;border-style:dashed!important}.ip-shape.s{width:30px;height:30px}.ip-shape.w{width:42px;height:24px}
 .ip-shape.t{width:20px;height:36px}.ip-shape.m{width:38px;height:29px}.ip-shape.c{width:39px;height:26px}
+.ip-side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+/* Image to Prompt on desktop: picture on the left, choices and result on the right */
+@media (min-width:1024px){
+#tools .ip{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;padding:24px;align-items:stretch}
+.ip-head{grid-column:1/-1}
+.ip-drop{align-content:center;min-height:440px}
+#ipImg{max-height:520px}
+.ip-set .ip-size{width:100%;box-sizing:border-box}
+.ip-set:nth-of-type(2){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ip-empty b{font-size:var(--t3)}.ip-empty small{font-size:var(--t2)}
+}

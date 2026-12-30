@@ -41,7 +41,7 @@
     if (!data || ctrl) return;
     if (!C.keys().length) {
       if (window.TGKeysReady && !window.TGKeysReady()) { say(window.TGKeysWait(), 'error'); return; }
-      say('First add your AI key once in File Metadata.', 'error'); return;
+      say('First add your AI key once in Metadata.', 'error'); return;
     }
     var mine = picked, c = ctrl = new AbortController(), ratio = document.querySelector('input[name=ipRatio]:checked').value, style = document.querySelector('input[name=ipStyle]:checked').value;
     var ask = 'Write the prompt for this reference picture.' + (style ? ' Render it as: ' + style + '.' : ' Keep the style of the picture.') + (ratio ? ' End the prompt with: aspect ratio ' + ratio + '.' : '');
