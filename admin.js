@@ -136,9 +136,9 @@ function online() {
 }
 function markOnline(uids) {
   uids = uids || onlineNow().uids;
-  var me = T.user() && T.user().id; if (me) uids[me] = 1;   // you are online too (admins are not counted in the numbers)
+  var me = T.user() && T.user().id; if (me) uids[T.pid(me)] = 1;   // you are online too (admins are not counted in the numbers)
   document.querySelectorAll('#adURows [data-on]').forEach(function (el) {
-    var on = !!uids[el.getAttribute('data-on')];
+    var id = el.getAttribute('data-on'), on = !!(uids[T.pid(id)] || uids[id]);
     el.classList.toggle('on', on); el.title = on ? 'Online now' : 'Offline';
     el.setAttribute('aria-label', on ? 'Online now' : 'Offline');
   });

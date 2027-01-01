@@ -218,7 +218,6 @@
   new MutationObserver(function () {
     var on = tools.getAttribute('data-tool') === 'prompt', t = $('tabPrompt');
     t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false');
-    if (on && $('toolNameT')) $('toolNameT').textContent = 'Image to Prompt';
   }).observe(tools, { attributes: true, attributeFilter: ['data-tool'] });
   // signing out clears the pictures and the text
   var root = document.documentElement, wasIn = root.classList.contains('rz-in');

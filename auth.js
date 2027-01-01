@@ -86,7 +86,7 @@ function errMsg(e) {
   if (c === 'captcha_failed' || /captcha/i.test(m)) return 'The security check failed. Please try again.';
   if (c === 'reauthentication_needed') return 'For your safety, log out, log in again, then change your password.';
   if (c === 'otp_expired' || (/expired/i.test(m) && !/jwt/i.test(m))) return 'This link has expired or was already used. Ask for a new one.';
-  if (c === 'provider_disabled' || /provider is not enabled/i.test(m)) return 'Google login is not turned on yet. (Site owner: enable Google in Supabase > Authentication > Providers.)';
+  if (c === 'provider_disabled' || /provider is not enabled/i.test(m)) return 'Google login is not available right now. Please try again later.';
   if (c === 'email_address_invalid' || /invalid.*email|email.*invalid/i.test(m)) return 'Please enter a valid email address.';
   if (c === 'signup_disabled') return 'New signups are turned off right now.';
   if (s === 429 || /rate limit|too many/i.test(m)) return 'Too many tries. Please wait a minute, then try again.';
@@ -273,7 +273,7 @@ function drawSaved() {
 }
 function openDialog(m, note) {
   buildDialog();
-  if (!sb) { m = m || 'in'; note = 'Login is not set up yet. Site owner: fill in CONFIG at the top of auth.js.'; }
+  if (!sb) { m = m || 'in'; note = 'Login is not available right now. Please reload the page and try again.'; }
   if (m === 'add' && !user) m = 'in';
   f.Note.hidden = !note; f.Note.textContent = note || '';
   f.Pass.value = f.Pass2.value = ''; f.Pass.type = f.Pass2.type = 'password'; f.Eye.innerHTML = ICON.eye;
@@ -961,8 +961,14 @@ function track() {
 }
 window.addEventListener('hashchange', function () { if (ready) track(); if (location.hash === '#admin' && admin) loadAdmin(); });
 
-/* ---------- who is online (Supabase Realtime Presence; only random ids are shared, never emails) ---------- */
+/* ---------- who is online (Supabase Realtime Presence; only random ids and one-way codes are shared, never emails or account ids) ---------- */
 var trackedAs;
+// a one-way code for the account id, so the online channel never carries the real id
+function pid(id) {
+  var a = 2166136261, b = 3266489917, t = 'tg-online:' + id;
+  for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = Math.imul(b ^ c, 2246822519) >>> 0; b = (b << 13 | b >>> 19) >>> 0; }
+  return a.toString(36) + '-' + b.toString(36);
+}
 function joinPresence() {
   if (!sb) return;
   if (!presence) {
@@ -972,7 +978,7 @@ function joinPresence() {
     return;
   }
   if (presence.state !== 'joined') return;
-  var want = admin || ls(ADM_KEY) === '1' ? null : (user ? user.id : '');
+  var want = admin || ls(ADM_KEY) === '1' ? null : (user ? pid(user.id) : '');
   if (want === trackedAs) return; trackedAs = want;
   if (want === null) presence.untrack(); else presence.track({ u: want || null, t: Date.now() });
 }
@@ -981,7 +987,7 @@ function joinPresence() {
 var adminLoading = null;
 function loadAdmin() {
   if (window.TGAdmin) { window.TGAdmin.show(); return; }
-  if (!adminLoading) adminLoading = loadScript('admin.js?v=20261224-2').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
+  if (!adminLoading) adminLoading = loadScript('admin.js?v=20270101a').then(function () { if (window.TGAdmin) window.TGAdmin.show(); }, function () { adminLoading = null; toast('The dashboard could not load. Try again.'); });
 }
 
 /* ---------- tools are for logged-in users ---------- */
@@ -1008,7 +1014,7 @@ window.RZAuth = {
 };
 window.TG = {
   get sb() { return sb; }, config: C, vid: vid, esc: esc, fmtDate: fmtDate, fmtDateTime: fmtDateTime, ago: ago, avatar: avatar, initials: initials, toast: toast, errMsg: errMsg, loadScript: loadScript,
-  user: function () { return user; }, profile: function () { return profile; }, isAdmin: function () { return admin; }, presence: function () { return presence; },
+  user: function () { return user; }, profile: function () { return profile; }, isAdmin: function () { return admin; }, presence: function () { return presence; }, pid: pid,
   cloudOn: cloudOn, saveData: saveData, addApiKey: addApiKey, removeApiKey: removeApiKey, syncKeys: syncKeys, keyState: function () { return keyState; }, scanSave: scanSave, scanDel: scanDel, scanGet: scanGet
 };
 
